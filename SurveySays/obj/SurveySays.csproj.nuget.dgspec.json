@@ -1,32 +1,25 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\seth\\OneDrive - University of Utah\\Documents\\GitHub\\CS3550-SurveySays-GreenTeam\\SurveySays\\SurveySays.csproj": {}
+    "C:\\Users\\ryanp\\OneDrive\\Desktop\\CS3550-SurveySays-GreenTeam\\SurveySays\\SurveySays.csproj": {}
   },
   "projects": {
-    "C:\\Users\\seth\\OneDrive - University of Utah\\Documents\\GitHub\\CS3550-SurveySays-GreenTeam\\SurveySays\\SurveySays.csproj": {
+    "C:\\Users\\ryanp\\OneDrive\\Desktop\\CS3550-SurveySays-GreenTeam\\SurveySays\\SurveySays.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\seth\\OneDrive - University of Utah\\Documents\\GitHub\\CS3550-SurveySays-GreenTeam\\SurveySays\\SurveySays.csproj",
+        "projectUniqueName": "C:\\Users\\ryanp\\OneDrive\\Desktop\\CS3550-SurveySays-GreenTeam\\SurveySays\\SurveySays.csproj",
         "projectName": "SurveySays",
-        "projectPath": "C:\\Users\\seth\\OneDrive - University of Utah\\Documents\\GitHub\\CS3550-SurveySays-GreenTeam\\SurveySays\\SurveySays.csproj",
-        "packagesPath": "C:\\Users\\seth\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\seth\\OneDrive - University of Utah\\Documents\\GitHub\\CS3550-SurveySays-GreenTeam\\SurveySays\\obj\\",
+        "projectPath": "C:\\Users\\ryanp\\OneDrive\\Desktop\\CS3550-SurveySays-GreenTeam\\SurveySays\\SurveySays.csproj",
+        "packagesPath": "C:\\Users\\ryanp\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\ryanp\\OneDrive\\Desktop\\CS3550-SurveySays-GreenTeam\\SurveySays\\obj\\",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\seth\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "C:\\Users\\ryanp\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
