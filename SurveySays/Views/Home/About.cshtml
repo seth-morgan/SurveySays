@@ -2,24 +2,35 @@
     ViewData["Title"] = "About Page";
 }
 
-<div class="text-center">
+<header class="text-center">
     <h1 class="display-4">About Us</h1>
     <p>
-        Survey Says was made by two people, called the Green Team. This page holds information on each of the team members, and our goals.
+        Survey Says was made by two people, called the Green Team. This page holds information on each of the team
+        members, and our goals.
     </p>
-    <h2> Team Members </h2>
-    <article>
+</header>
+<section aria-labelledby="team-heading">
+    <h2 id="team-heading"> Team Members </h2>
+    <article aria-labelledby="seth-morgan">
         <h3> Seth Morgan </h3>
+        <img src="~/images/seth.jpg" alt="Seth Morgan" width="150" height="150" />
         <p>
             Seth Morgan is a third year CS student at the University of Utah. He is new to web development.
         </p>
         <dl>
+            <dt>Project role</dt>
+            <dd>Developer</dd>
             <dt>Skills:</dt>
             <dd>C#, Git, Collaboration</dd>
             <dt>Interests:</dt>
             <dd>Software Engineering, Web Development, Machine Learning</dd>
             <dt>Goals:</dt>
-            <dd>Learn HTML, CSS, and JavaScript</dd>
+            <dd>Learn HTML, CSS, and JavaScript through developing this interactive Survey Says application.</dd>
         </dl>
+        <p>
+            <a href="https://github.com/seth-morgan">
+                View Seth Morgan's GitHub profile
+            </a>
+        </p>
     </article>
-</div>
+</section>
