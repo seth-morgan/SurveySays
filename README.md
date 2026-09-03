@@ -1,5 +1,7 @@
-Project: Survey Says
+<h1>Project: Survey Says<h1>
+
 Authors: Seth Morgan and Ryan Pointer
+
 GitHub Usernames: seth-morgan and point-o
 
 Description:
