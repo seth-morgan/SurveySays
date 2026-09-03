@@ -1,5 +1,6 @@
 <h1>Project: Survey Says<h1>
 
+<p>
 Authors: Seth Morgan and Ryan Pointer
 
 GitHub Usernames: seth-morgan and point-o
@@ -46,4 +47,4 @@ The Models directory:
 
 wwwroot:
     The wwwroot folder is where all local files which the browser can access are held. Images, Javascript, CSS, and favicons are stored here. This allows images or style components to be used directly by pages and sent to the browser.
-
+</p>
