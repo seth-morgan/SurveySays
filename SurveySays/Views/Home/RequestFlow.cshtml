@@ -9,16 +9,22 @@
         This article explains the fundamental request/response cycle that occurs when a browser requests a page in an ASP.NET Core MVC application.
     </p>
 
-    <div class="text-center my-5">
-        <img src="~/images/request-flow.png" 
-             alt="Diagram showing the ASP.NET Core MVC request flow from browser to routing to controller to Razor view and back to the browser with HTML"
-             style="max-width: 900px;" />
-        <p class="text-muted mt-2"><small>The ASP.NET Core MVC request/response cycle</small></p>
-    </div>
+    <figure class="text-center my-5">
+        <img src="~/images/request-flow.png"
+             alt="Diagram of the ASP.NET Core MVC request flow: browser sends GET request, 
+                  routing matches URL to HomeController.RequestFlow, controller returns a view, 
+                  Razor generates HTML, server sends HTTP 200 response, browser builds the DOM"
+             width="1519"
+             height="348"
+             class="img-fluid" />
+        <figcaption class="text-muted mt-2">
+            The complete ASP.NET Core MVC request / response cycle
+        </figcaption>
+    </figure>
 
     <h2>The Browser Sends an HTTP Request</h2>
     <p>
-        Everything begins when the user navigates to a URL or clicks a link. A request the browser sends to the server may look like this.
+        Everything begins when the user navigates to a URL or clicks a link. A request the browser sends to the server looks like this:
     </p>
     <pre class="bg-light p-3 rounded"><code>GET /Home/RequestFlow HTTP/1.1
 Host: localhost:5000</code></pre>
@@ -60,6 +66,13 @@ Content-Type: text/html
 &lt;html&gt;
     ...yada yada something here...
 &lt;/html&gt;</code></pre>
+
+    <h2>The Browser Receives and Renders the HTML</h2>
+    <p>
+        The browser never receives the controller code or the original <code>.cshtml</code> file.
+        It receives only the final HTML response. The browser then parses that HTML and constructs
+        the webpage that you can interact with.
+    </p>
 
     <hr class="my-5" />
 
