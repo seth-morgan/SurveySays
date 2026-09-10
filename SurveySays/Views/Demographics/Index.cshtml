@@ -5,7 +5,7 @@
 
 @model DemographicViewModel
 
-@if (Model.BirthYear.HasValue && !string.IsNullOrWhiteSpace(Model.Country))
+@if (!Model.BirthYear.HasValue && string.IsNullOrWhiteSpace(Model.Country))
 {
     <h1>Demographics</h1>
     <p>No demographic information has been saved yet.</p>
