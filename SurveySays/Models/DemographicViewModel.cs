@@ -48,9 +48,6 @@ public enum EducationLevel
 
     [Display(Name = "Professional degree")]
     ProfessionalDegree,
-
-    [Display(Name = "Prefer not to say")]
-    PreferNotToSay
 }
 
 public enum CommunityType
@@ -202,7 +199,7 @@ public class DemographicViewModel
     public int? BirthYear { get; set; }
 
     [Required]
-    [Range(2, 100)]
+    [StringLength(100)]
     public string Country { get; set; } = string.Empty;
 
     [Required]
