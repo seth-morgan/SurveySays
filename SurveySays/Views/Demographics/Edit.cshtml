@@ -146,7 +146,7 @@
 
     <div>
         <label asp-for="UserOS"></label>
-        <select asp-for="UserOS" asp-items="Html.GetEnumSelectList<OperatingSystem>()">
+        <select asp-for="UserOS" asp-items="Html.GetEnumSelectList<OpSystem>()">
             <option value="">-- Select Operating System --</option>
         </select>
         <span asp-validation-for="UserOS"></span>

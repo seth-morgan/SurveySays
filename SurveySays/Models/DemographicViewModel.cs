@@ -94,7 +94,7 @@ public enum TransportMethod
     PreferNotToSay
 }
 
-public enum OperatingSystem
+public enum OpSystem
 {
     Windows,
 
@@ -262,9 +262,9 @@ public class DemographicViewModel
     public bool? Retired { get; set; }
 
     // Technology and Personal Characteristics
-    [EnumDataType(typeof(OperatingSystem))]
+    [EnumDataType(typeof(OpSystem))]
     [Display(Name = "Primary operating system")]
-    public OperatingSystem? UserOS { get; set; }
+    public OpSystem? UserOS { get; set; }
 
     [EnumDataType(typeof(PhoneType))]
     [Display(Name = "Primary phone type")]
