@@ -15,7 +15,6 @@ public enum Gender
     [Display(Name = "Gender Queer")]
     GenderQueer,
 
-    [Display(Name = "Agender")]
     Agender,
 
     [Display(Name = "Prefer not to say")]
@@ -45,7 +44,6 @@ public enum EducationLevel
     [Display(Name = "Master's degree")]
     MastersDegree,
 
-    [Display(Name = "Doctorate")]
     Doctorate,
 
     [Display(Name = "Professional degree")]
@@ -57,19 +55,15 @@ public enum EducationLevel
 
 public enum CommunityType
 {
-    [Display(Name = "Rural")]
     Rural,
 
-    [Display(Name = "Suburban")]
     Suburban,
 
-    [Display(Name = "Urban")]
     Urban,
 
     [Display(Name = "Small town")]
     SmallTown,
 
-    [Display(Name = "Other")]
     Other,
 
     [Display(Name = "Prefer not to say")]
@@ -81,25 +75,19 @@ public enum TransportMethod
     [Display(Name = "Personal car")]
     Car,
 
-    [Display(Name = "Motorcycle")]
     Motorcycle,
 
     [Display(Name = "Public transportation")]
     PublicTransit,
 
-    [Display(Name = "Bicycle")]
     Bicycle,
 
-    [Display(Name = "Walking")]
     Walking,
 
-    [Display(Name = "Rideshare")]
     Rideshare,
 
-    [Display(Name = "Taxi")]
     Taxi,
 
-    [Display(Name = "Other")]
     Other,
 
     [Display(Name = "Prefer not to say")]
@@ -108,25 +96,20 @@ public enum TransportMethod
 
 public enum OperatingSystem
 {
-    [Display(Name = "Windows")]
     Windows,
 
     [Display(Name = "macOS")]
     MacOS,
 
-    [Display(Name = "Linux")]
     Linux,
 
-    [Display(Name = "ChromeOS")]
     ChromeOS,
 
-    [Display(Name = "Android")]
     Android,
 
     [Display(Name = "iOS")]
     IOS,
 
-    [Display(Name = "Other")]
     Other,
 
     [Display(Name = "Prefer not to say")]
@@ -183,7 +166,6 @@ public enum FamilyFinancialSituation
     [Display(Name = "Upper-middle income")]
     UpperMiddleIncome,
 
-    [Display(Name = "Wealthy")]
     Wealthy,
 
     [Display(Name = "Prefer not to say")]
@@ -192,28 +174,21 @@ public enum FamilyFinancialSituation
 
 public enum RelationshipStatus
 {
-    [Display(Name = "Single")]
     Single,
 
-    [Display(Name = "Dating")]
     Dating,
 
     [Display(Name = "In a relationship")]
     InARelationship,
 
-    [Display(Name = "Engaged")]
     Engaged,
 
-    [Display(Name = "Married")]
     Married,
 
-    [Display(Name = "Separated")]
     Separated,
 
-    [Display(Name = "Divorced")]
     Divorced,
 
-    [Display(Name = "Widowed")]
     Widowed,
 
     [Display(Name = "Prefer not to say")]
@@ -222,22 +197,25 @@ public enum RelationshipStatus
 
 public class DemographicViewModel
 {
+    [Required]
     [Display(Name = "Birth year")]
-    public int BirthYear { get; set; }
+    public int? BirthYear { get; set; }
 
-    [Display(Name = "Country")]
-    public string Country { get; set; } = string.Empty;
+    [Required]
+    [Range(2, 100)]
+    public required string Country { get; set; } = string.Empty;
 
-    [EnumDataType(typeof(Gender))]
-    [Display(Name = "Gender")]
-    public Gender? Gender { get; set; }
-
+    [Required]
     [EnumDataType(typeof(EducationLevel))]
     [Display(Name = "Highest level of education")]
-    public EducationLevel? HighestEducation { get; set; }
+    public required EducationLevel HighestEducation { get; set; }
+
+    [EnumDataType(typeof(Gender))]
+    public Gender? Gender { get; set; }
 
     // Current Location and Living
     [Display(Name = "State or province")]
+    [StringLength(100)]
     public string? StateOrProvince { get; set; }
 
     [EnumDataType(typeof(CommunityType))]
@@ -245,15 +223,18 @@ public class DemographicViewModel
     public CommunityType? CommunityType { get; set; }
 
     [Display(Name = "Number of countries lived in")]
+    [Range(1,250)]
     public int? NumOfCountriesLivedIn { get; set; }
 
     [Display(Name = "Do you consider yourself a pet person?")]
     public bool? PetPerson { get; set; }
 
     [Display(Name = "Number of siblings")]
+    [Range(0,30)]
     public int? NumOfSiblings { get; set; }
 
     [Display(Name = "Birth order")]
+    [Range(1,30)]
     public int? BirthOrder { get; set; }
 
     [EnumDataType(typeof(TransportMethod))]
@@ -265,6 +246,7 @@ public class DemographicViewModel
     public bool? CurrentStudent { get; set; }
 
     [Display(Name = "Field of study")]
+    [StringLength(100)]
     public string? FieldOfStudy { get; set; }
 
     [Display(Name = "Have you ever had a part-time job?")]
