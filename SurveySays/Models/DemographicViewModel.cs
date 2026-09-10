@@ -1,7 +1,12 @@
+using System.ComponentModel.DataAnnotations;
+
 public class DemographicViewModel
 {
+    [Required]
     public int BirthYear { get; set; }
+    [Required]
     public string Country { get; set; }
+    [Required]
     public string HighestEducation { get; set; }
     // Current Location and Living
     public string? StateOrProvince { get; set; }
