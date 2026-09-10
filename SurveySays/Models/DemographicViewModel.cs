@@ -203,12 +203,12 @@ public class DemographicViewModel
 
     [Required]
     [Range(2, 100)]
-    public required string Country { get; set; } = string.Empty;
+    public string Country { get; set; } = string.Empty;
 
     [Required]
     [EnumDataType(typeof(EducationLevel))]
     [Display(Name = "Highest level of education")]
-    public required EducationLevel HighestEducation { get; set; }
+    public EducationLevel HighestEducation { get; set; }
 
     [EnumDataType(typeof(Gender))]
     public Gender? Gender { get; set; }
