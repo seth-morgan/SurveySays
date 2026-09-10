@@ -1,3 +1,34 @@
 ﻿@{
     ViewData["Title"] = "Edit Demographics";
 }
+
+@model DemographicViewModel
+
+<h1>Edit Demographics</h1>
+
+    <p>We collect this information to pose more specific questions in the gameplay. This helps us create unique questions.</p>
+    <p>The required fields help create survey groups. The only required fields are in the core information section. Everything else is optional, and you are welcome to skip it.</p>
+    <a asp-action="Privacy">View our Privacy Policy (How we handle this information)</a>
+<form method="post">
+    <div>
+        <label for="BirthYear">Birth Year</label>
+        <input 
+            type = number
+            id="BirthYear"
+            name="BirthYear"
+            value="@Model.BirthYear">
+        <span asp-validation-for="BirthYear"></span>
+    </div>
+
+    <div>
+        <label for="Country">Country</label>
+        <input
+            type="text"
+            id="Country"
+            name="Country"
+            value="@Model.Country">
+        <span asp-validation-for="Country"></span>
+    </div>
+
+    <button type="submit">Save Changes</button>
+</form>

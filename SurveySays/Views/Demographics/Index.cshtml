@@ -1,34 +1,187 @@
-﻿@{
-    ViewData["Title"] = "Current Demographics";
+﻿@using Microsoft.AspNetCore.Html
+@{
+    ViewData["Title"] = "Demographics";
 }
 
-@model SurveySays.Models.DemographicViewModel
+@model DemographicViewModel
 
-@if (Model.WorkoutDate.Year <= 2000)
+@if (Model.BirthYear.HasValue && !string.IsNullOrWhiteSpace(Model.Country))
 {
-    <p>No workout has been created yet.</p>
-
-    <a asp-action="Create">Create Workout</a>
+    <h1>Demographics</h1>
+    <p>No demographic information has been saved yet.</p>
+    <a asp-action="Edit">Add your demographic information</a>
 }
 else
 {
+    <h1>Demographics</h1>
+    <p>This page shows the demographic information currently saved by the application.</p>
+    <a asp-action="Edit">Edit demographic information</a>
 
-<h1>Workout Details</h1>
+    <h2>Core Information</h2>
+    <table class="table table-striped">
+        <caption>Core Information</caption>
+        <thead>
+            <tr>
+                <th scope="col">Question</th>
+                <th scope="col">Your Answer</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">@Html.DisplayNameFor(m => m.BirthYear)</th>
+                <td>@Model.BirthYear</td>
+            </tr>
+            <tr>
+                <th scope="row">@Html.DisplayNameFor(m => m.Country)</th>
+                <td>@Model.Country</td>
+            </tr>
+            <tr>
+                <th scope="row">@Html.DisplayNameFor(m => m.HighestEducation)</th>
+                <td>@Html.DisplayFor(m => m.HighestEducation)</td>
+            </tr>
+        </tbody>
+    </table>
 
-<p>
-    <strong>Date:</strong>
-    @Model.WorkoutDate
-</p>
+    <h2>Current Location and Living</h2>
+    <table class="table table-striped">
+        <caption>Current Location and Living</caption>
+        <thead>
+            <tr>
+                <th scope="col">Question</th>
+                <th scope="col">Your Answer</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">@Html.DisplayNameFor(m => m.StateOrProvince)</th>
+                <td>@TextOrDefault(Model.StateOrProvince)</td>
+            </tr>
+            <tr>
+                <th scope="row">@Html.DisplayNameFor(m => m.CommunityType)</th>
+                <td>@EnumOrDefault(Model.CommunityType.HasValue ? Html.DisplayFor(m => m.CommunityType).ToString() : null)</td>
+            </tr>
+            <tr>
+                <th scope="row">@Html.DisplayNameFor(m => m.NumOfCountriesLivedIn)</th>
+                <td>@TextOrDefault(Model.NumOfCountriesLivedIn?.ToString())</td>
+            </tr>
+            <tr>
+                <th scope="row">@Html.DisplayNameFor(m => m.PetPerson)</th>
+                <td>@YesNoOrDefault(Model.PetPerson)</td>
+            </tr>
+            <tr>
+                <th scope="row">@Html.DisplayNameFor(m => m.NumOfSiblings)</th>
+                <td>@TextOrDefault(Model.NumOfSiblings?.ToString())</td>
+            </tr>
+            <tr>
+                <th scope="row">@Html.DisplayNameFor(m => m.BirthOrder)</th>
+                <td>@TextOrDefault(Model.BirthOrder?.ToString())</td>
+            </tr>
+            <tr>
+                <th scope="row">@Html.DisplayNameFor(m => m.MethodOfTransport)</th>
+                <td>@EnumOrDefault(Model.MethodOfTransport.HasValue ? Html.DisplayFor(m => m.MethodOfTransport).ToString() : null)</td>
+            </tr>
+        </tbody>
+    </table>
 
-<p>
-    <strong>Description:</strong>
-    @Model.Description
-</p>
+    <h2>Education and Work Experience</h2>
+    <table class="table table-striped">
+        <caption>Education and Work Experience</caption>
+        <thead>
+            <tr>
+                <th scope="col">Question</th>
+                <th scope="col">Your Answer</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">@Html.DisplayNameFor(m => m.CurrentStudent)</th>
+                <td>@YesNoOrDefault(Model.CurrentStudent)</td>
+            </tr>
+            <tr>
+                <th scope="row">@Html.DisplayNameFor(m => m.FieldOfStudy)</th>
+                <td>@TextOrDefault(Model.FieldOfStudy)</td>
+            </tr>
+            <tr>
+                <th scope="row">@Html.DisplayNameFor(m => m.HadPartTimeJob)</th>
+                <td>@YesNoOrDefault(Model.HadPartTimeJob)</td>
+            </tr>
+            <tr>
+                <th scope="row">@Html.DisplayNameFor(m => m.HadFullTimeJob)</th>
+                <td>@YesNoOrDefault(Model.HadFullTimeJob)</td>
+            </tr>
+            <tr>
+                <th scope="row">@Html.DisplayNameFor(m => m.NumberOfYearsWorked)</th>
+                <td>@TextOrDefault(Model.NumberOfYearsWorked?.ToString())</td>
+            </tr>
+            <tr>
+                <th scope="row">@Html.DisplayNameFor(m => m.Retired)</th>
+                <td>@YesNoOrDefault(Model.Retired)</td>
+            </tr>
+        </tbody>
+    </table>
 
-<p>
-    <strong>Minutes:</strong>
-    @Model.Minutes
-</p>
+    <h2>Technology and Personal Characteristics</h2>
+    <table class="table table-striped">
+        <caption>Technology and Personal Characteristics</caption>
+        <thead>
+            <tr>
+                <th scope="col">Question</th>
+                <th scope="col">Your Answer</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">@Html.DisplayNameFor(m => m.UserOS)</th>
+                <td>@EnumOrDefault(Model.UserOS.HasValue ? Html.DisplayFor(m => m.UserOS).ToString() : null)</td>
+            </tr>
+            <tr>
+                <th scope="row">@Html.DisplayNameFor(m => m.PrimaryPhoneType)</th>
+                <td>@EnumOrDefault(Model.PrimaryPhoneType.HasValue ? Html.DisplayFor(m => m.PrimaryPhoneType).ToString() : null)</td>
+            </tr>
+            <tr>
+                <th scope="row">@Html.DisplayNameFor(m => m.Gamer)</th>
+                <td>@YesNoOrDefault(Model.Gamer)</td>
+            </tr>
+            <tr>
+                <th scope="row">@Html.DisplayNameFor(m => m.Handedness)</th>
+                <td>@EnumOrDefault(Model.Handedness.HasValue ? Html.DisplayFor(m => m.Handedness).ToString() : null)</td>
+            </tr>
+        </tbody>
+    </table>
 
-<a asp-action="Edit">Edit Workout</a>
+    <h2>Personality and Optional Information</h2>
+    <table class="table table-striped">
+        <caption>Personality and Optional Information</caption>
+        <thead>
+            <tr>
+                <th scope="col">Question</th>
+                <th scope="col">Your Answer</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">@Html.DisplayNameFor(m => m.FamilyFinancialsGrowingUp)</th>
+                <td>@EnumOrDefault(Model.FamilyFinancialsGrowingUp.HasValue ? Html.DisplayFor(m => m.FamilyFinancialsGrowingUp).ToString() : null)</td>
+            </tr>
+            <tr>
+                <th scope="row">@Html.DisplayNameFor(m => m.RelationshipOrMarriageStatus)</th>
+                <td>@EnumOrDefault(Model.RelationshipOrMarriageStatus.HasValue ? Html.DisplayFor(m => m.RelationshipOrMarriageStatus).ToString() : null)</td>
+            </tr>
+            <tr>
+                <th scope="row">@Html.DisplayNameFor(m => m.Gender)</th>
+                <td>@EnumOrDefault(Model.Gender.HasValue ? Html.DisplayFor(m => m.Gender).ToString() : null)</td>
+            </tr>
+        </tbody>
+    </table>
+}
+
+@functions {
+    private static string TextOrDefault(string? value) =>
+        string.IsNullOrWhiteSpace(value) ? "Not provided" : value;
+
+    private static string EnumOrDefault(string? displayValue) =>
+        string.IsNullOrWhiteSpace(displayValue) ? "Not provided" : displayValue;
+
+    private static string YesNoOrDefault(bool? value) =>
+        value.HasValue ? (value.Value ? "Yes" : "No") : "Not provided";
 }
