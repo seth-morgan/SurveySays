@@ -1,3 +1,34 @@
 ﻿@{
     ViewData["Title"] = "Current Demographics";
 }
+
+@model SurveySays.Models.DemographicViewModel
+
+@if (Model.WorkoutDate.Year <= 2000)
+{
+    <p>No workout has been created yet.</p>
+
+    <a asp-action="Create">Create Workout</a>
+}
+else
+{
+
+<h1>Workout Details</h1>
+
+<p>
+    <strong>Date:</strong>
+    @Model.WorkoutDate
+</p>
+
+<p>
+    <strong>Description:</strong>
+    @Model.Description
+</p>
+
+<p>
+    <strong>Minutes:</strong>
+    @Model.Minutes
+</p>
+
+<a asp-action="Edit">Edit Workout</a>
+}

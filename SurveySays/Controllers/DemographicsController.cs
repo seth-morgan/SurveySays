@@ -11,13 +11,13 @@ public class DemographicsController : Controller
     [HttpGet]
     public IActionResult Index()
     {
-        return View();
+        return View(demographic);
     }
 
     [HttpGet]
     public IActionResult Edit()
     {
-        return View();
+        return View(demographic);
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
