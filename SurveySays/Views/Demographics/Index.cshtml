@@ -58,7 +58,7 @@ else
             </tr>
             <tr>
                 <th scope="row">@Html.DisplayNameFor(m => m.CommunityType)</th>
-                <td>@EnumOrDefault(Model.CommunityType.HasValue ? Html.DisplayFor(m => m.CommunityType).ToString() : null)</td>
+                <td>@(Model.CommunityType.HasValue ? Html.DisplayFor(m => m.CommunityType) : new HtmlString("Not provided"))</td>
             </tr>
             <tr>
                 <th scope="row">@Html.DisplayNameFor(m => m.NumOfCountriesLivedIn)</th>
@@ -78,7 +78,7 @@ else
             </tr>
             <tr>
                 <th scope="row">@Html.DisplayNameFor(m => m.MethodOfTransport)</th>
-                <td>@EnumOrDefault(Model.MethodOfTransport.HasValue ? Html.DisplayFor(m => m.MethodOfTransport).ToString() : null)</td>
+                <td>@(Model.MethodOfTransport.HasValue ? Html.DisplayFor(m => m.MethodOfTransport) : new HtmlString("Not provided"))</td>
             </tr>
         </tbody>
     </table>
@@ -132,11 +132,11 @@ else
         <tbody>
             <tr>
                 <th scope="row">@Html.DisplayNameFor(m => m.UserOS)</th>
-                <td>@EnumOrDefault(Model.UserOS.HasValue ? Html.DisplayFor(m => m.UserOS).ToString() : null)</td>
+                <td>@(Model.UserOS.HasValue ? Html.DisplayFor(m => m.UserOS) : new HtmlString("Not provided"))</td>
             </tr>
             <tr>
                 <th scope="row">@Html.DisplayNameFor(m => m.PrimaryPhoneType)</th>
-                <td>@EnumOrDefault(Model.PrimaryPhoneType.HasValue ? Html.DisplayFor(m => m.PrimaryPhoneType).ToString() : null)</td>
+                <td>@(Model.PrimaryPhoneType.HasValue ? Html.DisplayFor(m => m.PrimaryPhoneType) : new HtmlString("Not provided"))</td>
             </tr>
             <tr>
                 <th scope="row">@Html.DisplayNameFor(m => m.Gamer)</th>
@@ -144,7 +144,7 @@ else
             </tr>
             <tr>
                 <th scope="row">@Html.DisplayNameFor(m => m.Handedness)</th>
-                <td>@EnumOrDefault(Model.Handedness.HasValue ? Html.DisplayFor(m => m.Handedness).ToString() : null)</td>
+                <td>@(Model.Handedness.HasValue ? Html.DisplayFor(m => m.Handedness) : new HtmlString("Not provided"))</td>
             </tr>
         </tbody>
     </table>
@@ -161,15 +161,15 @@ else
         <tbody>
             <tr>
                 <th scope="row">@Html.DisplayNameFor(m => m.FamilyFinancialsGrowingUp)</th>
-                <td>@EnumOrDefault(Model.FamilyFinancialsGrowingUp.HasValue ? Html.DisplayFor(m => m.FamilyFinancialsGrowingUp).ToString() : null)</td>
+                <td>@(Model.FamilyFinancialsGrowingUp.HasValue ? Html.DisplayFor(m => m.FamilyFinancialsGrowingUp) : new HtmlString("Not provided"))</td>
             </tr>
             <tr>
                 <th scope="row">@Html.DisplayNameFor(m => m.RelationshipOrMarriageStatus)</th>
-                <td>@EnumOrDefault(Model.RelationshipOrMarriageStatus.HasValue ? Html.DisplayFor(m => m.RelationshipOrMarriageStatus).ToString() : null)</td>
+                <td>@(Model.RelationshipOrMarriageStatus.HasValue ? Html.DisplayFor(m => m.RelationshipOrMarriageStatus) : new HtmlString("Not provided"))</td>
             </tr>
             <tr>
                 <th scope="row">@Html.DisplayNameFor(m => m.Gender)</th>
-                <td>@EnumOrDefault(Model.Gender.HasValue ? Html.DisplayFor(m => m.Gender).ToString() : null)</td>
+                <td>@(Model.Gender.HasValue ? Html.DisplayFor(m => m.Gender) : new HtmlString("Not provided"))</td>
             </tr>
         </tbody>
     </table>
@@ -178,9 +178,6 @@ else
 @functions {
     private static string TextOrDefault(string? value) =>
         string.IsNullOrWhiteSpace(value) ? "Not provided" : value;
-
-    private static string EnumOrDefault(string? displayValue) =>
-        string.IsNullOrWhiteSpace(displayValue) ? "Not provided" : displayValue;
 
     private static string YesNoOrDefault(bool? value) =>
         value.HasValue ? (value.Value ? "Yes" : "No") : "Not provided";
