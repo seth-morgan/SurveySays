@@ -8,8 +8,8 @@
 
     <p>We collect this information to pose more specific questions in the gameplay. This helps us create unique questions.</p>
     <p>The required fields help create survey groups. The only required fields are in the core information section. Everything else is optional, and you are welcome to skip it.</p>
-    <a asp-action="Privacy">View our Privacy Policy (How we handle this information)</a>
-
+    <a asp-controller="Home" asp-action="Privacy">View our Privacy Policy (How we handle this information)</a>
+    
 <form asp-action="Edit" asp-method="post">
     <a asp-action="Index">Return without saving</a>
     <div asp-validation-summary="ModelOnly" role="alert"></div>

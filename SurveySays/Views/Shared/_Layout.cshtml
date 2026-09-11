@@ -30,10 +30,19 @@
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="About">About</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Encyclopedia" asp-action="RequestFlow">Request Flow</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Demographics" asp-action="Index">Demographics</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Demographics" asp-action="Index">Index</a>
+                        <li class="nav-item dropdown">
+                            <button class="nav-link dropdown-toggle text-dark" 
+                                    type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Web Encyclopedia
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" asp-area="" 
+                                            asp-controller="Encyclopedia" asp-action="FormProcessing">Form Processing</a></li>
+                                <li><a class="dropdown-item" asp-area="" 
+                                    asp-controller="Encyclopedia" asp-action="RequestFlow">Request Flow</a></li>
+                            </ul>
                         </li>
                     </ul>
                 </div>

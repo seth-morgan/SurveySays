@@ -11,6 +11,11 @@ public class EncyclopediaController : Controller
         return View();
     }
 
+    public IActionResult FormProcessing()
+    {
+        return View();
+    }
+
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {
