@@ -199,7 +199,7 @@ public class DemographicViewModel
     public int? BirthYear { get; set; }
 
     [Required]
-    [StringLength(100)]
+    [StringLength(100, MinimumLength = 2)]
     public string Country { get; set; } = string.Empty;
 
     [Required]
