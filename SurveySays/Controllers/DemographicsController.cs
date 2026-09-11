@@ -8,12 +8,20 @@ public class DemographicsController : Controller
 {
     private static DemographicViewModel demographic = new();
 
+    /// <summary>
+    /// Sends the browser the Demographics index page.
+    /// </summary>
+    /// <returns> The IActionResult representing the index view. </returns>
     [HttpGet]
     public IActionResult Index()
     {
         return View(demographic);
     }
 
+    /// <summary>
+    ///  Sends the browser the Demographics edit page. If the demographic is null, it will send a new DemographicViewModel to the view.
+    /// </summary>
+    /// <returns> The IActionResult representing the edit view. </returns>
     [HttpGet]
     public IActionResult Edit()
     {
@@ -24,6 +32,11 @@ public class DemographicsController : Controller
         return View(demographic);
     }
 
+    /// <summary>
+    ///  Processes the demographic form submission. Validates the input and updates the demographic model if valid. If invalid, returns the edit view with validation errors.
+    /// </summary>
+    /// <param name="model"></param>
+    /// <returns> The IActionResult representing the edit view. </returns>
     [HttpPost]
     public IActionResult Edit(DemographicViewModel model)
     {
