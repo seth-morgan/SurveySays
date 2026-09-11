@@ -1,82 +1,211 @@
 @{
-    ViewData["Title"] = "Form Processing in ASP.NET Core MVC";
+    ViewData["Title"] = "How ASP.NET Core MVC Processes Forms";
 }
 
-<div class="container mt-4 mb-5">
-    <h1 class="mb-4">How ASP.NET Core MVC Handles a Page Request</h1>
+<article class="container mt-4 mb-5">
+    <header>
+        <h1 class="mb-4">How ASP.NET Core MVC Processes Forms</h1>
 
-    <p class="lead">
-        This article explains the fundamental request/response cycle that occurs when a browser requests a page in an ASP.NET Core MVC application.
-    </p>
+        <p class="lead">
+            This article explains how the Demographics form sends user input to an ASP.NET Core MVC application,
+            how that input becomes a ViewModel, and how the controller decides what should happen next.
+        </p>
+    </header>
 
     <figure class="text-center my-5">
-        <img src="~/images/request-flow.png"
-             alt="Diagram of the ASP.NET Core MVC request flow: browser sends GET request, 
-                  routing matches URL to HomeController.RequestFlow, controller returns a view, 
-                  Razor generates HTML, server sends HTTP 200 response, browser builds the DOM"
-             width="1519"
-             height="348"
+        <img src="~/images/form-processing.png"
+             alt="Diagram showing a browser requesting the Demographics edit form with GET, submitting form data with POST, ASP.NET Core binding and validating the DemographicViewModel, and then either returning the edit view or redirecting to the index page"
              class="img-fluid" />
         <figcaption class="text-muted mt-2">
-            The complete ASP.NET Core MVC request / response cycle
+            The Demographics form-processing cycle from the initial request through validation and redirect
         </figcaption>
     </figure>
 
-    <h2>The Browser Sends an HTTP Request</h2>
-    <p>
-        Everything begins when the user navigates to a URL or clicks a link. A request the browser sends to the server looks like this:
-    </p>
-    <pre class="bg-light p-3 rounded"><code>GET /Home/RequestFlow HTTP/1.1
-Host: localhost:5000</code></pre>
-    <p>
-        This request contains the HTTP method (<code>GET</code>), the path (<code>/Home/RequestFlow</code>), and the protocol version.
-    </p>
+    <section>
+        <h2>GET and POST Requests</h2>
 
-    <h2>ASP.NET Core Selects an Endpoint</h2>
-    <p>
-        When the request arrives, ASP.NET Core’s routing system examines the URL path and matches it to a controller action.
-        In this example:
-    </p>
-    <pre class="bg-light p-3 rounded"><code>/Home/RequestFlow  →  HomeController.RequestFlow()</code></pre>
-    <p>
-        ASP.NET's routing middleware selects the appropriate endpoint based on some attribute routing rules.
-    </p>
+        <p>
+            A <code>GET</code> request is normally used when the browser wants to retrieve a page from the server.
+            For example, opening the Demographics edit page might send:
+        </p>
 
-    <h2>The Controller Returns a View</h2>
-    <p>
-        Once the correct action method is selected, the controller executes. Usually this just returns a view:
-    </p>
-    <pre class="bg-light p-3 rounded"><code>public IActionResult RequestFlow()
-{
-    return View();
-}</code></pre>
-    <p>
-        The <code>View()</code> method tells the framework to render the Razor view file.
-        (<code>Views/Home/RequestFlow.cshtml</code>).
-    </p>
+        <pre class="bg-light p-3 rounded"><code>GET /Demographics/Edit</code></pre>
 
-    <h2>The Server Returns HTML</h2>
-    <p>
-        The Razor view engine processes the <code>.cshtml</code> file under the hood and generates pure HTML.
-        ASP.NET Core then packages that HTML into an HTTP response and sends it back to the browser:
-    </p>
-    <pre class="bg-light p-3 rounded"><code>HTTP/1.1 200 OK
-Content-Type: text/html
+        <p>
+            The server responds with the HTML form that the user can fill out.
+        </p>
 
-&lt;html&gt;
-    ...yada yada something here...
-&lt;/html&gt;</code></pre>
+        <p>
+            A <code>POST</code> request is used when the browser needs to send data back to the server.
+            When the user submits the Demographics form, the browser might send:
+        </p>
 
-    <h2>The Browser Receives and Renders the HTML</h2>
-    <p>
-        The browser never receives the controller code or the original <code>.cshtml</code> file.
-        It receives only the final HTML response. The browser then parses that HTML and constructs
-        the webpage that you can interact with.
-    </p>
+        <pre class="bg-light p-3 rounded"><code>POST /Demographics/Edit</code></pre>
+
+        <p>
+            In simple terms, the GET asks for the form, while the POST sends the completed form back to the application.
+        </p>
+    </section>
+
+    <section>
+        <h2>How Form Values Are Sent</h2>
+
+        <p>
+            When an HTML form is submitted, the browser sends the form controls as name/value pairs.
+            The <code>name</code> identifies the field, while the value contains the information entered or selected by the user.
+        </p>
+
+        <p>For example:</p>
+
+        <pre class="bg-light p-3 rounded"><code>&lt;input type="text" name="Age" value="21"&gt;</code></pre>
+
+        <p>
+            When submitted, this control sends a value similar to:
+        </p>
+
+        <pre class="bg-light p-3 rounded"><code>Age=21</code></pre>
+
+        <p>
+            The HTML <code>name</code> attribute is important because ASP.NET Core uses it to connect submitted form data
+            to properties in the ViewModel. If the ViewModel contains a property named <code>Age</code>, the submitted
+            value with the name <code>Age</code> can be placed into that property.
+        </p>
+    </section>
+
+    <section>
+        <h2>Model Binding Creates the ViewModel</h2>
+
+        <p>
+            ASP.NET Core uses a process called <strong>model binding</strong> to turn the submitted form values into a C# object.
+            When the controller's POST action accepts a <code>DemographicViewModel</code>, ASP.NET Core creates an instance
+            of that class and compares the submitted field names with its property names.
+        </p>
+
+        <p>
+            For example, if the browser sends:
+        </p>
+
+        <pre class="bg-light p-3 rounded"><code>Name=Alex
+Age=21</code></pre>
+
+        <p>
+            ASP.NET Core can create a <code>DemographicViewModel</code> whose <code>Name</code> property is
+            <code>"Alex"</code> and whose <code>Age</code> property is <code>21</code>.
+        </p>
+
+        <p>
+            This means the controller can work with a normal C# object instead of manually reading every value from the HTTP request.
+        </p>
+    </section>
+
+    <section>
+        <h2>Validation</h2>
+
+        <h3>Attribute-Based Validation</h3>
+
+        <p>
+            Attribute-based validation places rules directly on ViewModel properties. For example, a property can be marked
+            as required or limited to a certain numeric range. ASP.NET Core checks these rules automatically when it processes
+            the submitted model.
+        </p>
+
+        <h3>Manual Controller Validation</h3>
+
+        <p>
+            Validation can also be written directly in the controller. This is useful when the rule depends on application-specific
+            logic that does not fit neatly into an attribute. The controller can inspect the submitted model and manually add an
+            error to <code>ModelState</code>.
+        </p>
+
+        <p>
+            The main difference is that attribute-based validation defines rules with the ViewModel, while manual validation
+            explicitly checks rules inside the controller.
+        </p>
+    </section>
+
+    <section>
+        <h2>What ModelState.IsValid Means</h2>
+
+        <p>
+            <code>ModelState.IsValid</code> tells the controller whether the submitted data passed model binding and validation
+            without any recorded errors.
+        </p>
+
+        <p>
+            If it is <code>true</code>, the submitted model is valid. If it is <code>false</code>, at least one value could not
+            be accepted or at least one validation rule failed.
+        </p>
+    </section>
+
+    <section>
+        <h2>What Happens When the Form Is Invalid</h2>
+
+        <p>
+            If the POST request contains invalid data, the controller returns the Edit view again.
+            This lets the user see the validation messages, keep the values they already entered, and correct the problem.
+        </p>
+
+        <p>
+            Returning the Edit view makes more sense than redirecting because the user still needs to finish or correct the same form.
+        </p>
+    </section>
+
+    <section>
+        <h2>What Happens When the Form Is Valid</h2>
+
+        <p>
+            If the submitted model is valid, the controller can process or store the data and then redirect the browser to the Index action.
+        </p>
+
+        <p>
+            The browser then makes a new request:
+        </p>
+
+        <pre class="bg-light p-3 rounded"><code>GET /Demographics</code></pre>
+
+        <p>
+            Redirecting after a successful POST separates the form submission from the page shown afterward.
+            It also helps prevent the same POST request from being submitted again if the user refreshes the page.
+        </p>
+    </section>
+
+    <section>
+        <h2>The Complete Form-Processing Cycle</h2>
+
+        <ol>
+            <li>The browser sends <code>GET /Demographics/Edit</code>.</li>
+            <li>The server returns the Demographics form.</li>
+            <li>The user fills out the form and submits it.</li>
+            <li>The browser sends <code>POST /Demographics/Edit</code> with the form's name/value pairs.</li>
+            <li>ASP.NET Core creates and populates a <code>DemographicViewModel</code>.</li>
+            <li>The model is validated.</li>
+            <li>If the model is invalid, the Edit view is returned so the user can fix the form.</li>
+            <li>If the model is valid, the controller redirects to the Index action.</li>
+            <li>The browser follows the redirect with <code>GET /Demographics</code>.</li>
+        </ol>
+    </section>
+
+    <section>
+        <h2>Why Static Data Disappears After a Restart</h2>
+
+        <p>
+            The Demographics example may temporarily store data in a <code>static</code> field.
+            A static field stays in memory while the application is running, so multiple requests can access the same value.
+        </p>
+
+        <p>
+            However, that data only exists in the application's memory. When the application stops or restarts,
+            its memory is cleared and the static field is initialized again. This is why the stored demographic data disappears.
+        </p>
+
+        <p>
+            Permanent information is normally stored somewhere persistent, such as a database, instead of only in a static field.
+        </p>
+    </section>
 
     <hr class="my-5" />
 
     <p class="text-muted">
-        <em>This page is a learning exercise demonstrating the core ASP.NET Core MVC request pipeline.</em>
+        <em>This page is a learning exercise demonstrating how ASP.NET Core MVC processes submitted form data.</em>
     </p>
-</div>
+</article>
