@@ -39,7 +39,7 @@ public class DemographicsController : Controller
             if (model.NumberOfYearsWorked < 0 || model.NumberOfYearsWorked > 80)
             {
                 ModelState.AddModelError(
-                    nameof(model.BirthYear),
+                    nameof(model.NumberOfYearsWorked),
                     "Years worked must fall between 0 and 80 years."
                 );
             }
@@ -49,7 +49,7 @@ public class DemographicsController : Controller
             if (model.NumberOfYearsWorked != null && model.NumberOfYearsWorked != 0)
             {
                 ModelState.AddModelError(
-                    nameof(model.BirthYear),
+                    nameof(model.NumberOfYearsWorked),
                     "Cannot have any years worked without a job"
                 );
             }
