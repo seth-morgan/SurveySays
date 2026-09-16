@@ -16,6 +16,11 @@ public class EncyclopediaController : Controller
         return View();
     }
 
+    public IActionResult WebRequest()
+    {
+        return View();
+    }
+
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {
