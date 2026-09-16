@@ -121,12 +121,11 @@ sudo apt install nginx</code></pre>
     <p>Two server blocks do all the work here: one redirects HTTP to HTTPS, and the other handles TLS and passes the request on to our app's port.</p>
 
     <figure class="text-center my-4">
-      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Reverse_proxy_h2g2bob.svg"
+      <img src="/images/Encyclopedia/reverse_proxy_process.png"
            alt="Diagram of a reverse proxy sitting between clients on the internet and internal servers"
-           width="500" height="188" class="img-fluid" />
+           class="img-fluid" />
       <figcaption class="text-muted mt-2">
-        A reverse proxy standing between the internet and the real server. Source:
-        <a href="https://commons.wikimedia.org/wiki/File:Reverse_proxy_h2g2bob.svg">Wikimedia Commons</a>
+        A reverse proxy standing between the internet and the real server.
       </figcaption>
     </figure>
 
@@ -176,23 +175,19 @@ sudo chown -R ubuntu:ubuntu /var/www/&lt;app-name&gt;</code></pre>
 
     <p>From inside your local <code>./publish</code> folder:</p>
     <pre class="bg-light p-3 rounded"><code>rsync -avP -e "ssh -i ~/.ssh/your-key.pem" ./ ubuntu@@&lt;ELASTIC_IP&gt;:/var/www/&lt;app-name&gt;/publish/</code></pre>
-    <p>
-      Watch the trailing slash on <code>./</code> — it means "copy what's inside this folder," not
-      "copy the folder itself." Miss it and you'll end up with an extra nested <code>publish</code> folder.
-    </p>
-
-    <figure class="text-center my-4">
-      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Upload.svg"
-           alt="Simple green upward arrow icon representing uploading files"
-           width="180" height="228" class="img-fluid" />
-      <figcaption class="text-muted mt-2">
-        Same idea as any file upload, just over SSH. Source:
-        <a href="https://commons.wikimedia.org/wiki/File:Upload.svg">Wikimedia Commons</a>
-      </figcaption>
-    </figure>
 
     <p><strong>Checkpoint:</strong> your app's <code>.dll</code> and its dependencies show up under
       <code>/var/www/&lt;app-name&gt;/publish</code>, owned by <code>ubuntu</code>.</p>
+
+    <figure class="text-center my-4">
+      <img src="/images/Encyclopedia/rsync.jpg"
+           alt="Diagram showing how rsync copies files from a local folder to a remote server over SSH by comparing to the old file"
+           class="img-fluid" />
+      <figcaption class="text-muted mt-2">
+        Rsync compares the local and remote folders and only copies the differences, so it's fast after the first time.
+      </figcaption>
+    </figure>
+
     <p><a href="#walkthrough">Back to the six steps</a></p>
   </section>
 
@@ -233,16 +228,6 @@ sudo systemctl enable &lt;app-name&gt;.service</code></pre>
     <pre class="bg-light p-3 rounded"><code>sudo systemctl start &lt;app-name&gt;.service
 sudo systemctl status &lt;app-name&gt;.service</code></pre>
 
-    <figure class="text-center my-4">
-      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Simple_cog.svg"
-           alt="Simple gray gear icon representing a background service"
-           width="140" height="140" class="img-fluid" />
-      <figcaption class="text-muted mt-2">
-        <code>Restart=always</code> plus <code>RestartSec=10</code> means a crash turns into a ten second pause, not real downtime. Source:
-        <a href="https://commons.wikimedia.org/wiki/File:Simple_cog.svg">Wikimedia Commons</a>
-      </figcaption>
-    </figure>
-
     <p><a href="#walkthrough">Back to the six steps</a></p>
   </section>
 
@@ -267,6 +252,12 @@ sudo systemctl status &lt;app-name&gt;.service</code></pre>
 
     <h3 class="mt-4">When Something's Off</h3>
 
+    <figure class="text-center my-4">
+      <img src="/images/Encyclopedia/error.png"
+           alt="Red error symbol"
+           class="img-fluid" height="100" width="100" />
+    </figure>
+
     <p><strong>The service won't start.</strong> Check the last 100 lines with <code>journalctl -u &lt;app&gt;.service -n 100 --no-pager</code>. Double-check the <code>.dll</code> name, <code>WorkingDirectory</code>, and runtime version match what's actually on disk, and that <code>ubuntu</code> can read those files.</p>
 
     <p><strong><code>nginx -t</code> fails.</strong> It'll usually point right at the problem line — a missing semicolon, a stray brace, a typo in the domain, or a certificate path that doesn't exist yet.</p>
@@ -277,11 +268,4 @@ sudo systemctl status &lt;app-name&gt;.service</code></pre>
 
     <p><strong>Done</strong> once the service says active, Nginx passes its syntax check, and the site loads over HTTPS in an actual browser.</p>
   </section>
-
-  <hr class="my-4" />
-
-  <p class="text-muted">
-    <em>Notes from the CS 3550 deployment lecture, written up so we can follow them again later.</em>
-  </p>
-
 </div>
