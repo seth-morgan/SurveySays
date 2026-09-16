@@ -12,7 +12,6 @@
   </p>
 
   <nav class="mb-5" aria-label="Page contents">
-    <p><a href="#overview">Overview</a></p>
     <p><a href="#walkthrough">The six steps, quickly</a></p>
     <p><a href="#step-prepare">Prepare the app locally</a></p>
     <p><a href="#step-server">Set up the server</a></p>
@@ -22,33 +21,7 @@
     <p><a href="#verify">Verify and troubleshoot</a></p>
   </nav>
 
-  <section id="overview">
-    <h2>What "Deploying" Actually Means Here</h2>
-    <p>
-      This whole process is really just three smaller problems: build the app, get the
-      server ready for it, and make sure it keeps running after you close your laptop. That's
-      it. Once you think of it that way the commands make a lot more sense.
-    </p>
-
-    <figure class="text-center my-4">
-      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Client-server-model.svg"
-           alt="Diagram showing a client (browser) sending a request to a server and the server sending back a response"
-           width="500" height="300" class="img-fluid" />
-      <figcaption class="text-muted mt-2">
-        A browser asking a server for something and getting a response back. Source:
-        <a href="https://commons.wikimedia.org/wiki/File:Client-server-model.svg">Wikimedia Commons</a>
-      </figcaption>
-    </figure>
-
-    <p>
-      Nginx isn't running our code. It just sits in front of the app and passes requests along.
-      Public traffic hits ports 80 and 443, and Nginx forwards it to our app, which only listens
-      on <code>127.0.0.1:5000</code> and can't be reached directly from outside. That's also why
-      we need the forwarded-headers middleware — the app has to be told what the request actually
-      looked like before Nginx touched it, since otherwise it just sees everything as coming from
-      Nginx itself.
-    </p>
-
+  <section>
     <p>
       <strong class="text-danger">Before you start:</strong> have your domain pointed at the
       instance's Elastic IP, the security group open on 22, 80, and 443, and the right .NET
@@ -60,9 +33,7 @@
   <hr class="my-4">
 
   <section id="walkthrough">
-    <h2>The Six Steps, Quickly</h2>
-    <p>If you've done this before and just need a refresher, here's the whole thing in order. Each line links to the full instructions below if you need them.</p>
-
+    <h2>The Six Steps</h2>
     <ol>
       <li>
         Add the forwarded-headers middleware and run <code>dotnet publish -c Release</code>.
