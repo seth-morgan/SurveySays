@@ -1,0 +1,316 @@
+@{
+    ViewData["Title"] = "How a Web Request Reaches an ASP.NET Core Application";
+}
+
+<div class="container mt-4 mb-5">
+
+  <h1 class="mb-3">Getting a Linux Box on EC2 to Run Your App</h1>
+
+  <p class="lead">
+    This is a walkthrough of how we shipped an ASP.NET Core MVC app to a plain Ubuntu EC2
+    instance: publish it, copy it over, put Nginx in front of it, and keep it running with systemd.
+  </p>
+
+  <nav class="mb-5" aria-label="Page contents">
+    <p><a href="#overview">Overview</a></p>
+    <p><a href="#walkthrough">The six steps, quickly</a></p>
+    <p><a href="#step-prepare">Prepare the app locally</a></p>
+    <p><a href="#step-server">Set up the server</a></p>
+    <p><a href="#step-nginx">Configure Nginx</a></p>
+    <p><a href="#step-transfer">Transfer the build</a></p>
+    <p><a href="#step-service">Run it as a service</a></p>
+    <p><a href="#verify">Verify and troubleshoot</a></p>
+  </nav>
+
+  <section id="overview">
+    <h2>What "Deploying" Actually Means Here</h2>
+    <p>
+      This whole process is really just three smaller problems: build the app, get the
+      server ready for it, and make sure it keeps running after you close your laptop. That's
+      it. Once you think of it that way the commands make a lot more sense.
+    </p>
+
+    <figure class="text-center my-4">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Client-server-model.svg"
+           alt="Diagram showing a client (browser) sending a request to a server and the server sending back a response"
+           width="500" height="300" class="img-fluid" />
+      <figcaption class="text-muted mt-2">
+        A browser asking a server for something and getting a response back. Source:
+        <a href="https://commons.wikimedia.org/wiki/File:Client-server-model.svg">Wikimedia Commons</a>
+      </figcaption>
+    </figure>
+
+    <p>
+      Nginx isn't running our code. It just sits in front of the app and passes requests along.
+      Public traffic hits ports 80 and 443, and Nginx forwards it to our app, which only listens
+      on <code>127.0.0.1:5000</code> and can't be reached directly from outside. That's also why
+      we need the forwarded-headers middleware — the app has to be told what the request actually
+      looked like before Nginx touched it, since otherwise it just sees everything as coming from
+      Nginx itself.
+    </p>
+
+    <p>
+      <strong class="text-danger">Before you start:</strong> have your domain pointed at the
+      instance's Elastic IP, the security group open on 22, 80, and 443, and the right .NET
+      runtime already installed on the server. Everything below assumes those three things are
+      already done.
+    </p>
+  </section>
+
+  <hr class="my-4">
+
+  <section id="walkthrough">
+    <h2>The Six Steps, Quickly</h2>
+    <p>If you've done this before and just need a refresher, here's the whole thing in order. Each line links to the full instructions below if you need them.</p>
+
+    <ol>
+      <li>
+        Add the forwarded-headers middleware and run <code>dotnet publish -c Release</code>.
+        <a href="#step-prepare">Prepare the app locally</a>
+      </li>
+      <li>
+        SSH in, check the .NET runtime matches, install Nginx (don't start it yet).
+        <a href="#step-server">Set up the server</a>
+      </li>
+      <li>
+        Write the Nginx config and reload once <code>nginx -t</code> passes.
+        <a href="#step-nginx">Configure Nginx</a>
+      </li>
+      <li>
+        Make <code>/var/www/&lt;app&gt;</code> and <code>rsync</code> your publish folder into it.
+        <a href="#step-transfer">Transfer the build</a>
+      </li>
+      <li>
+        Write a systemd unit file, reload the daemon, enable it, start it.
+        <a href="#step-service">Run it as a service</a>
+      </li>
+      <li>
+        Check the service, the port, Nginx, and then the actual site.
+        <a href="#verify">Verify</a>
+      </li>
+    </ol>
+  </section>
+
+  <hr class="my-4">
+
+  <p class="text-muted">Below is the long version of each of those six steps.</p>
+
+  <section id="step-prepare" class="my-4">
+    <h2>Prepare the App Locally</h2>
+    <p>
+      Since Nginx is the only thing that talks to the outside world, our app needs to be told
+      what a request actually looked like before Nginx got to it. Otherwise it thinks every
+      request came from <code>127.0.0.1</code> over plain HTTP, which breaks redirects and
+      anything that checks whether the connection was secure.
+    </p>
+
+    <p>Add this to your <code>using</code> directives in <code>Program.cs</code>:</p>
+    <pre class="bg-light p-3 rounded"><code>using Microsoft.AspNetCore.HttpOverrides;</code></pre>
+
+    <p>Then, right after <code>var app = builder.Build();</code>, add:</p>
+    <pre class="bg-light p-3 rounded"><code>app.UseForwardedHeaders(new ForwardedHeadersOptions
+{
+    ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto
+});</code></pre>
+
+    <p>This tells the app to trust the <code>X-Forwarded-For</code> and <code>X-Forwarded-Proto</code> headers that Nginx adds to every request. Now publish a Release build:</p>
+    <pre class="bg-light p-3 rounded"><code>dotnet publish -c Release -o ./publish</code></pre>
+
+    <p>Open the <code>./publish</code> folder and check that your <code>.dll</code> and all its dependencies are actually there. This is the exact folder we copy to the server later.</p>
+
+    <p><strong>Checkpoint:</strong> the publish command finishes with no errors, and your app's <code>.dll</code> is sitting in <code>./publish</code>.</p>
+    <p><a href="#walkthrough">Back to the six steps</a></p>
+  </section>
+
+  <hr class="my-4">
+
+  <section id="step-server" class="my-4">
+    <h2>Set Up the Server</h2>
+    <p>Make sure the box can even run the app before you bother copying anything to it.</p>
+
+    <p>SSH in and check the runtime:</p>
+    <pre class="bg-light p-3 rounded"><code>dotnet --info</code></pre>
+    <p>Compare it to your project's target framework. A mismatch here is one of the most common reasons systemd won't start the app later.</p>
+
+    <p>Install Nginx:</p>
+    <pre class="bg-light p-3 rounded"><code>sudo apt update
+sudo apt install nginx</code></pre>
+
+    <p>Open the site config (back it up first if this server already hosts something else):</p>
+    <pre class="bg-light p-3 rounded"><code>sudo nano /etc/nginx/sites-available/default</code></pre>
+
+    <p><strong class="text-danger">Stop here if the runtime is missing.</strong> Install the matching .NET runtime before going further, or systemd will just quietly fail later.</p>
+    <p><a href="#walkthrough">Back to the six steps</a></p>
+  </section>
+
+  <hr class="my-4">
+
+  <section id="step-nginx" class="my-4">
+    <h2>Configure Nginx</h2>
+    <p>Two server blocks do all the work here: one redirects HTTP to HTTPS, and the other handles TLS and passes the request on to our app's port.</p>
+
+    <figure class="text-center my-4">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Reverse_proxy_h2g2bob.svg"
+           alt="Diagram of a reverse proxy sitting between clients on the internet and internal servers"
+           width="500" height="188" class="img-fluid" />
+      <figcaption class="text-muted mt-2">
+        A reverse proxy standing between the internet and the real server. Source:
+        <a href="https://commons.wikimedia.org/wiki/File:Reverse_proxy_h2g2bob.svg">Wikimedia Commons</a>
+      </figcaption>
+    </figure>
+
+    <p>Paste this into <code>/etc/nginx/sites-available/default</code>:</p>
+    <pre class="bg-light p-3 rounded"><code>server {
+    listen 80;
+    server_name yourdomain.com www.yourdomain.com;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name yourdomain.com www.yourdomain.com;
+
+    # certificate lines from Certbot go here
+
+    location / {
+        proxy_pass http://127.0.0.1:5000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}</code></pre>
+
+    <p>Test it before touching the running service:</p>
+    <pre class="bg-light p-3 rounded"><code>sudo nginx -t</code></pre>
+    <p>Then reload it and make sure it comes back after a reboot:</p>
+    <pre class="bg-light p-3 rounded"><code>sudo systemctl restart nginx
+sudo systemctl enable nginx</code></pre>
+
+    <p><strong class="text-danger">No certificate yet?</strong> The 443 block needs real
+      <code>ssl_certificate</code> and <code>ssl_certificate_key</code> paths or <code>nginx -t</code>
+      will just fail. Deploy the HTTP-only version first, run Certbot, then add the 443 block above.</p>
+    <p><a href="#walkthrough">Back to the six steps</a></p>
+  </section>
+
+  <hr class="my-4">
+
+  <section id="step-transfer" class="my-4">
+    <h2>Transfer the Build</h2>
+    <p>Nginx can proxy traffic now, but there's nothing on the other end yet. Give the app a folder on the server and copy the publish output into it.</p>
+
+    <pre class="bg-light p-3 rounded"><code>sudo mkdir -p /var/www/&lt;app-name&gt;
+sudo chown -R ubuntu:ubuntu /var/www/&lt;app-name&gt;</code></pre>
+
+    <p>From inside your local <code>./publish</code> folder:</p>
+    <pre class="bg-light p-3 rounded"><code>rsync -avP -e "ssh -i ~/.ssh/your-key.pem" ./ ubuntu@@&lt;ELASTIC_IP&gt;:/var/www/&lt;app-name&gt;/publish/</code></pre>
+    <p>
+      Watch the trailing slash on <code>./</code> — it means "copy what's inside this folder," not
+      "copy the folder itself." Miss it and you'll end up with an extra nested <code>publish</code> folder.
+    </p>
+
+    <figure class="text-center my-4">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Upload.svg"
+           alt="Simple green upward arrow icon representing uploading files"
+           width="180" height="228" class="img-fluid" />
+      <figcaption class="text-muted mt-2">
+        Same idea as any file upload, just over SSH. Source:
+        <a href="https://commons.wikimedia.org/wiki/File:Upload.svg">Wikimedia Commons</a>
+      </figcaption>
+    </figure>
+
+    <p><strong>Checkpoint:</strong> your app's <code>.dll</code> and its dependencies show up under
+      <code>/var/www/&lt;app-name&gt;/publish</code>, owned by <code>ubuntu</code>.</p>
+    <p><a href="#walkthrough">Back to the six steps</a></p>
+  </section>
+
+  <hr class="my-4">
+
+  <section id="step-service" class="my-4">
+    <h2>Run It as a Service</h2>
+    <p>A systemd unit means we don't have to keep an SSH window open forever. It starts the app on boot, and starts it back up on its own if it crashes.</p>
+
+    <p>Clear the port in case something's still using it (empty output here just means it was already free):</p>
+    <pre class="bg-light p-3 rounded"><code>sudo fuser -k 5000/tcp</code></pre>
+
+    <p>Create the unit file:</p>
+    <pre class="bg-light p-3 rounded"><code>sudo nano /etc/systemd/system/&lt;app-name&gt;.service</code></pre>
+
+    <p>Fill it in:</p>
+    <pre class="bg-light p-3 rounded"><code>[Unit]
+Description=&lt;App Name&gt; ASP.NET Core Application
+
+[Service]
+WorkingDirectory=/var/www/&lt;app-name&gt;/publish
+ExecStart=/usr/bin/dotnet /var/www/&lt;app-name&gt;/publish/&lt;AppName&gt;.dll
+Restart=always
+RestartSec=10
+KillSignal=SIGINT
+SyslogIdentifier=dotnet-&lt;app-name&gt;
+User=ubuntu
+Environment=ASPNETCORE_ENVIRONMENT=Production
+
+[Install]
+WantedBy=multi-user.target</code></pre>
+
+    <p>Reload systemd (needed any time a unit file changes) and enable it so it starts on boot:</p>
+    <pre class="bg-light p-3 rounded"><code>sudo systemctl daemon-reload
+sudo systemctl enable &lt;app-name&gt;.service</code></pre>
+
+    <p>Start it and check on it:</p>
+    <pre class="bg-light p-3 rounded"><code>sudo systemctl start &lt;app-name&gt;.service
+sudo systemctl status &lt;app-name&gt;.service</code></pre>
+
+    <figure class="text-center my-4">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Simple_cog.svg"
+           alt="Simple gray gear icon representing a background service"
+           width="140" height="140" class="img-fluid" />
+      <figcaption class="text-muted mt-2">
+        <code>Restart=always</code> plus <code>RestartSec=10</code> means a crash turns into a ten second pause, not real downtime. Source:
+        <a href="https://commons.wikimedia.org/wiki/File:Simple_cog.svg">Wikimedia Commons</a>
+      </figcaption>
+    </figure>
+
+    <p><a href="#walkthrough">Back to the six steps</a></p>
+  </section>
+
+  <hr class="my-4">
+
+  <section id="verify" class="my-4">
+    <h2>Verify the Whole Chain</h2>
+    <p>Work outward from the app to the public URL. Each check rules out one layer.</p>
+
+    <table class="table">
+      <thead>
+        <tr><th>Layer</th><th>Command / action</th><th>Expected result</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Service</td><td><code>sudo systemctl status &lt;app&gt;.service</code></td><td><code>active (running)</code></td></tr>
+        <tr><td>App port</td><td><code>curl -I http://127.0.0.1:5000</code></td><td>An HTTP response from the app</td></tr>
+        <tr><td>Nginx</td><td><code>sudo nginx -t</code></td><td>Syntax OK, test successful</td></tr>
+        <tr><td>Public site</td><td>Open <code>https://yourdomain.com</code></td><td>Page loads over HTTPS</td></tr>
+        <tr><td>Boot</td><td><code>sudo systemctl is-enabled &lt;app&gt; nginx</code></td><td>Both say <code>enabled</code></td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="mt-4">When Something's Off</h3>
+
+    <p><strong>The service won't start.</strong> Check the last 100 lines with <code>journalctl -u &lt;app&gt;.service -n 100 --no-pager</code>. Double-check the <code>.dll</code> name, <code>WorkingDirectory</code>, and runtime version match what's actually on disk, and that <code>ubuntu</code> can read those files.</p>
+
+    <p><strong><code>nginx -t</code> fails.</strong> It'll usually point right at the problem line — a missing semicolon, a stray brace, a typo in the domain, or a certificate path that doesn't exist yet.</p>
+
+    <p><strong>502 Bad Gateway.</strong> Nginx is up but nobody's answering. Check that the service is active and actually bound to <code>127.0.0.1:5000</code>, then look at the service log for a crash on startup.</p>
+
+    <p><strong>HTTP works, HTTPS doesn't.</strong> Make sure Certbot's certificate lines are really in the 443 block, that port 443 is open in the security group, and that DNS actually points to the Elastic IP.</p>
+
+    <p><strong>Done</strong> once the service says active, Nginx passes its syntax check, and the site loads over HTTPS in an actual browser.</p>
+  </section>
+
+  <hr class="my-4" />
+
+  <p class="text-muted">
+    <em>Notes from the CS 3550 deployment lecture, written up so we can follow them again later.</em>
+  </p>
+
+</div>
