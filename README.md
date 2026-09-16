@@ -4,6 +4,8 @@ Authors: Seth Morgan and Ryan Pointer
 
 GitHub Usernames: seth-morgan and point-o
 
+Domains: ryanpointer.org (Ryan Pointer) and seth-orion.org (Seth Morgan)
+
 Description:
 Survey Says is a web game where the user is prompted to answer a series of questions. The answers from all users are pooled and the game will then have the user guess what the majority of players answered. 
 The game is structured in a ASP.NET Core Model-View-Controller (MVC) application.
