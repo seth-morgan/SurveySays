@@ -13,7 +13,7 @@ public class DemographicsController : Controller
     /// Sends the browser the Demographics index page.
     /// </summary>
     /// <returns> The IActionResult representing the index view. </returns>
-    [Authorize(Roles = "student, admin")]
+    [Authorize(Roles = "student, Admin")]
     [HttpGet]
     public IActionResult Index()
     {
@@ -25,7 +25,7 @@ public class DemographicsController : Controller
     /// </summary>
     /// <returns> The IActionResult representing the edit view. </returns>
     [HttpGet]
-    [Authorize(Roles = "admin")]
+    [Authorize(Roles = "Admin")]
     public IActionResult Edit()
     {
         if (demographic == null)
@@ -41,7 +41,7 @@ public class DemographicsController : Controller
     /// <param name="model"></param>
     /// <returns> The IActionResult representing the edit view. </returns>
     [HttpPost]
-    [Authorize(Roles = "admin")]
+    [Authorize(Roles = "Admin")]
     public IActionResult Edit(DemographicViewModel model)
     {
         if (model.BirthYear < 1900 || model.BirthYear > DateTime.Now.Year)

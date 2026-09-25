@@ -5,7 +5,7 @@ using SurveySays.Models;
 
 namespace SurveySays.Controllers;
 
-[Authorize(Roles = "student, admin")]
+[Authorize(Roles = "student, Admin")]
 public class EncyclopediaController : Controller
 {
     public IActionResult RequestFlow()

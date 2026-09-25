@@ -56,4 +56,10 @@ app.MapControllerRoute(
 
 app.MapRazorPages();
 
+// seeder runs before startup
+using (var scope = app.Services.CreateScope())
+{
+    await DbInitializerAndSeeder.SeedAsync(scope.ServiceProvider);
+}
+
 app.Run();
