@@ -13,7 +13,7 @@ public class DemographicsController : Controller
     /// Sends the browser the Demographics index page.
     /// </summary>
     /// <returns> The IActionResult representing the index view. </returns>
-    [Authorize(Roles = "student, Admin")]
+    [Authorize(Roles = "Student, Admin")]
     [HttpGet]
     public IActionResult Index()
     {

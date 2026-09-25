@@ -9,7 +9,9 @@
 {
     <h1>Demographics</h1>
     <p>No demographic information has been saved yet.</p>
-    <a asp-action="Edit">Add your demographic information</a>
+    @if (User.IsInRole("Admin")){
+        <a asp-action="Edit">Add your demographic information</a>
+    }
 }
 else
 {

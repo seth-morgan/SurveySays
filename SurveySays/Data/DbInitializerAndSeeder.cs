@@ -20,79 +20,87 @@ public static class DbInitializerAndSeeder
         await context.Database.EnsureCreatedAsync();
 
         // ------------------------------------------------------------
-        // 2. Make sure the Admin role exists.
+        // 2. Make sure the Admin and Student role exists.
         // ------------------------------------------------------------
-        const string adminRole = "Admin";
+        string[] roles = { "Admin", "Student" };
 
-        if (!await roleManager.RoleExistsAsync(adminRole))
+        foreach (string role in roles)
         {
-            var roleResult = await roleManager.CreateAsync(
-                new IdentityRole(adminRole));
-
-            if (!roleResult.Succeeded)
+            if (!await roleManager.RoleExistsAsync(role))
             {
-                throw new Exception(
-                    "Could not create Admin role: " +
-                    string.Join("; ",
-                        roleResult.Errors.Select(e => e.Description)));
+                var roleResult = await roleManager.CreateAsync(
+                    new IdentityRole(role));
+
+                if (!roleResult.Succeeded)
+                {
+                    throw new Exception(
+                        $"Could not create role {role}: " +
+                        string.Join("; ",
+                            roleResult.Errors.Select(e => e.Description)));
+                }
             }
         }
 
-        // ------------------------------------------------------------
-        // 3. Make sure the default admin user exists.
-        // ------------------------------------------------------------
-        const string adminEmail = "admin@surveysays.org";
-        const string adminPassword = "xyzzy123";
-
-        var adminUser = await userManager.FindByEmailAsync(adminEmail);
-
-        if (adminUser == null)
+        var seedUsers = new[]
         {
-            adminUser = new ApplicationUser
+            new { Email = "admin@surveysays.org", Role = "Admin" },
+            new { Email = "student@surveysays.org", Role = "Student" },
+            new { Email = "rando@rando.com", Role = (string?)null }
+        };
+
+        const string seedPassword = "xyzzy123";
+
+        foreach (var seedUser in seedUsers)
+        {
+            var user =
+                await userManager.FindByEmailAsync(seedUser.Email);
+
+            // Create the user only if they do not already exist.
+            if (user == null)
             {
-                UserName = adminEmail,
-                Email = adminEmail,
-                EmailConfirmed = true,
+                user = new ApplicationUser
+                {
+                    UserName = seedUser.Email,
+                    Email = seedUser.Email,
+                    EmailConfirmed = true
+                };
 
-                // Normally CreateAsync(user, password) would check the
-                // configured Identity password rules.
-                //
-                // We deliberately hash this known seed password ourselves
-                // so this particular account does not have to satisfy
-                // the normal password policy.
-                PasswordHash = userManager.PasswordHasher.HashPassword(
-                    adminUser,
-                    adminPassword)
-            };
+                var userResult =
+                    await userManager.CreateAsync(
+                        user,
+                        seedPassword);
 
-            // This overload creates the user without running the
-            // password validator. The password is already hashed above.
-            var userResult = await userManager.CreateAsync(adminUser);
-
-            if (!userResult.Succeeded)
-            {
-                throw new Exception(
-                    "Could not create admin user: " +
-                    string.Join("; ",
-                        userResult.Errors.Select(e => e.Description)));
+                if (!userResult.Succeeded)
+                {
+                    throw new Exception(
+                        $"Could not create user {seedUser.Email}: " +
+                        string.Join("; ",
+                            userResult.Errors.Select(
+                                error => error.Description)));
+                }
             }
-        }
 
-        // ------------------------------------------------------------
-        // 4. Make sure the admin user belongs to the Admin role.
-        // ------------------------------------------------------------
-        if (!await userManager.IsInRoleAsync(adminUser, adminRole))
-        {
-            var roleResult = await userManager.AddToRoleAsync(
-                adminUser,
-                adminRole);
-
-            if (!roleResult.Succeeded)
+            // Assign the role if this user is supposed to have one
+            // and does not already have it.
+            if (seedUser.Role != null &&
+                !await userManager.IsInRoleAsync(
+                    user,
+                    seedUser.Role))
             {
-                throw new Exception(
-                    "Could not add admin user to Admin role: " +
-                    string.Join("; ",
-                        roleResult.Errors.Select(e => e.Description)));
+                var roleResult =
+                    await userManager.AddToRoleAsync(
+                        user,
+                        seedUser.Role);
+
+                if (!roleResult.Succeeded)
+                {
+                    throw new Exception(
+                        $"Could not add {seedUser.Email} " +
+                        $"to role {seedUser.Role}: " +
+                        string.Join("; ",
+                            roleResult.Errors.Select(
+                                error => error.Description)));
+                }
             }
         }
     }
