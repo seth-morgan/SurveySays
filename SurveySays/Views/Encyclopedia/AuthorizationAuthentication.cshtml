@@ -11,6 +11,15 @@
             how ASP.NET Core Identity implements both, and where declarative framework tools ("magic")
             meet imperative application code ("manual").
         </p>
+
+        <figure class="text-center my-5">
+            <img src="~/images/Encyclopedia/auth_flow.png"
+                alt="High level flow diagram showing the pipeline of a request being authenticated, then authorized, then the response being returned. Also shows what happens if a user is not authenticated or not authorized."
+                class="img-fluid" />
+            <figcaption class="text-muted mt-2">
+                Simple model showing the flow of a request through authentication and authorization. The user must be authenticated before authorization can be evaluated. If either fails, the request is denied or the user is sent to the login page.
+        </figure>
+
     </header>
 
     <section>
@@ -32,6 +41,15 @@
         <pre class="bg-light p-3 rounded"><code>app.UseAuthentication(); // 1. Determine user identity
 app.UseAuthorization();  // 2. Evaluate access permissions</code></pre>
     </section>
+
+    <figure class="text-center my-5">
+        <img src="~/images/Encyclopedia/authentication_and_authorization.png"
+             alt="Authentication and Authorization process diagram. Shows pipeline from request to authentication to authorization to response."
+             class="img-fluid" height="300" width="500"/> 
+        <figcaption class="text-muted mt-2">
+            Model showing flow between authentication and authorization. The request is first authenticated, then authorized, before the data is accessed.
+        </figcaption>
+    </figure>
 
     <section>
         <h2>ASP.NET Core Identity Architecture</h2>
@@ -79,7 +97,7 @@ app.UseAuthorization();  // 2. Evaluate access permissions</code></pre>
         </p>
 
         <ul>
-            <li><strong>UI Rendering:</strong> Conditionally showing or hiding elements in Razor views using <code>@if (User.IsInRole("admin"))</code>.</li>
+            <li><strong>UI Rendering:</strong> Conditionally showing or hiding elements in Razor views using role checking.</li>
             <li><strong>Controller Inspection:</strong> Explicitly checking permissions or retrieving the current user's ID via <code>User.FindFirst(ClaimTypes.NameIdentifier)?.Value</code>.</li>
             <li><strong>Database Seeding:</strong> Idempotently creating default roles and initial seed accounts in C# during application startup.</li>
         </ul>
