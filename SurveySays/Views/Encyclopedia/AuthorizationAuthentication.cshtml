@@ -1,0 +1,111 @@
+@{
+    ViewData["Title"] = "Authorization and Authentication";
+}
+
+<article class="container mt-4 mb-5">
+    <header>
+        <h1 class="mb-4">Authentication, Authorization, and ASP.NET Core Identity</h1>
+
+        <p class="lead">
+            This article explains the difference between authentication and authorization,
+            how ASP.NET Core Identity implements both, and where declarative framework tools ("magic")
+            meet imperative application code ("manual").
+        </p>
+    </header>
+
+    <section>
+        <h2>Authentication vs. Authorization</h2>
+
+        <p>
+            Although closely related, authentication and authorization serve two distinct purposes:
+        </p>
+
+        <ul>
+            <li><strong>Authentication (AuthN):</strong> Answers <em>"Who are you?"</em> It verifies identity using credentials such as passwords or external Google OAuth tokens. Once verified, ASP.NET Core assigns a <code>ClaimsPrincipal</code> to the current request.</li>
+            <li><strong>Authorization (AuthZ):</strong> Answers <em>"What are you allowed to do?"</em> It evaluates the verified user against roles, policies, or permissions to decide if access should be granted.</li>
+        </ul>
+
+        <p>
+            Authentication must always run before authorization. In <code>Program.cs</code>, the middleware pipeline enforces this exact sequence:
+        </p>
+
+        <pre class="bg-light p-3 rounded"><code>app.UseAuthentication(); // 1. Determine user identity
+app.UseAuthorization();  // 2. Evaluate access permissions</code></pre>
+    </section>
+
+    <section>
+        <h2>ASP.NET Core Identity Architecture</h2>
+
+        <p>
+            ASP.NET Core Identity provides a complete membership framework built around several primary services:
+        </p>
+
+        <ul>
+            <li><strong><code>UserManager&lt;TUser&gt;</code>:</strong> Manages user accounts, queries, and password hashing (passwords are salted and hashed cryptographically—never stored as plain text).</li>
+            <li><strong><code>SignInManager&lt;TUser&gt;</code>:</strong> Manages sign-in/sign-out operations, encrypted session cookies, and external OAuth workflows.</li>
+            <li><strong><code>RoleManager&lt;TRole&gt;</code>:</strong> Creates and organizes roles (such as <code>admin</code> or <code>student</code>).</li>
+            <li><strong><code>ApplicationDbContext</code>:</strong> Inherits from <code>IdentityDbContext</code> and maps identity records to relational database tables (like <code>AspNetUsers</code> and <code>AspNetUserRoles</code> in PostgreSQL).</li>
+        </ul>
+
+        <h3>Stateless HTTP and Session Cookies</h3>
+        <p>
+            Because HTTP is stateless, Identity issues an encrypted, HTTP-only authentication cookie upon login.
+            On subsequent visits, <code>app.UseAuthentication()</code> decrypts this cookie and populates <code>HttpContext.User</code>,
+            persisting the user's logged-in state without re-transmitting raw credentials.
+        </p>
+    </section>
+
+    <section>
+        <h2>The Spectrum: "Magic" vs. "Manual"</h2>
+
+        <p>
+            Securing an ASP.NET Core web application requires balancing automated framework features with explicit custom logic.
+        </p>
+
+        <h3>Declarative Framework Tools ("Magic")</h3>
+        <p>
+            The framework automates routine access control through metadata and attributes:
+        </p>
+
+        <ul>
+            <li><strong><code>[Authorize]</code>:</strong> Intercepts requests to ensure the caller is authenticated. Unauthenticated users are redirected to the login page automatically.</li>
+            <li><strong><code>[Authorize(Roles = "admin")]</code>:</strong> Enforces role restrictions at the controller or action level. Non-admin users receive a <code>403 Forbidden</code> / Access Denied response.</li>
+            <li><strong>Scaffolded Identity Pages:</strong> Automatically handle account registration, login forms, token generation, and validation pipelines.</li>
+        </ul>
+
+        <h3>Imperative Application Code ("Manual")</h3>
+        <p>
+            Business logic and dynamic interface decisions require manual, procedural code:
+        </p>
+
+        <ul>
+            <li><strong>UI Rendering:</strong> Conditionally showing or hiding elements in Razor views using <code>@if (User.IsInRole("admin"))</code>.</li>
+            <li><strong>Controller Inspection:</strong> Explicitly checking permissions or retrieving the current user's ID via <code>User.FindFirst(ClaimTypes.NameIdentifier)?.Value</code>.</li>
+            <li><strong>Database Seeding:</strong> Idempotently creating default roles and initial seed accounts in C# during application startup.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Defense in Depth: UI Hiding vs. Controller Enforcement</h2>
+
+        <p>
+            Hiding an "Edit" button in a Razor view improves usability, but it provides <strong>no real security</strong> on its own.
+            A user can still issue direct HTTP requests (e.g., <code>POST /Demographics/Edit</code>) to the endpoint.
+        </p>
+
+        <p>
+            True security relies on <strong>defense in depth</strong>:
+        </p>
+
+        <ol>
+            <li><strong>Manual Razor checks:</strong> Keep the interface clean by showing controls only to users who can use them.</li>
+            <li><strong>Backend <code>[Authorize]</code> attributes:</strong> Hardened server-side endpoints that block unauthorized access regardless of how the request is made.</li>
+        </ol>
+    </section>
+
+    <hr class="my-5" />
+
+    <p class="text-muted">
+        <em>This page is a learning exercise demonstrating the architecture and mechanisms of Authentication and Authorization in ASP.NET Core Identity.</em>
+    </p>
+</article>
