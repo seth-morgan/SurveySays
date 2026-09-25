@@ -19,7 +19,11 @@ Open the localhost URL provided by the application in the terminal in a web brow
 Current Features:
 - Home Page with a brief introduction
 - About Page featuring our team's goals and each member's profile
-- Request Flow Page explaining how an HTTP request travels from the browser through the application and how HTML is returned to the browser.
+- Encyclopedia dropdown with informative pages about web development
+- Demographics page for student and admin, editing is purely for admin currently.
+- Login features with Google autherntication
+- Admin, Student, Rando roles integrated into login
+- Application is walled off for certain sections for user types
 
 Work Division:
 Our work was done in pair programming completely, both in person and virtually.
