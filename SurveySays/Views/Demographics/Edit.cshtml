@@ -57,6 +57,14 @@
         <span asp-validation-for="CommunityType"></span>
     </div>
 
+    <div>
+        <label asp-for="YourHairColor"></label>
+        <select asp-for="YourHairColor" asp-items="Html.GetEnumSelectList<HairColor>()">
+            <option value="">-- Select your Hair Color --</option>
+        </select>
+        <span asp-validation-for="YourHairColor"></span>
+    </div>
+
         <div>
         <label asp-for="NumOfCountriesLivedIn"></label>
         <input asp-for="NumOfCountriesLivedIn" />

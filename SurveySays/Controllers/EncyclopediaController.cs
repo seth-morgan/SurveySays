@@ -1,9 +1,11 @@
 using System.Diagnostics;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SurveySays.Models;
 
 namespace SurveySays.Controllers;
 
+[Authorize(Roles = "student, admin")]
 public class EncyclopediaController : Controller
 {
     public IActionResult RequestFlow()

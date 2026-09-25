@@ -1,21 +1,25 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using SurveySays.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace SurveySays.Controllers;
 
 public class HomeController : Controller
-{
+{   
+    [AllowAnonymous]
     public IActionResult Index()
     {
         return View();
     }
 
+    [AllowAnonymous]
     public IActionResult Privacy()
     {
         return View();
     }
 
+    [Authorize]
     public IActionResult About()
     {
         return View();

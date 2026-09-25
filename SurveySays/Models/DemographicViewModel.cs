@@ -1,5 +1,15 @@
 using System.ComponentModel.DataAnnotations;
 
+public enum HairColor
+{
+    Brown,
+    Black, 
+    Blonde,
+    Red,
+    White,
+    Other
+}
+
 public enum Gender
 {
     Male,
@@ -206,6 +216,11 @@ public class DemographicViewModel
     [EnumDataType(typeof(EducationLevel))]
     [Display(Name = "Highest level of education")]
     public EducationLevel HighestEducation { get; set; }
+
+    [Required]
+    [EnumDataType(typeof(HairColor))]
+    [Display(Name = "Your Haircolor")]
+    public HairColor YourHairColor { get; set; }
 
     [EnumDataType(typeof(Gender))]
     public Gender? Gender { get; set; }

@@ -20,6 +20,28 @@
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
+                        @if(User.IsInRole("admin") || User.IsInRole("student"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Demographics" asp-action="Index">Demographics</a>
+                                </li>
+                                <li class="nav-item dropdown">
+                                <button class="nav-link dropdown-toggle text-dark" 
+                                        type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Web Encyclopedia
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-area="" 
+                                            asp-controller="Encyclopedia" asp-action="FormProcessing">Form Processing</a></li>
+                                    <li><a class="dropdown-item" asp-area="" 
+                                        asp-controller="Encyclopedia" asp-action="RequestFlow">Request Flow</a></li>
+                                    <li><a class="dropdown-item" asp-area="" 
+                                        asp-controller="Encyclopedia" asp-action="WebRequest">Web Request</a></li>
+                                    <li><a class="dropdown-item" asp-area="" 
+                                        asp-controller="Encyclopedia" asp-action="DevToDeployment">Dev to Deployment</a></li>
+                                </ul>
+                                </li>
+                            }
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
@@ -28,25 +50,6 @@
                         </li>
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="About">About</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Demographics" asp-action="Index">Demographics</a>
-                        </li>
-                        <li class="nav-item dropdown">
-                            <button class="nav-link dropdown-toggle text-dark" 
-                                    type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                Web Encyclopedia
-                            </button>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" asp-area="" 
-                                            asp-controller="Encyclopedia" asp-action="FormProcessing">Form Processing</a></li>
-                                <li><a class="dropdown-item" asp-area="" 
-                                    asp-controller="Encyclopedia" asp-action="RequestFlow">Request Flow</a></li>
-                                <li><a class="dropdown-item" asp-area="" 
-                                    asp-controller="Encyclopedia" asp-action="WebRequest">Web Request</a></li>
-                                <li><a class="dropdown-item" asp-area="" 
-                                    asp-controller="Encyclopedia" asp-action="DevToDeployment">Dev to Deployment</a></li>
-                            </ul>
                         </li>
                     </ul>
                     <partial name="_LoginPartial" />
