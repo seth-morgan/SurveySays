@@ -44,8 +44,9 @@ public static class DbInitializerAndSeeder
         var seedUsers = new[]
         {
             new { Email = "admin@surveysays.org", Role = "Admin" },
-            new { Email = "user@surveysays.org", Role = "User" },
-            new { Email = "rando@rando.com", Role = (string?)null }
+            new { Email = "jim@surveysays.org", Role = "User" },
+            new { Email = "jess@surveysays.org", Role = "User" },
+            new { Email = "rando@rando.com", Role = (string?)null! }
         };
 
         const string seedPassword = "xyzzy123";
