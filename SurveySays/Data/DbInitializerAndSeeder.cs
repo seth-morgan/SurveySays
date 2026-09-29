@@ -4,6 +4,29 @@ namespace SurveySays.Data;
 
 public static class DbInitializerAndSeeder
 {
+    /// <summary>
+    /// Deletes the application's current database, creates a new empty database,
+    /// and runs the standard seed process to restore the required roles and
+    /// administrator account.
+    /// </summary>
+    /// <remarks>
+    /// This operation permanently removes all existing application and Identity
+    /// data. It is intended for the protected administration dashboard and should
+    /// not be exposed to users who are not administrators.
+    /// </remarks>
+    /// <param name="services">
+    /// The scoped service provider used to retrieve the database context and the
+    /// Identity services needed by the normal seed process.
+    /// </param>
+    /// <returns>A task that represents the asynchronous rebuild operation.</returns>
+    public static async Task RecreateAndSeedAsync(IServiceProvider services)
+    {
+        var context = services.GetRequiredService<ApplicationDbContext>();
+
+        await context.Database.EnsureDeletedAsync();
+        await SeedAsync(services);
+    }
+
     public static async Task SeedAsync(IServiceProvider services)
     {
         // Get the objects we need from ASP.NET Core's dependency injection system.
