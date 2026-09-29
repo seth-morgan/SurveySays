@@ -17,7 +17,7 @@ else
 {
     <h1>Demographics</h1>
     <p>This page shows the demographic information currently saved by the application.</p>
-    @if (User.IsInRole("Admin"))
+    @if (User.IsInRole("Admin, Student"))
     {
         <a asp-action="Edit">Edit demographic information</a>   
     }

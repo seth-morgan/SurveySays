@@ -25,7 +25,7 @@ public class DemographicsController : Controller
     /// </summary>
     /// <returns> The IActionResult representing the edit view. </returns>
     [HttpGet]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin, Student")]
     public IActionResult Edit()
     {
         if (demographic == null)
