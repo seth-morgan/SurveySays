@@ -1,10 +1,10 @@
 Project: Survey Says
 
-Authors: Seth Morgan and Ryan Pointer
+Authors: Seth Morgan (Solo for this assignment)
 
-GitHub Usernames: seth-morgan and point-o
+GitHub Usernames: seth-morgan
 
-Domains: ryanpointer.org (Ryan Pointer) and seth-orion.org (Seth Morgan)
+Domains: seth-orion.org (Seth Morgan)
 
 Description:
 Survey Says is a web game where the user is prompted to answer a series of questions. The answers from all users are pooled and the game will then have the user guess what the majority of players answered. 

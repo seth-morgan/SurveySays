@@ -22,7 +22,7 @@ public static class DbInitializerAndSeeder
         // ------------------------------------------------------------
         // 2. Make sure the Admin and Student role exists.
         // ------------------------------------------------------------
-        string[] roles = { "Admin", "Student" };
+        string[] roles = { "Admin", "User" };
 
         foreach (string role in roles)
         {
@@ -44,7 +44,7 @@ public static class DbInitializerAndSeeder
         var seedUsers = new[]
         {
             new { Email = "admin@surveysays.org", Role = "Admin" },
-            new { Email = "student@surveysays.org", Role = "Student" },
+            new { Email = "user@surveysays.org", Role = "User" },
             new { Email = "rando@rando.com", Role = (string?)null }
         };
 
