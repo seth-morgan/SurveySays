@@ -1,0 +1,21 @@
+namespace SurveySays.Models.DbModels;
+
+/// <summary>
+/// Defines demographic limits shared by persistence annotations and input
+/// validation so that each rule has one authoritative value. Numeric ranges are
+/// application validation rules and are not installed as database constraints.
+/// </summary>
+public static class DemographicConstraints
+{
+    /// <summary>Minimum accepted length of a country name.</summary>
+    public const int CountryMinLength = 2;
+
+    /// <summary>Maximum stored length of a country name.</summary>
+    public const int CountryMaxLength = 100;
+
+    /// <summary>Minimum accepted number of full-time working years.</summary>
+    public const int MinimumYearsWorkedFullTime = 0;
+
+    /// <summary>Maximum accepted number of full-time working years.</summary>
+    public const int MaximumYearsWorkedFullTime = 80;
+}
