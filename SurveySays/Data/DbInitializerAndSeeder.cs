@@ -127,5 +127,95 @@ public static class DbInitializerAndSeeder
                 }
             }
         }
+
+        await SeedQuestionsAsync(context, userManager);
+    }
+
+    private static async Task SeedQuestionsAsync(ApplicationDbContext context, UserManager<ApplicationUser> userManager)
+    {
+        var admin = await userManager.FindByEmailAsync("admin@surveysays.org");
+        var jim = await userManager.FindByEmailAsync("jim@surveysays.org");
+        var jess = await userManager.FindByEmailAsync("jess@surveysays.org");
+
+        if (admin == null || jim == null || jess == null)
+        {
+            return;
+        }
+
+        var now = DateTime.UtcNow;
+
+        var questions = new List<Question>
+        {
+            new Question
+            {
+                Prompt = "What is your favorite color?",
+                Type = QuestionType.FreeForm,
+                Status = QuestionStatus.Approved,
+                AuthorId = jim.Id,
+                ReviewerId = admin.Id,
+                ReviewedAtUtc = now.AddDays(-2),
+                CreatedAtUtc = now.AddDays(-5),
+                UpdatedAtUtc = now.AddDays(-5)
+            },
+
+            new Question
+            {
+                Prompt = "What is your favorite fruit?",
+                Type = QuestionType.FreeForm,
+                Status = QuestionStatus.PendingApproval,
+                AuthorId = jim.Id,
+                CreatedAtUtc = now.AddDays(-1),
+                UpdatedAtUtc = now.AddDays(-1)
+            },
+
+            new Question
+            {
+                Prompt = "What color is my underwear?",
+                Type = QuestionType.FreeForm,
+                Status = QuestionStatus.Rejected,
+                RejectionReason = RejectionReason.Inappropriate,
+                RejectionNote = "This question is not appropriate for a survey.",
+                AuthorId = jim.Id,
+                ReviewerId = admin.Id,
+                ReviewedAtUtc = now.AddDays(-1),
+                CreatedAtUtc = now.AddDays(-3),
+                UpdatedAtUtc = now.AddDays(-1)
+            },
+
+            new Question
+            {
+                Prompt = "What is your height in centimeters?",
+                Type = QuestionType.FreeForm,
+                Status = QuestionStatus.Approved,
+                AuthorId = jess.Id,
+                ReviewerId = admin.Id,
+                ReviewedAtUtc = now.AddDays(-3),
+                CreatedAtUtc = now.AddDays(-6),
+                UpdatedAtUtc = now.AddDays(-6)
+            },
+
+            new Question
+            {
+                Prompt = "What is your favorite programming language?",
+                Type = QuestionType.FreeForm,
+                Status = QuestionStatus.Draft,
+                AuthorId = jess.Id,
+                CreatedAtUtc = now.AddDays(-1),
+                UpdatedAtUtc = now.AddDays(-1)
+            },
+
+            new Question
+            {
+                Prompt = "What is your favorite animal?",
+                Type = QuestionType.FreeForm,
+                Status = QuestionStatus.PendingApproval,
+                AuthorId = jess.Id,
+                CreatedAtUtc = now.AddDays(-2),
+                UpdatedAtUtc = now.AddDays(-2)
+            }
+        };
+
+        await context.Questions.AddRangeAsync(questions);
+        await context.SaveChangesAsync();
     }
 }
