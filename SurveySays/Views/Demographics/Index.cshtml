@@ -5,22 +5,17 @@
 
 @model DemographicViewModel
 
-@if (!Model.BirthYear.HasValue && string.IsNullOrWhiteSpace(Model.Country))
+@if (Model is null)
 {
     <h1>Demographics</h1>
     <p>No demographic information has been saved yet.</p>
-    @if (User.IsInRole("Admin")){
-        <a asp-action="Edit">Add your demographic information</a>
-    }
+    <a asp-action="Edit">Add your demographic information</a>
 }
 else
 {
     <h1>Demographics</h1>
     <p>This page shows the demographic information currently saved by the application.</p>
-    @if (User.IsInRole("Admin"))
-    {
-        <a asp-action="Edit">Edit demographic information</a>   
-    }
+    <a asp-action="Edit">Edit demographic information</a>
 
     <h2>Core Information</h2>
     <table class="table table-striped">
