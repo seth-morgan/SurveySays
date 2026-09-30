@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using SurveySays.Models.DbModels;
 
 public enum HairColor
 {
@@ -209,7 +210,7 @@ public class DemographicViewModel
     public int? BirthYear { get; set; }
 
     [Required]
-    [StringLength(100, MinimumLength = 2)]
+    [StringLength(DemographicConstraints.CountryMaxLength, MinimumLength = DemographicConstraints.CountryMinLength)]
     public string Country { get; set; } = string.Empty;
 
     [Required]
@@ -227,7 +228,7 @@ public class DemographicViewModel
 
     // Current Location and Living
     [Display(Name = "State or province")]
-    [StringLength(100)]
+    [StringLength(DemographicConstraints.StateOrProvinceMaxLength)]
     public string? StateOrProvince { get; set; }
 
     [EnumDataType(typeof(CommunityType))]

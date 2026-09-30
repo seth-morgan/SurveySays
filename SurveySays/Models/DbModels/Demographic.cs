@@ -30,7 +30,8 @@ public class Demographic
     public int? BirthYear { get; set; }
 
     [Required]
-    [MaxLength(100)]
+    [MaxLength(DemographicConstraints.CountryMaxLength) 
+     , MinLength(DemographicConstraints.CountryMinLength)]
     public string Country { get; set; } = string.Empty;
 
     [Required]
@@ -42,7 +43,7 @@ public class Demographic
     public Gender? Gender { get; set; }
 
     // Current Location and Living
-    [MaxLength(100)]
+    [MaxLength(DemographicConstraints.StateOrProvinceMaxLength)]
     public string? StateOrProvince { get; set; }
 
     public CommunityType? CommunityType { get; set; }
