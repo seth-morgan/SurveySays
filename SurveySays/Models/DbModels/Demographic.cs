@@ -5,27 +5,17 @@ using SurveySays.Data;
 
 namespace SurveySays.Models.DbModels;
 
-/// <summary>
-/// Stores the demographic information belonging to one application user.
-/// Each user can have at most one demographic record.
-/// </summary>
 [Index(nameof(ApplicationUserId), IsUnique = true)]
 public class Demographic
 {
-    /// <summary>Gets or sets the database identifier for the demographic record.</summary>
     public int Id { get; set; }
 
-    /// <summary>Gets or sets the Identity user identifier that owns this record.</summary>
     [Required]
     [ForeignKey(nameof(ApplicationUser))]
     public string ApplicationUserId { get; set; } = string.Empty;
 
-    /// <summary>
-    /// Gets or sets the Identity user who owns this demographic record.
-    /// </summary>
     public ApplicationUser ApplicationUser { get; set; } = null!;
 
-    // Required Core Demographics
     [Required]
     public int? BirthYear { get; set; }
 
@@ -42,7 +32,6 @@ public class Demographic
 
     public Gender? Gender { get; set; }
 
-    // Current Location and Living
     [MaxLength(DemographicConstraints.StateOrProvinceMaxLength)]
     public string? StateOrProvince { get; set; }
 
@@ -61,7 +50,6 @@ public class Demographic
 
     public TransportMethod? MethodOfTransport { get; set; }
 
-    // Education and Work Experience
     public bool? CurrentStudent { get; set; }
 
     [MaxLength(100)]
@@ -75,7 +63,6 @@ public class Demographic
 
     public bool? Retired { get; set; }
 
-    // Technology and Personal Characteristics
     public OpSystem? UserOS { get; set; }
 
     public PhoneType? PrimaryPhoneType { get; set; }
@@ -84,7 +71,6 @@ public class Demographic
 
     public Handedness? Handedness { get; set; }
 
-    // Very Optional Fields
     public FamilyFinancialSituation? FamilyFinancialsGrowingUp { get; set; }
 
     public RelationshipStatus? RelationshipOrMarriageStatus { get; set; }

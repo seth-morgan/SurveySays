@@ -6,9 +6,5 @@ namespace SurveySays.Models.ViewModels;
 /// </summary>
 public class AdminDashboardViewModel
 {
-    /// <summary>
-    /// Gets or sets the users that currently exist in the database, ordered by
-    /// user name for predictable display on the dashboard.
-    /// </summary>
     public IReadOnlyList<UserRoleViewModel> Users { get; set; } = [];
 }
