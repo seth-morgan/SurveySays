@@ -203,7 +203,7 @@ public enum RelationshipStatus
     PreferNotToSay
 }
 
-public class DemographicViewModel
+public class DemographicViewModel : IValidatableObject
 {
     [Required]
     [Display(Name = "Birth year")]
@@ -236,18 +236,18 @@ public class DemographicViewModel
     public CommunityType? CommunityType { get; set; }
 
     [Display(Name = "Number of countries lived in")]
-    [Range(1,250)]
+    [Range(DemographicConstraints.CountriesMinAmount, DemographicConstraints.CountriesMaxAmount)]
     public int? NumOfCountriesLivedIn { get; set; }
 
     [Display(Name = "Do you consider yourself a pet person?")]
     public bool? PetPerson { get; set; }
 
     [Display(Name = "Number of siblings")]
-    [Range(0,30)]
+    [Range(DemographicConstraints.SiblingsMinAmount, DemographicConstraints.SiblingsMaxAmount)]
     public int? NumOfSiblings { get; set; }
 
     [Display(Name = "Birth order")]
-    [Range(1,30)]
+    [Range(DemographicConstraints.BirthOrderMin, DemographicConstraints.BirthOrderMax)]
     public int? BirthOrder { get; set; }
 
     [EnumDataType(typeof(TransportMethod))]
@@ -298,4 +298,43 @@ public class DemographicViewModel
     [EnumDataType(typeof(RelationshipStatus))]
     [Display(Name = "Relationship or marital status")]
     public RelationshipStatus? RelationshipOrMarriageStatus { get; set; }
+
+    /// <summary>
+    /// Evaluates cross-field business logic rules during model binding validation.
+    /// </summary>
+    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+    {
+        bool hasWorked = (HadPartTimeJob == true) || (HadFullTimeJob == true);
+
+        // Cannot enter positive years worked if never worked
+        if (!hasWorked && NumberOfYearsWorked.HasValue && NumberOfYearsWorked.Value > 0)
+        {
+            yield return new ValidationResult(
+                "You cannot report years worked if you have never had a full-time or part-time job.",
+                new[] { nameof(NumberOfYearsWorked) });
+        }
+
+        // Years worked cannot exceed age
+        if (BirthYear.HasValue && NumberOfYearsWorked.HasValue)
+        {
+            int calculatedAge = DateTime.UtcNow.Year - BirthYear.Value;
+            if (NumberOfYearsWorked.Value > calculatedAge)
+            {
+                yield return new ValidationResult(
+                    "Years worked cannot exceed your age.",
+                    new[] { nameof(NumberOfYearsWorked) });
+            }
+        }
+
+        // Birth order cannot exceed total children (siblings + 1)
+        if (BirthOrder.HasValue && NumOfSiblings.HasValue)
+        {
+            if (BirthOrder.Value > NumOfSiblings.Value + 1)
+            {
+                yield return new ValidationResult(
+                    "Birth order cannot be greater than the total number of children (siblings + 1).",
+                    new[] { nameof(BirthOrder) });
+            }
+        }
+    }
 }

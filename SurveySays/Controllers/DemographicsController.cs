@@ -1,88 +1,123 @@
-using System.Diagnostics;
-using Microsoft.AspNetCore.Mvc;
-using SurveySays.Models;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using SurveySays.Data;
+using SurveySays.Mappings;
+using SurveySays.Models.DbModels;
 
 namespace SurveySays.Controllers;
 
+/// <summary>
+/// Displays and updates demographic information. Regular users are restricted
+/// to their own record, while administrators can view any user's record.
+/// </summary>
+[Authorize]
 public class DemographicsController : Controller
 {
-    private static DemographicViewModel demographic = new();
+    private readonly ApplicationDbContext context;
+    private readonly UserManager<ApplicationUser> userManager;
 
-    /// <summary>
-    /// Sends the browser the Demographics index page.
-    /// </summary>
-    /// <returns> The IActionResult representing the index view. </returns>
-    [Authorize(Roles = "User, Admin")]
-    [HttpGet]
-    public IActionResult Index()
+    public DemographicsController(
+        ApplicationDbContext context,
+        UserManager<ApplicationUser> userManager)
     {
-        return View(demographic);
+        this.context = context;
+        this.userManager = userManager;
     }
 
     /// <summary>
-    ///  Sends the browser the Demographics edit page. If the demographic is null, it will send a new DemographicViewModel to the view.
+    /// Displays demographic details. Regular users see their own record.
+    /// Admins can pass an optional userId to inspect any user's demographic record.
     /// </summary>
-    /// <returns> The IActionResult representing the edit view. </returns>
     [HttpGet]
-    [Authorize(Roles = "Admin, User")]
-    public IActionResult Edit()
+    public async Task<IActionResult> Index(string? userId)
     {
-        if (demographic == null)
+        var currentUserId = userManager.GetUserId(User);
+
+        if (currentUserId is null)
         {
-            return View(new DemographicViewModel());
+            return Challenge();
         }
-        return View(demographic);
+
+        // Target record ID defaults to current user
+        var targetUserId = currentUserId;
+
+        // If an admin requests someone else's record, allow it; otherwise forbid
+        if (!string.IsNullOrEmpty(userId) && userId != currentUserId)
+        {
+            if (!User.IsInRole("Admin"))
+            {
+                return Forbid();
+            }
+
+            targetUserId = userId;
+        }
+
+        var demographic = await context.Demographics
+            .AsNoTracking()
+            .SingleOrDefaultAsync(item => item.ApplicationUserId == targetUserId);
+
+        return View(demographic?.ToViewModel());
     }
 
     /// <summary>
-    ///  Processes the demographic form submission. Validates the input and updates the demographic model if valid. If invalid, returns the edit view with validation errors.
+    /// Displays a form for creating or editing the demographic record owned by
+    /// the current user.
     /// </summary>
-    /// <param name="model"></param>
-    /// <returns> The IActionResult representing the edit view. </returns>
+    [HttpGet]
+    public async Task<IActionResult> Edit()
+    {
+        var userId = userManager.GetUserId(User);
+
+        if (userId is null)
+        {
+            return Challenge();
+        }
+
+        var demographic = await context.Demographics
+            .AsNoTracking()
+            .SingleOrDefaultAsync(item => item.ApplicationUserId == userId);
+
+        return View(demographic?.ToViewModel() ?? new DemographicViewModel());
+    }
+
+    /// <summary>
+    /// Validates the submitted values and creates or updates only the demographic
+    /// record owned by the current user.
+    /// </summary>
     [HttpPost]
-    [Authorize(Roles = "Admin")]
-    public IActionResult Edit(DemographicViewModel model)
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(DemographicViewModel demographicViewModel)
     {
-        if (model.BirthYear < 1900 || model.BirthYear > DateTime.Now.Year)
-        {
-            ModelState.AddModelError(
-                nameof(model.BirthYear),
-                "Birth year must be between 1900 and the current year."
-            );
-        }
-        if ((model.HadPartTimeJob ?? false) || (model.HadFullTimeJob ?? false))
-        {
-            if (model.NumberOfYearsWorked < 0 || model.NumberOfYearsWorked > 80)
-            {
-                ModelState.AddModelError(
-                    nameof(model.NumberOfYearsWorked),
-                    "Years worked must fall between 0 and 80 years."
-                );
-            }
-        }
-        if (!(model.HadPartTimeJob ?? false) && !(model.HadFullTimeJob ?? false))
-        {
-            if (model.NumberOfYearsWorked != null && model.NumberOfYearsWorked != 0)
-            {
-                ModelState.AddModelError(
-                    nameof(model.NumberOfYearsWorked),
-                    "Cannot have any years worked without a job"
-                );
-            }
-        }
-
         if (!ModelState.IsValid)
         {
-            return View(model);
+            return View(demographicViewModel);
         }
-        demographic = model;
-        return RedirectToAction(nameof(Index));
-    }
 
-    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-    public IActionResult Error()
-    {
-        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+        var userId = userManager.GetUserId(User);
+
+        if (userId is null)
+        {
+            return Challenge();
+        }
+
+        var demographic = await context.Demographics
+            .SingleOrDefaultAsync(item => item.ApplicationUserId == userId);
+
+        if (demographic is null)
+        {
+            demographic = new Demographic
+            {
+                ApplicationUserId = userId
+            };
+
+            context.Demographics.Add(demographic);
+        }
+
+        demographicViewModel.ApplyTo(demographic);
+        await context.SaveChangesAsync();
+
+        return RedirectToAction(nameof(Index));
     }
 }

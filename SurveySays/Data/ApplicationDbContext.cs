@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using SurveySays.Models.DbModels;
 
 namespace SurveySays.Data;
 
@@ -10,4 +11,6 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
         : base(options)
     {
     }
+
+    public DbSet<Demographic> Demographics { get; set; }
 }

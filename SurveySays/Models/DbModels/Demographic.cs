@@ -48,15 +48,15 @@ public class Demographic
 
     public CommunityType? CommunityType { get; set; }
 
-    [Range(1, 250)]
+    [Range(DemographicConstraints.CountriesMinAmount, DemographicConstraints.CountriesMaxAmount)]
     public int? NumOfCountriesLivedIn { get; set; }
 
     public bool? PetPerson { get; set; }
 
-    [Range(0, 30)]
+    [Range(DemographicConstraints.SiblingsMinAmount, DemographicConstraints.SiblingsMaxAmount)]
     public int? NumOfSiblings { get; set; }
 
-    [Range(1, 30)]
+    [Range(DemographicConstraints.BirthOrderMin, DemographicConstraints.BirthOrderMax)]
     public int? BirthOrder { get; set; }
 
     public TransportMethod? MethodOfTransport { get; set; }
