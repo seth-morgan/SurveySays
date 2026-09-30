@@ -11,7 +11,7 @@ namespace SurveySays.Controllers;
 /// Provides database administration tools that are restricted to members of
 /// the <c>admin</c> role.
 /// </summary>
-[Authorize(Roles = "admin")]
+[Authorize(Roles = "Admin")]
 public class AdminController : Controller
 {
     private readonly UserManager<ApplicationUser> userManager;

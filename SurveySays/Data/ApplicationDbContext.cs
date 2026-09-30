@@ -13,4 +13,6 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     }
 
     public DbSet<Demographic> Demographics { get; set; }
+
+    public DbSet<Question> Questions { get; set; }
 }
