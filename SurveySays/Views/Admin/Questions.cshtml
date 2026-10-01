@@ -33,6 +33,7 @@
                 <td>@(q.Author?.Email ?? q.AuthorId)</td>
                 <td>@q.Type</td>
                 <td>
+                    <a asp-controller="Questions" asp-action="Edit" asp-route-id="@q.Id">Edit</a>
                     @if (q.Status == QuestionStatus.PendingApproval)
                     {
                         <form asp-action="ApproveQuestion" asp-route-id="@q.Id" method="post">

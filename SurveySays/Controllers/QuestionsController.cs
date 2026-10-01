@@ -79,16 +79,16 @@ public class QuestionsController : Controller
     [HttpGet]
     public async Task<IActionResult> Edit(int id)
     {
-        var userId = userManager.GetUserId(User);
-        if (userId is null) return Challenge();
-
-        var question = await dbContext.Questions
-            .AsNoTracking()
-            .SingleOrDefaultAsync(q => q.Id == id && q.AuthorId == userId && q.Status != QuestionStatus.Approved);
-
-        if (question is null)
+        var question = await dbContext.Questions.FindAsync(id);
+        if (question == null)
         {
             return NotFound();
+        }
+
+        // Regular users can only edit their own unapproved questions; Admins can edit anything
+        if (!User.IsInRole("Admin") && (question.AuthorId != userManager.GetUserId(User) || question.Status == QuestionStatus.Approved))
+        {
+            return Forbid();
         }
 
         return View(question.ToInputViewModel());
@@ -98,26 +98,52 @@ public class QuestionsController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int id, QuestionInputViewModel model)
     {
+        if (id != model.Id)
+        {
+            return NotFound();
+        }
+
+        var question = await dbContext.Questions.FindAsync(id);
+        if (question == null)
+        {
+            return NotFound();
+        }
+
+        if (!User.IsInRole("Admin") && (question.AuthorId != userManager.GetUserId(User) || question.Status == QuestionStatus.Approved))
+        {
+            return Forbid();
+        }
+
         if (!ModelState.IsValid)
         {
             return View(model);
-        }
-
-        var userId = userManager.GetUserId(User);
-        if (userId is null) return Challenge();
-
-        var question = await dbContext.Questions
-            .SingleOrDefaultAsync(q => q.Id == id && q.AuthorId == userId && q.Status != QuestionStatus.Approved);
-
-        if (question is null)
-        {
-            return NotFound();
         }
 
         model.ApplyTo(question);
         question.UpdatedAtUtc = DateTime.UtcNow;
 
         await dbContext.SaveChangesAsync();
+
+        if (User.IsInRole("Admin"))
+        {
+            return RedirectToAction("Questions", "Admin");
+        }
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> SubmitForApproval(int id)
+    {
+        var question = await dbContext.Questions.FindAsync(id);
+
+        if (question is not null && question.AuthorId == userManager.GetUserId(User))
+        {
+            question.Status = QuestionStatus.PendingApproval;
+            question.UpdatedAtUtc = DateTime.UtcNow;
+            await dbContext.SaveChangesAsync();
+        }
 
         return RedirectToAction(nameof(Index));
     }
