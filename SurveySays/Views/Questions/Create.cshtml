@@ -1,0 +1,38 @@
+@model SurveySays.Models.ViewModels.QuestionInputViewModel
+@using SurveySays.Models.DbModels
+
+@{
+    ViewData["Title"] = "Create Question";
+}
+
+<h1>Create Question</h1>
+
+<p>Submit a new question for the game. New questions start as drafts and must be reviewed before appearing in public surveys.</p>
+
+<form asp-action="Create" method="post">
+    <a asp-action="Index">Return without saving</a>
+    <div asp-validation-summary="ModelOnly" role="alert"></div>
+
+    <div>
+        <label for="Prompt">Question Prompt</label>
+        <div>
+            <textarea id="Prompt" name="Prompt" rows="4" cols="60">@Model.Prompt</textarea>
+        </div>
+        <span asp-validation-for="Prompt"></span>
+    </div>
+
+    <div>
+        <label for="Type">Question Type</label>
+        <div>
+            <select id="Type" name="Type" asp-for="Type" asp-items="Html.GetEnumSelectList<QuestionType>()"></select>
+        </div>
+        <span asp-validation-for="Type"></span>
+    </div>
+
+    <br />
+    <button type="submit">Create Draft</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

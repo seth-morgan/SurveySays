@@ -1,0 +1,39 @@
+@model SurveySays.Models.ViewModels.QuestionInputViewModel
+@using SurveySays.Models.DbModels
+
+@{
+    ViewData["Title"] = "Edit Question";
+}
+
+<h1>Edit Question</h1>
+
+<p>Update your question prompt or question type. Questions can only be edited while unapproved.</p>
+
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+    <a asp-action="Index">Return without saving</a>
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="ModelOnly" role="alert"></div>
+
+    <div>
+        <label for="Prompt">Question Prompt</label>
+        <div>
+            <textarea id="Prompt" name="Prompt" rows="4" cols="60">@Model.Prompt</textarea>
+        </div>
+        <span asp-validation-for="Prompt"></span>
+    </div>
+
+    <div>
+        <label for="Type">Question Type</label>
+        <div>
+            <select id="Type" name="Type" asp-for="Type" asp-items="Html.GetEnumSelectList<QuestionType>()"></select>
+        </div>
+        <span asp-validation-for="Type"></span>
+    </div>
+
+    <br />
+    <button type="submit">Save Changes</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
