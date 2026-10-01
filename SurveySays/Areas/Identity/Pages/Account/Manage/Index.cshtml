@@ -21,12 +21,15 @@
                 <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
             </div>
             <button id="update-profile-button" type="submit" class="w-100 btn btn-lg btn-primary">Save</button>
-            <a id="view-demographics-link" 
-            asp-controller="Demographics" 
-            asp-action="Index"
-            class="w-100 btn btn-lg btn-primary">
-                View/Edit my demographic information
-            </a>        
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a id="view-demographics-link" 
+                asp-controller="Demographics" 
+                asp-action="Index"
+                class="w-100 btn btn-lg btn-primary">
+                    View/Edit my demographic information
+                </a>
+            }
         </form>
     </div>
 </div>
