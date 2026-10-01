@@ -1,5 +1,4 @@
 using System.ComponentModel.DataAnnotations;
-using SurveySays.Models.DbModels;
 
 namespace SurveySays.Models.ViewModels;
 

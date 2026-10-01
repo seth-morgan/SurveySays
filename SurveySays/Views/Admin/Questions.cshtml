@@ -1,0 +1,72 @@
+@model IEnumerable<Question>
+
+@{
+    ViewData["Title"] = "Question Moderation";
+}
+
+<h1>Question Moderation</h1>
+<p>Review submitted questions. Approved questions are included in active surveys.</p>
+
+<table class="table table-striped">
+    <caption>All Questions in System</caption>
+    <thead>
+        <tr>
+            <th scope="col">Prompt</th>
+            <th scope="col">Author</th>
+            <th scope="col">Type</th>
+            <th scope="col">Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var q in Model)
+        {
+            <tr>
+                <td>
+                    @q.Prompt
+                    @if (q.Status == QuestionStatus.Rejected && !string.IsNullOrWhiteSpace(q.RejectionNote))
+                    {
+                        <div>
+                            <small>Rejected: @q.RejectionReason — @q.RejectionNote</small>
+                        </div>
+                    }
+                </td>
+                <td>@(q.Author?.Email ?? q.AuthorId)</td>
+                <td>@q.Type</td>
+                <td>
+                    @if (q.Status == QuestionStatus.PendingApproval)
+                    {
+                        <form asp-action="ApproveQuestion" asp-route-id="@q.Id" method="post">
+                            <button type="submit">Approve</button>
+                        </form>
+
+                        <hr />
+
+                        <form asp-action="RejectQuestion" asp-route-id="@q.Id" method="post">
+                            <div>
+                                <label for="reason-@q.Id">Reason</label>
+                                <select id="reason-@q.Id" name="reason" asp-items="Html.GetEnumSelectList<RejectionReason>()"></select>
+                            </div>
+                            <div>
+                                <label for="note-@q.Id">Note</label>
+                                <input type="text" id="note-@q.Id" name="note" />
+                            </div>
+                            <button type="submit">Reject</button>
+                        </form>
+                    }
+                    else if (q.Status == QuestionStatus.Approved)
+                    {
+                        <span>Approved</span>
+                    }
+                    else if (q.Status == QuestionStatus.Rejected)
+                    {
+                        <span>Rejected</span>
+                    }
+                    else
+                    {
+                        <span>Draft (In Progress)</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
