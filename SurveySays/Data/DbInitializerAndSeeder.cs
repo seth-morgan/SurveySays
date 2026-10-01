@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace SurveySays.Data;
 
@@ -133,6 +134,12 @@ public static class DbInitializerAndSeeder
 
     private static async Task SeedQuestionsAsync(ApplicationDbContext context, UserManager<ApplicationUser> userManager)
     {
+        // IF database has questions, don't do this stuff
+        if (await context.Questions.AnyAsync())
+        {
+            return;
+        }
+
         var admin = await userManager.FindByEmailAsync("admin@surveysays.org");
         var jim = await userManager.FindByEmailAsync("jim@surveysays.org");
         var jess = await userManager.FindByEmailAsync("jess@surveysays.org");
