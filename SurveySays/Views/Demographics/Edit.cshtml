@@ -4,215 +4,243 @@
 
 @model DemographicViewModel
 
-<h1>Edit Demographics</h1>
+<div class="container py-3">
+    <h1>Edit Demographics</h1>
 
-    <p>We collect this information to pose more specific questions in the gameplay. This helps us create unique questions.</p>
-    <p>The required fields help create survey groups. The only required fields are in the core information section. Everything else is optional, and you are welcome to skip it.</p>
-    <a asp-controller="Home" asp-action="Privacy">View our Privacy Policy (How we handle this information)</a>
-    
-<form asp-action="Edit" asp-method="post">
-    <a asp-action="Index">Return without saving</a>
-    <div asp-validation-summary="ModelOnly" role="alert"></div>
-    
-    <div>
-        <label for="BirthYear">Birth Year</label>
-        <input 
-            type="text"
-            inputmode="numeric"
-            id="BirthYear"
-            name="BirthYear"
-            value="@Model.BirthYear">
-        <span asp-validation-for="BirthYear"></span>
-    </div>
+        <div class="alert alert-info shadow-sm mb-4">
+            <p class="mb-1">We collect this information to pose more specific questions in the gameplay. This helps us create unique questions.</p>
+            <p class="mb-2">The required fields help create survey groups. The only required fields are in the core information section. Everything else is optional, and you are welcome to skip it.</p>
+            <a asp-controller="Home" asp-action="Privacy" class="alert-link">View our Privacy Policy (How we handle this information)</a>
+        </div>
+        
+    <form asp-action="Edit" class="mb-5" asp-method="post">
+        <a asp-action="Index" class="btn btn-outline-secondary mb-3">Return without saving</a>
+        <div asp-validation-summary="ModelOnly" role="alert"></div>
+        
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">
+                <h2 class="h5 mb-0">Core Information <span class="badge text-bg-primary ms-1">Required</span></h2>
+            </div>
+            <div class="card-body">
+                <p class="card-text mb-3">This information is required to create survey groups.</p>
+                
+                <div class="row g-3">
+                    <div class="col-12 col-md-4">
+                        <label for="BirthYear" class="form-label">Birth Year</label>
+                        <input 
+                            type="text"
+                            inputmode="numeric"
+                            id="BirthYear"
+                            name="BirthYear"
+                            value="@Model.BirthYear"
+                            class="form-control" />
+                        <span asp-validation-for="BirthYear" class="text-danger small"></span>
+                    </div>
 
-    <div>
-        <label for="Country">Country</label>
-        <input
-            type="text"
-            id="Country"
-            name="Country"
-            value="@Model.Country">
-        <span asp-validation-for="Country"></span>
-    </div>
+                    <div class="col-12 col-md-4">
+                        <label for="Country" class="form-label">Country</label>
+                        <input
+                            type="text"
+                            id="Country"
+                            name="Country"
+                            value="@Model.Country"
+                            class="form-control" />
+                        <span asp-validation-for="Country" class="text-danger small"></span>
+                    </div>
 
-    <div>
-        <label asp-for="HighestEducation"></label>
-        <select asp-for="HighestEducation" asp-items="Html.GetEnumSelectList<EducationLevel>()">
-            <option value="">-- Select Highest Education Level --</option>
-        </select>
-        <span asp-validation-for="HighestEducation"></span>
-    </div>
+                    <div class="col-12 col-md-4">
+                        <label asp-for="HighestEducation" class="form-label"></label>
+                        <select asp-for="HighestEducation" asp-items="Html.GetEnumSelectList<EducationLevel>()" class="form-select">
+                            <option value="">-- Select Highest Education Level --</option>
+                        </select>
+                        <span asp-validation-for="HighestEducation" class="text-danger small"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-    <div>
-        <label asp-for="StateOrProvince"></label>
-        <input asp-for="StateOrProvince" />
-        <span asp-validation-for="StateOrProvince"></span>
-    </div>
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-body-tertiary">
+                <h2 class="h5 mb-0">Optional Questions <span class="badge text-bg-secondary ms-1">Skip anytime</span></h2>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label asp-for="StateOrProvince" class="form-label fw-semibold"></label>
+                        <input asp-for="StateOrProvince" class="form-control" />
+                        <span asp-validation-for="StateOrProvince" class="text-danger small"></span>
+                    </div>
 
-    <div>
-        <label asp-for="CommunityType"></label>
-        <select asp-for="CommunityType" asp-items="Html.GetEnumSelectList<CommunityType>()">
-            <option value="">-- Select Community Type --</option>
-        </select>
-        <span asp-validation-for="CommunityType"></span>
-    </div>
+                    <div class="col-12 col-md-6">
+                        <label asp-for="CommunityType" class="form-label fw-semibold"></label>
+                        <select asp-for="CommunityType" asp-items="Html.GetEnumSelectList<CommunityType>()" class="form-select">
+                            <option value="">-- Select Community Type --</option>
+                        </select>
+                        <span asp-validation-for="CommunityType" class="text-danger small"></span>
+                    </div>
 
-    <div>
-        <label asp-for="YourHairColor"></label>
-        <select asp-for="YourHairColor" asp-items="Html.GetEnumSelectList<HairColor>()">
-            <option value="">-- Select your Hair Color --</option>
-        </select>
-        <span asp-validation-for="YourHairColor"></span>
-    </div>
+                    <div class="col-12 col-md-6">
+                        <label asp-for="YourHairColor" class="form-label fw-semibold"></label>
+                        <select asp-for="YourHairColor" asp-items="Html.GetEnumSelectList<HairColor>()" class="form-select">
+                            <option value="">-- Select your Hair Color --</option>
+                        </select>
+                        <span asp-validation-for="YourHairColor" class="text-danger small"></span>
+                    </div>
 
-        <div>
-        <label asp-for="NumOfCountriesLivedIn"></label>
-        <input asp-for="NumOfCountriesLivedIn" />
-        <span asp-validation-for="NumOfCountriesLivedIn"></span>
-    </div>
+                    <div class="col-12 col-md-6">
+                        <label asp-for="NumOfCountriesLivedIn" class="form-label fw-semibold"></label>
+                        <input asp-for="NumOfCountriesLivedIn" class="form-control" />
+                        <span asp-validation-for="NumOfCountriesLivedIn" class="text-danger small"></span>
+                    </div>
 
-    <div>
-        <label asp-for="PetPerson"></label>
-        <select asp-for="PetPerson">
-            <option value="">-- Select --</option>
-            <option value="true">Yes</option>
-            <option value="false">No</option>
-        </select>
-        <span asp-validation-for="PetPerson"></span>
-    </div>
+                    <div class="col-12 col-md-6">
+                        <label asp-for="PetPerson" class="form-label fw-semibold"></label>
+                        <select asp-for="PetPerson" class="form-select">
+                            <option value="">-- Select --</option>
+                            <option value="true">Yes</option>
+                            <option value="false">No</option>
+                        </select>
+                        <span asp-validation-for="PetPerson" class="text-danger small"></span>
+                    </div>
 
-    <div>
-        <label asp-for="NumOfSiblings"></label>
-        <input asp-for="NumOfSiblings" />
-        <span asp-validation-for="NumOfSiblings"></span>
-    </div>
+                    <div class="col-12 col-md-6">
+                        <label asp-for="NumOfSiblings" class="form-label fw-semibold"></label>
+                        <input asp-for="NumOfSiblings" class="form-control" />
+                        <span asp-validation-for="NumOfSiblings" class="text-danger small"></span>
+                    </div>
 
-    <div>
-        <label asp-for="BirthOrder"></label>
-        <input asp-for="BirthOrder" />
-        <span asp-validation-for="BirthOrder"></span>
-    </div>
+                    <div class="col-12 col-md-6">
+                        <label asp-for="BirthOrder" class="form-label fw-semibold"></label>
+                        <input asp-for="BirthOrder" class="form-control" />
+                        <span asp-validation-for="BirthOrder" class="text-danger small"></span>
+                    </div>
 
-    <div>
-        <label asp-for="MethodOfTransport"></label>
-        <select asp-for="MethodOfTransport" asp-items="Html.GetEnumSelectList<TransportMethod>()">
-            <option value="">-- Select Method of Transport --</option>
-        </select>
-        <span asp-validation-for="MethodOfTransport"></span>
-    </div>
+                    <div class="col-12 col-md-6">
+                        <label asp-for="MethodOfTransport" class="form-label fw-semibold"></label>
+                        <select asp-for="MethodOfTransport" asp-items="Html.GetEnumSelectList<TransportMethod>()" class="form-select">
+                            <option value="">-- Select Method of Transport --</option>
+                        </select>
+                        <span asp-validation-for="MethodOfTransport" class="text-danger small"></span>
+                    </div>
 
-    <div>
-        <label asp-for="CurrentStudent"></label>
-        <select asp-for="CurrentStudent">
-            <option value="">-- Select --</option>
-            <option value="true">Yes</option>
-            <option value="false">No</option>
-        </select>
-        <span asp-validation-for="CurrentStudent"></span>
-    </div>
+                    <div class="col-12 col-md-6">
+                        <label asp-for="CurrentStudent" class="form-label fw-semibold"></label>
+                        <select asp-for="CurrentStudent" class="form-select">
+                            <option value="">-- Select --</option>
+                            <option value="true">Yes</option>
+                            <option value="false">No</option>
+                        </select>
+                        <span asp-validation-for="CurrentStudent" class="text-danger small"></span>
+                    </div>
 
-    <div>
-        <label asp-for="FieldOfStudy"></label>
-        <input asp-for="FieldOfStudy" />
-        <span asp-validation-for="FieldOfStudy"></span>
-    </div>
+                    <div class="col-12 col-md-6">
+                        <label asp-for="FieldOfStudy" class="form-label fw-semibold"></label>
+                        <input asp-for="FieldOfStudy" class="form-control" />
+                        <span asp-validation-for="FieldOfStudy" class="text-danger small"></span>
+                    </div>
 
-    <div>
-        <label asp-for="HadPartTimeJob"></label>
-        <select asp-for="HadPartTimeJob">
-            <option value="">-- Select --</option>
-            <option value="true">Yes</option>
-            <option value="false">No</option>
-        </select>
-        <span asp-validation-for="HadPartTimeJob"></span>
-    </div>
+                    <div class="col-12 col-md-6">
+                        <label asp-for="HadPartTimeJob" class="form-label fw-semibold"></label>
+                        <select asp-for="HadPartTimeJob" class="form-select">
+                            <option value="">-- Select --</option>
+                            <option value="true">Yes</option>
+                            <option value="false">No</option>
+                        </select>
+                        <span asp-validation-for="HadPartTimeJob" class="text-danger small"></span>
+                    </div>
 
-    <div>
-        <label asp-for="HadFullTimeJob"></label>
-        <select asp-for="HadFullTimeJob">
-            <option value="">-- Select --</option>
-            <option value="true">Yes</option>
-            <option value="false">No</option>
-        </select>
-        <span asp-validation-for="HadFullTimeJob"></span>
-    </div>
+                    <div class="col-12 col-md-6">
+                        <label asp-for="HadFullTimeJob" class="form-label fw-semibold"></label>
+                        <select asp-for="HadFullTimeJob" class="form-select">
+                            <option value="">-- Select --</option>
+                            <option value="true">Yes</option>
+                            <option value="false">No</option>
+                        </select>
+                        <span asp-validation-for="HadFullTimeJob" class="text-danger small"></span>
+                    </div>
 
-    <div>
-        <label asp-for="NumberOfYearsWorked"></label>
-        <input asp-for="NumberOfYearsWorked" />
-        <span asp-validation-for="NumberOfYearsWorked"></span>
-    </div>
+                    <div class="col-12 col-md-6">
+                        <label asp-for="NumberOfYearsWorked" class="form-label fw-semibold"></label>
+                        <input asp-for="NumberOfYearsWorked" class="form-control" />
+                        <span asp-validation-for="NumberOfYearsWorked" class="text-danger small"></span>
+                    </div>
 
-    <div>
-        <label asp-for="Retired"></label>
-        <select asp-for="Retired">
-            <option value="">-- Select --</option>
-            <option value="true">Yes</option>
-            <option value="false">No</option>
-        </select>
-        <span asp-validation-for="Retired"></span>
-    </div>
+                    <div class="col-12 col-md-6">
+                        <label asp-for="Retired" class="form-label fw-semibold"></label>
+                        <select asp-for="Retired" class="form-select">
+                            <option value="">-- Select --</option>
+                            <option value="true">Yes</option>
+                            <option value="false">No</option>
+                        </select>
+                        <span asp-validation-for="Retired" class="text-danger small"></span>
+                    </div>
 
-    <div>
-        <label asp-for="UserOS"></label>
-        <select asp-for="UserOS" asp-items="Html.GetEnumSelectList<OpSystem>()">
-            <option value="">-- Select Operating System --</option>
-        </select>
-        <span asp-validation-for="UserOS"></span>
-    </div>
+                    <div class="col-12 col-md-6">
+                        <label asp-for="UserOS" class="form-label fw-semibold"></label>
+                        <select asp-for="UserOS" asp-items="Html.GetEnumSelectList<OpSystem>()" class="form-select">
+                            <option value="">-- Select Operating System --</option>
+                        </select>
+                        <span asp-validation-for="UserOS" class="text-danger small"></span>
+                    </div>
 
-    <div>
-        <label asp-for="PrimaryPhoneType"></label>
-        <select asp-for="PrimaryPhoneType" asp-items="Html.GetEnumSelectList<PhoneType>()">
-            <option value="">-- Select Phone Type --</option>
-        </select>
-        <span asp-validation-for="PrimaryPhoneType"></span>
-    </div>
+                    <div class="col-12 col-md-6">
+                        <label asp-for="PrimaryPhoneType" class="form-label fw-semibold"></label>
+                        <select asp-for="PrimaryPhoneType" asp-items="Html.GetEnumSelectList<PhoneType>()" class="form-select">
+                            <option value="">-- Select Phone Type --</option>
+                        </select>
+                        <span asp-validation-for="PrimaryPhoneType" class="text-danger small"></span>
+                    </div>
 
-    <div>
-        <label asp-for="Gamer"></label>
-        <select asp-for="Gamer">
-            <option value="">-- Select --</option>
-            <option value="true">Yes</option>
-            <option value="false">No</option>
-        </select>
-        <span asp-validation-for="Gamer"></span>
-    </div>
+                    <div class="col-12 col-md-6">
+                        <label asp-for="Gamer" class="form-label fw-semibold"></label>
+                        <select asp-for="Gamer" class="form-select">
+                            <option value="">-- Select --</option>
+                            <option value="true">Yes</option>
+                            <option value="false">No</option>
+                        </select>
+                        <span asp-validation-for="Gamer" class="text-danger small"></span>
+                    </div>
 
-    <div>
-        <label asp-for="Handedness"></label>
-        <select asp-for="Handedness" asp-items="Html.GetEnumSelectList<Handedness>()">
-            <option value="">-- Select Handedness --</option>
-        </select>
-        <span asp-validation-for="Handedness"></span>
-    </div>
+                    <div class="col-12 col-md-6">
+                        <label asp-for="Handedness" class="form-label fw-semibold"></label>
+                        <select asp-for="Handedness" asp-items="Html.GetEnumSelectList<Handedness>()" class="form-select">
+                            <option value="">-- Select Handedness --</option>
+                        </select>
+                        <span asp-validation-for="Handedness" class="text-danger small"></span>
+                    </div>
 
-    <div>
-        <label asp-for="FamilyFinancialsGrowingUp"></label>
-        <select asp-for="FamilyFinancialsGrowingUp" asp-items="Html.GetEnumSelectList<FamilyFinancialSituation>()">
-            <option value="">-- Select --</option>
-        </select>
-        <span asp-validation-for="FamilyFinancialsGrowingUp"></span>
-    </div>
+                    <div class="col-12 col-md-6">
+                        <label asp-for="FamilyFinancialsGrowingUp" class="form-label fw-semibold"></label>
+                        <select asp-for="FamilyFinancialsGrowingUp" asp-items="Html.GetEnumSelectList<FamilyFinancialSituation>()" class="form-select">
+                            <option value="">-- Select --</option>
+                        </select>
+                        <span asp-validation-for="FamilyFinancialsGrowingUp" class="text-danger small"></span>
+                    </div>
 
-    <div>
-        <label asp-for="RelationshipOrMarriageStatus"></label>
-        <select asp-for="RelationshipOrMarriageStatus" asp-items="Html.GetEnumSelectList<RelationshipStatus>()">
-            <option value="">-- Select Relationship Status --</option>
-        </select>
-        <span asp-validation-for="RelationshipOrMarriageStatus"></span>
-    </div>
+                    <div class="col-12 col-md-6">
+                        <label asp-for="RelationshipOrMarriageStatus" class="form-label fw-semibold"></label>
+                        <select asp-for="RelationshipOrMarriageStatus" asp-items="Html.GetEnumSelectList<RelationshipStatus>()" class="form-select">
+                            <option value="">-- Select Relationship Status --</option>
+                        </select>
+                        <span asp-validation-for="RelationshipOrMarriageStatus" class="text-danger small"></span>
+                    </div>
 
-    <div>
-        <label asp-for="Gender"></label>
-        <select asp-for="Gender" asp-items="Html.GetEnumSelectList<Gender>()">
-            <option value="">-- Select Gender --</option>
-        </select>
-        <span asp-validation-for="Gender"></span>
-    </div>
+                    <div class="col-12 col-md-6">
+                        <label asp-for="Gender" class="form-label fw-semibold"></label>
+                        <select asp-for="Gender" asp-items="Html.GetEnumSelectList<Gender>()" class="form-select">
+                            <option value="">-- Select Gender --</option>
+                        </select>
+                        <span asp-validation-for="Gender" class="text-danger small"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-    <button type="submit">Save Demographic Information</button>
-</form>
+        <div class="d-grid gap-2 mb-4">
+            <button type="submit" class="btn btn-primary btn-lg">Save Demographic Information</button>
+        </div>
+    </form>
+</div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
