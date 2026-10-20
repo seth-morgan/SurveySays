@@ -1,0 +1,43 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build SurveySays",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["build", "${workspaceFolder}\\SurveySays\\SurveySays.csproj", "--no-restore"],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Watch SurveySays",
+      "detail": "Run the HTTPS development server with browser refresh and file watching.",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "watch",
+        "--project", "${workspaceFolder}\\SurveySays\\SurveySays.csproj",
+        "--non-interactive",
+        "--no-restore",
+        "run",
+        "--launch-profile", "https"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "DOTNET_USE_POLLING_FILE_WATCHER": "1",
+          "DOTNET_WATCH_RESTART_ON_RUDE_EDIT": "1"
+        }
+      },
+      "isBackground": true,
+      "runOptions": { "instanceLimit": 1 },
+      "problemMatcher": {
+        "base": "$msCompile",
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^\\s*dotnet watch",
+          "endsPattern": "^\\s*Now listening on:"
+        }
+      }
+    }
+  ]
+}
