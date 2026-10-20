@@ -1,0 +1,88 @@
+@{
+    ViewData["Title"] = "CSS and Layout in ASP.NET Core MVC";
+}
+
+<article class="container mt-4 mb-5">
+    <header>
+        <h1 class="mb-4">CSS and Responsive Design</h1>
+
+        <p class="lead">
+            This article explains how CSS gives SurveySays visual style and responsive elements.
+        </p>
+    </header>
+
+    <section>
+        <h2>Spin and Spell examples</h2>
+        <a class="btn btn-primary mb-3" asp-area="" asp-controller="SpinAndSpell" asp-action="Unstyled">View Unstyled Spin and Spell starter code</a>
+        <a class="btn btn-primary mb-3" asp-area="" asp-controller="SpinAndSpell" asp-action="Styled">View Visual-Styled only Spin and Spell</a>
+        <a class="btn btn-primary mb-3" asp-area="" asp-controller="SpinAndSpell" asp-action="Responsive">View Complete Spin and Spell</a>
+    </section>
+
+    <section>
+        <h2>Elastic IP Addresses</h2>
+        <p>
+            Once the domain name is resolved to an IP address, the browser can send a request to the server at that address.
+            In cloud environments like AWS, servers often use elastic IP addresses, which are static IP addresses that can be reassigned to different instances as needed.
+            This allows for high availability and scalability, as traffic can be routed to different servers without changing the public-facing IP address.
+            Without elastic IP addresses, we would have to update DNS records on every launch of a new server, which would be slow and error-prone.
+        </p>
+    </section>
+
+    <figure class="text-center my-5">
+        <img src="~/images/Encyclopedia/elastic-ip.jpg"
+             alt="Image comparing a static IP address to an elastic IP address. The static IP address is fixed, while the elastic IP address can be reassigned to different instances as needed."
+             class="img-fluid" />
+        <figcaption class="text-muted mt-2">
+            Why we choose Elastic IP addresses.
+        </figcaption>
+    </figure>
+
+    <section>
+        <h2>HTTP Requests</h2>
+        <p>
+            After the browser has resolved the domain name and obtained the IP address, it can send an HTTP request to the server.
+            This is covered in more detail in the <a asp-controller="Encyclopedia" asp-action="RequestFlow">How ASP.NET Core MVC Handles a Request</a> article.
+            In short, the browser sends a request to the server, which is then routed to the appropriate controller action in the ASP.NET Core application.
+        </p>
+    </section>
+
+    <section>
+        <h2>Nginx</h2>
+        <p>
+            Nginx is a popular web server and reverse proxy that can be used to handle incoming HTTP requests before they reach the ASP.NET Core application.
+            Nginx can perform tasks such as load balancing, SSL termination, and caching, which can improve the performance and security of the application.
+            In a typical setup, Nginx listens for incoming requests on port 80 (HTTP) or port 443 (HTTPS) and forwards them to the ASP.NET Core application running on a different port (like 5000).
+        </p>
+    </section>
+
+    <section>
+        <h2>Localhost ports</h2>
+        <p>
+            When running an ASP.NET Core application locally, it typically listens for requests on a specific port (like 5000 or 5001).
+            The browser can send requests to <code>http://localhost:5000</code> or <code>https://localhost:5001</code>, which are routed to the application running on the local machine.
+            This allows developers to test and debug their applications before deploying them to a production environment.
+        </p>
+    </section>
+
+    <section>
+        <h2>Kestrel/ASP.NET Core</h2>
+        <p>
+            Kestrel is the cross-platform web server that is included with ASP.NET Core.
+            It is designed to be fast and lightweight, and it can handle a large number of concurrent connections.
+            When a request reaches the ASP.NET Core application, Kestrel processes the request and passes it to the appropriate controller action for handling.
+            This abstracts away the low-level details of handling HTTP requests, allowing developers to focus on building their applications.
+            All we have to do is name our controller actions and return a view, and the framework takes care of the rest.
+        </p>
+    </section>
+
+    <section>
+        <h2>Controller->Views Response to the browser</h2>
+        <p>
+            Once the controller has processed the request and determined the appropriate response, it can return a view.
+            The view is then rendered and sent back to the browser as the final HTTP response.
+            The correct view is selected based on the controller action called, handled by Kestrel, and returned to the browser as an HTTP response.
+            The browser then receives the response and renders the HTML, allowing the user to see the requested page.
+        </p>
+    </section>
+
+</article>

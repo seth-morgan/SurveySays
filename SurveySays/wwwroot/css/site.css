@@ -1,3 +1,13 @@
+:root {
+  /* Enables browser light-dark support */
+  color-scheme: light dark;
+
+  /* Basic high-contrast tokens */
+  --bg-color: light-dark(#ffffff, #1e1e1e);
+  --text-color: light-dark(#111111, #f5f5f5);
+  --border-color: light-dark(#cccccc, #444444);
+}
+
 html {
   font-size: 14px;
 }
@@ -19,6 +29,8 @@ html {
 
 body {
   margin-bottom: 60px;
+  background-color: var(--bg-color);
+  color: var(--text-color);
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {

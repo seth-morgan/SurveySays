@@ -5,6 +5,13 @@ a.navbar-brand {
   white-space: normal;
   text-align: center;
   word-break: break-all;
+  color: var(--text-color) !important;
+}
+
+a.navbar-brand:hover,
+a.navbar-brand:focus {
+  color: var(--text-color) !important;
+  opacity: 0.8;
 }
 
 a {
@@ -45,4 +52,38 @@ button.accept-policy {
   width: 100%;
   white-space: nowrap;
   line-height: 60px;
+}
+
+.navbar {
+  --bs-navbar-brand-color: var(--text-color);
+  --bs-navbar-brand-hover-color: var(--text-color);
+  background-color: var(--bg-color);
+  border-color: var(--border-color);
+}
+
+.navbar ::deep .nav-link {
+  color: var(--text-color) !important;
+}
+
+.navbar ::deep .nav-link:hover {
+  opacity: 0.8;
+}
+
+.navbar .nav-link:hover,
+.navbar-brand:hover {
+  opacity: 0.8;
+}
+
+.dropdown-menu {
+  background-color: var(--bg-color);
+  border-color: var(--border-color);
+}
+
+.dropdown-item {
+  color: var(--text-color);
+}
+
+.dropdown-item:hover {
+  background-color: rgba(125, 125, 125, 0.15);
+  color: var(--text-color);
 }
