@@ -1,0 +1,255 @@
+<h1>Spin &amp; Spell Styled HTML</h1>
+<p>
+    This is the styled markup for the Spin &amp; Spell game. It demonstrates how to use CSS to create a visually appealing and accessible user interface, while still maintaining the underlying HTML structure.
+    There is no responsive layout in this version, but the visual styling is applied to the game elements, including colors, fonts, and spacing. This version is intended to show how CSS can enhance the user experience without altering the underlying HTML structure.
+</p>
+
+<nav aria-label="Spin and Spell examples">
+    <p>
+        View:
+        <a asp-action="Unstyled">Raw HTML</a>
+        <span aria-hidden="true"> | </span>
+        <a asp-action="Styled">Visual Styling</a>
+        <span aria-hidden="true"> | </span>
+        <a asp-action="Responsive">Responsive Layout</a>
+    </p>
+</nav>
+
+<section aria-labelledby="letter-feedback-note">
+    <h2 id="letter-feedback-note">Accessibility note: letter feedback</h2>
+    <p>Provide clear feedback about whether each letter or vowel is available, was selected correctly, or was selected incorrectly.</p>
+    <p>Do not communicate those states with color alone. A player using a keyboard or assistive technology should also be able to tell which choices are no longer available and why.</p>
+</section>
+
+<section id="game-shell" aria-labelledby="game-title">
+    <div id="app-header" class="game-panel">
+        <div>
+            <p>Tonight's word game</p>
+            <h2 id="game-title">Spin &amp; Spell</h2>
+            <img
+                class="marquee-accent"
+                src="/images/SpinOrSpell/marquee-accent.png"
+                alt="" />
+        </div>
+        <div>
+            <strong>Round 2</strong>
+            <button id="spin-help-button" type="button" aria-label="Learn about this CSS and layout example">
+                ?
+            </button>
+        </div>
+    </div>
+
+    <section id="phrase-board" class="game-panel" aria-labelledby="phrase-category">
+        <h2 id="phrase-category">Category: Web Development Wisdom</h2>
+        <div role="group" aria-label="Partially revealed puzzle board">
+            <span class="phrase-word">
+                <span class="phrase-tile">_</span>
+                <span class="phrase-tile">E</span>
+                <span class="phrase-tile">_</span>
+                <span class="phrase-tile">A</span>
+                <span class="phrase-tile">_</span>
+                <span class="phrase-tile">T</span>
+                <span class="phrase-tile">I</span>
+                <span class="phrase-tile">_</span>
+            </span>
+            <span class="phrase-word">
+                <span class="phrase-tile">_</span>
+                <span class="phrase-tile">T</span>
+                <span class="phrase-tile">_</span>
+                <span class="phrase-tile">_</span>
+            </span>
+            <span class="phrase-word">
+                <span class="phrase-tile">_</span>
+                <span class="phrase-tile">A</span>
+                <span class="phrase-tile">_</span>
+                <span class="phrase-tile">E</span>
+                <span class="phrase-tile">_</span>
+            </span>
+            <span class="phrase-word">
+                <span class="phrase-tile">_</span>
+                <span class="phrase-tile">T</span>
+                <span class="phrase-tile">R</span>
+                <span class="phrase-tile">_</span>
+                <span class="phrase-tile">_</span>
+                <span class="phrase-tile">T</span>
+                <span class="phrase-tile">_</span>
+                <span class="phrase-tile">R</span>
+                <span class="phrase-tile">E</span>
+            </span>
+            <span class="phrase-word">
+                <span class="phrase-tile">_</span>
+                <span class="phrase-tile">_</span>
+                <span class="phrase-tile">E</span>
+                <span class="phrase-tile">A</span>
+                <span class="phrase-tile">R</span>
+            </span>
+        </div>
+        <section id="game-message" aria-label="Host message">
+            <blockquote>
+                <p>
+                    Maya, great spin! Every letter you uncover is worth $600—
+                    choose a consonant.
+                </p>
+                <footer>— Spin &amp; Spell Host</footer>
+            </blockquote>
+        </section>
+    </section>
+
+    <section id="letter-bank" class="game-panel" aria-labelledby="letters-heading">
+        <h2 id="letters-heading">Choose a letter</h2>
+        <div class="letter-options">
+            <button class="incorrect" type="button" disabled aria-label="B, incorrect guess">B</button>
+            <button type="button">C</button>
+            <button class="incorrect" type="button" disabled aria-label="D, incorrect guess">D</button>
+            <button type="button">F</button>
+            <button class="incorrect" type="button" disabled aria-label="G, incorrect guess">G</button>
+            <button type="button">H</button>
+            <button type="button">J</button>
+            <br />
+            <button type="button">K</button>
+            <button type="button">L</button>
+            <button type="button">M</button>
+            <button type="button">N</button>
+            <button type="button">P</button>
+            <button type="button">Q</button>
+            <button class="selected" type="button" disabled aria-label="R, correct guess">R</button>
+            <br />
+            <button type="button">S</button>
+            <button class="selected" type="button" disabled aria-label="T, correct guess">T</button>
+            <button type="button">V</button>
+            <button type="button">W</button>
+            <button type="button">X</button>
+            <button type="button">Y</button>
+            <button type="button">Z</button>
+        </div>
+        <h3>Buy a vowel</h3>
+        <div class="vowel-options">
+            <button class="selected" type="button" disabled aria-label="A, correct guess">A</button>
+            <button class="selected" type="button" disabled aria-label="E, correct guess">E</button>
+            <button class="selected" type="button" disabled aria-label="I, correct guess">I</button>
+            <button class="incorrect" type="button" disabled aria-label="O, incorrect guess">O</button>
+            <button type="button">U</button>
+        </div>
+        <p>
+            Correct: A, E, I, R, T. Incorrect: B, D, G, O. Disabled letters and
+            vowels cannot be selected again.
+        </p>
+    </section>
+
+    <section id="wheel-panel" class="game-panel" aria-labelledby="wheel-heading">
+        <h2 id="wheel-heading">Spin the wheel</h2>
+        <div>
+            <span aria-hidden="true">▼</span>
+            <img
+                id="wheel-image"
+                src="/images/SpinOrSpell/wheel.png"
+                alt="Colorful wheel with dollar, star, and penalty wedges." />
+        </div>
+        <p>
+            Current wedge:
+            <strong>$600</strong>
+        </p>
+        <button type="button">Spin</button>
+    </section>
+
+    <section id="turn-actions" class="game-panel" aria-labelledby="solve-heading">
+        <p>Final answer?</p>
+        <h2 id="solve-heading">Think you know it?</h2>
+        <p>Use the clues on the board, then lock in your solution.</p>
+        <button type="button">Solve puzzle</button>
+    </section>
+
+    <div id="player-status">
+        <section id="scoreboard" class="game-panel" aria-labelledby="scores-heading">
+            <h2 id="scores-heading">Round scores</h2>
+            <div>
+                <article class="score-card active">
+                    <h3>Maya</h3>
+                    <p>$1,850</p>
+                </article>
+                <article class="score-card">
+                    <h3>Devon</h3>
+                    <p>$900</p>
+                </article>
+                <article class="score-card">
+                    <h3>Aisha</h3>
+                    <p>$1,425</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="current-player" class="game-panel" aria-labelledby="player-heading">
+            <div aria-hidden="true">MC</div>
+            <div>
+                <p class="turn-status">Current turn</p>
+                <h2 id="player-heading">Maya Chen</h2>
+                <p class="wheel-result">
+                    Wheel result:
+                    <strong>$600</strong>
+                </p>
+                <p class="turn-instruction">
+                    The wheel has been spun. Choose a letter.
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <aside id="leaderboard" class="game-panel" aria-labelledby="leaderboard-heading">
+        <h2 id="leaderboard-heading">Game leaderboard</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Rank</th>
+                    <th scope="col">Player</th>
+                    <th scope="col">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th scope="row">1</th>
+                    <td>Maya Chen</td>
+                    <td>$4,375</td>
+                </tr>
+                <tr>
+                    <th scope="row">2</th>
+                    <td>Aisha Patel</td>
+                    <td>$3,950</td>
+                </tr>
+                <tr>
+                    <th scope="row">3</th>
+                    <td>Devon Brooks</td>
+                    <td>$3,200</td>
+                </tr>
+            </tbody>
+        </table>
+        <p class="round-progress">Round 2 of 5</p>
+    </aside>
+
+    <aside id="game-log" class="game-panel" aria-labelledby="log-heading">
+        <h2 id="log-heading">Game log</h2>
+        <ol>
+            <li>Maya selected T — correct.</li>
+            <li>Maya spun $600.</li>
+            <li>Aisha bought I — correct.</li>
+            <li>Devon selected G — incorrect.</li>
+            <li>Devon spun $900.</li>
+            <li>Maya selected R — correct.</li>
+            <li>Aisha selected E — correct.</li>
+            <li>Devon selected D — incorrect.</li>
+            <li>Maya bought A — correct.</li>
+            <li>Devon selected B — incorrect.</li>
+        </ol>
+    </aside>
+
+    <aside id="ad-panel" class="game-panel" aria-label="Fictional sponsor advertisement">
+        <img
+            src="/images/SpinOrSpell/byte-bites.png"
+            alt="Byte Bites: Fuel for Debugging, a fictional snack ad." />
+        <p>Snack smart. Debug brighter.</p>
+    </aside>
+
+    <footer id="game-footer" class="game-panel">
+        <span>Connected to Spin &amp; Spell classroom mode.</span>
+        <span>Accessibility and settings are available in classroom mode.</span>
+    </footer>
+</section>

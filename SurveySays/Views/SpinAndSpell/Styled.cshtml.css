@@ -1,0 +1,46 @@
+/* 1. Shared panel boundaries */
+.game-panel {
+    background-color: #84e58e;
+    border: 1px solid #3a6636;
+    border-radius: 5px;
+    padding: 10px;
+}
+
+/* 2. Mandatory: Hide the marquee image */
+#app-header img.marquee-accent {
+  display: none;
+}
+
+/* 3. Header and title aesthetics */
+#app-header,
+#game-title {
+
+}
+
+/* 4. Phrase board tile layout */
+.phrase-tile {
+
+}
+
+/* 5. Letter bank button base styling */
+.letter-options button,
+.vowel-options button {
+
+}
+
+/* 6. Non-color accessible letter states (required) */
+.letter-options button.selected,
+.vowel-options button.selected {
+
+}
+
+.letter-options button.incorrect,
+.vowel-options button.incorrect {
+
+}
+
+/* 7. Action / Wheel buttons */
+#wheel-panel button,
+#turn-actions button {
+
+}
