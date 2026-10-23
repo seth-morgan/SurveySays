@@ -50,7 +50,8 @@
         <h2>Adding Dark Mode to a System</h2>
         <p>
             Adding Dark Mode to a system involves creating an alternative color scheme that is easier on the eyes in low-light environments. This can be achieved by defining a set of CSS variables for colors and using media queries to detect the user's preferred color scheme. When Dark Mode is enabled, the website's background, text, and other elements are adjusted to darker colors, providing a more comfortable viewing experience.
-            To add the alternate color scheme, replace the call for colors with a light dark option. Use a command like: color: light-dark(#0f172a, #f1f5f9); This will allow the system to switch between light and dark modes based on user preference or system settings, for text color. We can use light-dark for background colors as well, like: background-color: light-dark(#f1f5f9, #0f172a); 
+            To create the option for an alternate color scheme system wide, go to site.css. Add  :root { color-scheme: light dark;}. You can also define system wide schemes here, but that command gives us the basic capability to query the system for light or dark mode.
+            To add the alternate color scheme to elements, replace the call for colors with a light dark option. Use a command like: color: light-dark(#0f172a, #f1f5f9); This will allow the system to switch between light and dark modes based on user preference or system settings, for text color. We can use light-dark for background colors as well, like: background-color: light-dark(#f1f5f9, #0f172a); 
         </p>
         <h3>Dark Light edits in Demographics</h3>
         <p>
