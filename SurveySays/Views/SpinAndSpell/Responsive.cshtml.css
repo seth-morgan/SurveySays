@@ -1,47 +1,164 @@
 /* custom properties */
 :host,
 #game-shell {
-  --panel-bg: #726971;
-  --panel-border: #574f56;
-  --accent-pink: #f881e0;
-  --accent-plum: #671e55;
-  --accent-gold: #8c7815;
-  --ink-light: #ffffff;
-  --ink-dark: #1e293b;
+  --panel-bg: #14532d;
+  --panel-border: #166534;
+  --accent-pink: #d97706;
+  --accent-plum: #78350f;
+  --accent-gold: #fef08a;
+  --ink-light: #f0fdf4;
+  --ink-dark: #14532d;
+
+  --header-bg-gradient: linear-gradient(135deg, rgba(217, 119, 6, 0.8), rgba(120, 53, 15, 0.9));
+  --board-bg: #052e16;
+  --board-empty-tile-bg: #15803d;
+  --active-score-card-bg: #f59e0b;
+  --player-card-bg: #92400e;
+  --player-card-border: #451a03;
+  --table-hover-bg: rgba(217, 119, 6, 0.25);
+}
+
+/* Grid layout & breakpoints */
+#app-header    { grid-area: header; }
+#phrase-board  { grid-area: board; }
+#wheel-panel   { grid-area: wheel; }
+#turn-actions  { grid-area: actions; }
+#letter-bank   { grid-area: letters; }
+#player-status { grid-area: status; }
+#leaderboard   { grid-area: leader; }
+#game-log      { grid-area: log; }
+#ad-panel      { grid-area: ad; }
+#game-footer   { grid-area: footer; }
+
+/* 1. Base Mobile (< 576px): Clean 1-column stack, wheel below board */
+#game-shell {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  grid-template-areas:
+    "header"
+    "board"
+    "wheel"
+    "actions"
+    "letters"
+    "status"
+    "leader"
+    "log"
+    "ad"
+    "footer";
+}
+
+/* 2. Small Devices (min-width: 576px) */
+@media (min-width: 576px) {
+  #game-shell {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "header   header"
+      "board    board"
+      "wheel    actions"
+      "letters  letters"
+      "status   status"
+      "leader   log"
+      "ad       ad"
+      "footer   footer";
+    max-width: 540px;
+  }
+}
+
+/* 3. Medium & Desktop (min-width: 992px): Left Stats | Center Stage | Right Controls */
+@media (min-width: 992px) {
+  #game-shell {
+    grid-template-columns: minmax(180px, 220px) 1fr minmax(280px, 320px);
+    grid-template-areas:
+      "header   header   header"
+      "wheel    board    status"
+      "letters  letters  actions"
+      "leader   log      ad"
+      "footer   footer   footer";
+    max-width: 960px;
+    align-items: stretch;
+  }
+
+  #phrase-board,
+  #wheel-panel,
+  #letter-bank,
+  #turn-actions,
+  #player-status,
+  #ad-panel {
+    height: 100%;
+  }
+
+  #player-status {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  #scoreboard {
+    width: 100%;
+  }
+
+  #current-player {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    text-align: left;
+    padding: 1rem;
+  }
+}
+
+/* 4. Large Desktop (min-width: 1399px) & 5. Ultra-Wide (min-width: 1800px) */
+@media (min-width: 1399px) {
+  #game-shell {
+    grid-template-columns: 240px 1fr 340px;
+    max-width: 1320px;
+  }
+}
+
+@media (min-width: 1800px) {
+  #game-shell {
+    grid-template-columns: 280px 1fr 400px;
+    max-width: 1720px;
+    gap: 1.25rem;
+    padding: 1.5rem;
+  }
 }
 
 /* Shared panel boundaries */
 .game-panel {
-    background-color: var(--panel-bg);
-    border: 1px solid var(--panel-border);
-    border-radius: 5px;
-    padding: 10px;
-    margin: 5px;
-    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+  background-color: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 5px;
+  padding: 10px;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+  color: var(--ink-light);
 }
 
 /* Hide image */
-
 #app-header img.marquee-accent {
   display: none;
 }
 
 /* Header and title aesthetics */
-
 #app-header {
   background: 
-    linear-gradient(135deg, rgba(244, 114, 182, 0.75), rgba(219, 39, 119, 0.85)),
+    var(--header-bg-gradient),
     url('/images/SpinOrSpell/marquee-accent.png') center / cover no-repeat;
   border-radius: 0.5rem;
-  padding: 1rem;
-  color: #fff;
+  padding: 0.75rem 1rem;
+  color: var(--ink-light);
   font-family: monospace;
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
   text-align: center;
 }
 
 #game-title {
-  font-size: 2rem;
+  font-size: 1.8rem;
   margin: 0;
 }
 
@@ -50,28 +167,31 @@
   border-radius: 50%;
   width: 2rem;
   height: 2rem;
+  background-color: var(--accent-gold);
+  color: var(--ink-dark);
+  border: 2px solid var(--panel-border);
 }
 
 /* Phrase board tile layout */
-
 #phrase-board {
-  background-color: light-dark(#fdf2f8, #500724);
-  border: 2px solid light-dark(#f472b6, #db2777);
+  background-color: var(--board-bg);
+  border: 2px solid var(--accent-pink);
   border-radius: 0.5rem;
-  padding: 1.25rem 1rem;
-  margin-bottom: 1.5rem;
+  padding: 1rem;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 #phrase-category {
   font-family: monospace;
   font-weight: bold;
-  color: light-dark(#be185d, #f472b6);
-  margin-bottom: 0.75rem;
+  color: var(--accent-plum);
+  margin-bottom: 0.5rem;
 }
 
 /* Phrase Tiles */
-
 .phrase-tile {
   display: inline-block;
   width: 2.25rem;
@@ -83,14 +203,14 @@
   font-family: monospace;
   font-size: 1.3rem;
   font-weight: bold;
-  background-color: #ffffff;
-  color: #831843;
-  border: 2px solid #ec4899;
+  background-color: var(--ink-light);
+  color: var(--accent-plum);
+  border: 2px solid var(--accent-pink);
   border-radius: 0.25rem;
 }
 
 .phrase-tile:empty {
-  background-color: light-dark(#fce7f3, #701a75);
+  background-color: var(--board-empty-tile-bg);
   border-bottom: 4px solid var(--accent-plum);
 }
 
@@ -100,56 +220,66 @@
   white-space: nowrap;
 }
 
-/* Letter Bank Card & Spacing */
-
+/* Letter Bank: Keep buttons uniform square, never stretched */
 #letter-bank {
   text-align: center;
-  padding: 1rem;
-  margin-bottom: 1.5rem;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.letter-options,
+.vowel-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  margin: 0.4rem auto;
 }
 
 .letter-options button,
 .vowel-options button {
-  display: inline-block;
-  min-width: 2.25rem;
+  width: 2.25rem;
   height: 2.25rem;
-  margin: 0.35rem;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-family: monospace;
   font-size: 1.1rem;
   font-weight: bold;
   border-radius: 0.25rem;
   cursor: pointer;
   transition: transform 0.1s ease;
-  
-  background-color: #ffffff;
-  color: #1e293b;
-  border: 2px solid #cbd5e1;
+  background-color: var(--ink-light);
+  color: var(--ink-dark);
+  border: 2px solid var(--panel-border);
 }
 
 .letter-options button:hover:not(:disabled),
 .vowel-options button:hover:not(:disabled) {
   transform: translateY(-2px);
-  border-color: #94a3b8;
+  border-color: var(--accent-gold);
 }
 
 .letter-options button:disabled:not(.selected):not(.incorrect),
 .vowel-options button:disabled:not(.selected):not(.incorrect) {
-  background-color: #e2e8f0;
-  border-color: #cbd5e1;
-  color: #94a3b8;
+  background-color: color-mix(in srgb, var(--panel-bg) 30%, #ffffff);
+  border-color: var(--panel-border);
+  color: color-mix(in srgb, var(--ink-dark) 40%, transparent);
   cursor: not-allowed;
   transform: none;
 }
 
-/* Status States (Green, Red, White) with Required Non-Color Indicator */
-
+/* Status States */
 .letter-options button.selected,
 .vowel-options button.selected,
 .letter-options button.selected:disabled,
 .vowel-options button.selected:disabled {
   background-color: #16a34a !important;
   border-color: #15803d !important;
-  color: #ffffff !important;
+  color: var(--ink-light) !important;
   outline: 2px solid #16a34a;
   cursor: default;
   transform: none;
@@ -161,7 +291,7 @@
 .vowel-options button.incorrect:disabled {
   background-color: #dc2626 !important;
   border-color: #b91c1c !important;
-  color: #ffffff !important;
+  color: var(--ink-light) !important;
   text-decoration: line-through;
   opacity: 0.75;
   cursor: default;
@@ -169,80 +299,149 @@
 }
 
 /* Action / Wheel buttons */
-#wheel-panel button,
+#wheel-panel button {
+  background-color: var(--accent-gold);
+  color: var(--ink-dark);
+  border: 2px solid var(--ink-dark);
+  border-radius: 50%;
+  shape-outside: circle();
+  shape-margin: 5px;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+  transition: transform 0.1s ease;
+}
+
 #turn-actions button {
-    background-color: var(--accent-gold);
-    color: #1e293b;
-    border: 2px solid #1e293b;
-    border-radius: 50%;
-    shape-outside: circle();
-    shape-margin: 5px;
-    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
-    transition: transform 0.1s ease;
+  width: 6.5rem;
+  height: 6.5rem;
+  border-radius: 50%;
+  border: 3px solid color-mix(in srgb, var(--accent-gold) 75%, #ffffff);
+  cursor: pointer;
+  color: var(--ink-dark);
+  font-family: monospace;
+  font-weight: bold;
+  font-size: 0.95rem;
+  background: radial-gradient(
+    circle at 50% 35%,
+    color-mix(in srgb, var(--accent-gold) 85%, #ffffff) 0%,
+    var(--accent-gold) 60%,
+    color-mix(in srgb, var(--accent-gold) 70%, #000000) 100%
+  );
+  box-shadow: 
+    inset 0 3px 5px rgba(255, 255, 255, 0.45),
+    inset 0 -4px 6px rgba(0, 0, 0, 0.35),
+    0 5px 10px rgba(0, 0, 0, 0.3);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
-#wheel-panel button:hover:not(:disabled),
+#wheel-panel button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--accent-pink);
+}
+
 #turn-actions button:hover:not(:disabled) {
-    transform: translateY(-2px);
-    border-color: #94a3b8;
+  transform: translateY(-2px);
+  box-shadow: 
+    inset 0 3px 5px rgba(255, 255, 255, 0.55),
+    inset 0 -4px 6px rgba(0, 0, 0, 0.35),
+    0 7px 14px rgba(0, 0, 0, 0.35);
 }
 
-#wheel-panel{
-    text-align: center;
-    font-family: monospace;
+#turn-actions button:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 
+    inset 0 3px 6px rgba(0, 0, 0, 0.4),
+    0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+#wheel-panel {
+  text-align: center;
+  font-family: monospace;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 #wheel-panel img {
-    width: 100%;
-    max-width: 300px;
-    height: auto;
+  width: 100%;
+  max-width: 180px;
+  height: auto;
+  transition: transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+#wheel-panel:hover #wheel-image {
+  transform: rotate(360deg);
 }
 
 #turn-actions {
-    text-align: center;
-    margin-top: 1rem;
-    font-family: monospace;
-    font-size: 1.1rem;
+  text-align: center;
+  font-family: monospace;
+  font-size: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
-#scoreboard.game-panel {
-    text-align: center;
-    margin-top: 1rem;
-    font-family: monospace;
-    font-size: 1.2rem;
-    font-weight: bold;
+/* Status & Scoreboard: Horizontal Side-by-Side */
+#player-status {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+#scoreboard > div {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
 }
 
 .score-card {
-  display: inline-block;
+  flex: 1 1 0;
   background-color: var(--accent-pink);
   border: 2px solid var(--accent-plum);
+  color: var(--ink-light);
   border-radius: 0.5rem;
-  padding: 0.75rem 1rem;
-  margin: 0.35rem;
+  padding: 0.5rem 0.25rem;
+  text-align: center;
+  font-size: 0.95rem;
 }
 
 .score-card.active {
-  background-color: #eea5cb;
-  border-color: #a59306;
-  outline: 2px solid #a59306;
+  background-color: var(--active-score-card-bg);
+  border-color: var(--accent-gold);
+  color: var(--ink-dark);
+  outline: 2px solid var(--accent-gold);
 }
 
-/* Current Player Turn Status Banner */
 #current-player {
-  text-align: center;
+  width: 100%;
   font-family: monospace;
   font-weight: bold;
-  color: #ffffff;
-  background-color: #b40e92;
-  border: 2px solid #5f1459;
+  color: var(--ink-light);
+  background-color: var(--player-card-bg);
+  border: 2px solid var(--player-card-border);
   border-radius: 5px;
   padding: 0.75rem;
-  margin: 0.5rem 5px;
+  box-sizing: border-box;
+}
+
+#current-player [aria-hidden="true"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: var(--ink-light);
+  color: var(--player-card-bg);
+  font-weight: bold;
+  flex-shrink: 0;
 }
 
 /* Leaderboard Table */
-
 #leaderboard table {
   width: 100%;
   border-collapse: collapse;
@@ -252,63 +451,65 @@
 
 #leaderboard th,
 #leaderboard td {
-  padding: 0.5rem;
+  padding: 0.4rem 0.5rem;
   text-align: left;
   border-bottom: 1px solid var(--panel-border);
 }
 
 #leaderboard thead th {
   background-color: var(--panel-border);
-  color: #ffffff;
+  color: var(--ink-light);
 }
 
 #leaderboard tbody tr:hover {
-  background-color: rgba(248, 129, 224, 0.2);
+  background-color: var(--table-hover-bg);
 }
 
 /* Game Log Ordered List */
-
 #game-log ol {
   font-family: monospace;
-  font-size: 0.9rem;
-  padding-left: 1.5rem;
-  margin: 0;
-  color: #ffffff;
+  font-size: 0.85rem;
+  padding-left: 1.25rem;
+  color: var(--ink-light);
+  max-height: 250px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--panel-border) var(--panel-bg);
 }
 
 #game-log li {
-  padding: 0.3rem 0;
+  padding: 0.25rem 0;
   border-bottom: 1px dotted var(--panel-border);
 }
 
 /* Sponsor Ad Panel & Footer */
+#ad-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
 
 #ad-panel img {
   display: block;
-  max-width: 220px;
+  max-width: 100%;
   width: 100%;
   height: auto;
-  margin: 0 auto;
+  object-fit: contain;
+  margin: 0 auto 0.5rem auto;
   border-radius: 4px;
-}
-
-#ad-panel {
-  text-align: center;
-  margin-top: 1rem;
-  margin-bottom: 1rem;
 }
 
 #game-footer {
   text-align: center;
   font-family: monospace;
   font-size: 0.85rem;
-  color: #ffffff;
-  padding: 0.75rem;
-  margin-top: 1rem;
+  color: var(--ink-light);
+  padding: 0.5rem;
 }
 
-/* Focus and Accessibility */
-
+/* Accessibility & Focus */
 .letter-options button:focus-visible,
 .vowel-options button:focus-visible,
 #wheel-panel button:focus-visible,

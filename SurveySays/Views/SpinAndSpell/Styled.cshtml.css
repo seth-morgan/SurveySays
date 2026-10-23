@@ -1,13 +1,13 @@
 /* custom properties */
 :host,
 #game-shell {
-  --panel-bg: #726971;
-  --panel-border: #574f56;
-  --accent-pink: #f881e0;
-  --accent-plum: #671e55;
-  --accent-gold: #8c7815;
-  --ink-light: #ffffff;
-  --ink-dark: #1e293b;
+  --panel-bg: #14532d;
+  --panel-border: #166534;
+  --accent-pink: #d97706;
+  --accent-plum: #78350f;
+  --accent-gold: #fef08a;
+  --ink-light: #f0fdf4;
+  --ink-dark: #14532d;
 }
 
 /* Shared panel boundaries */
@@ -30,11 +30,11 @@
 
 #app-header {
   background: 
-    linear-gradient(135deg, rgba(244, 114, 182, 0.75), rgba(219, 39, 119, 0.85)),
+    linear-gradient(135deg, rgba(217, 119, 6, 0.8), rgba(120, 53, 15, 0.9)),
     url('/images/SpinOrSpell/marquee-accent.png') center / cover no-repeat;
   border-radius: 0.5rem;
   padding: 1rem;
-  color: #fff;
+  color: var(--ink-light);
   font-family: monospace;
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
   text-align: center;
@@ -55,8 +55,8 @@
 /* Phrase board tile layout */
 
 #phrase-board {
-  background-color: light-dark(#fdf2f8, #500724);
-  border: 2px solid light-dark(#f472b6, #db2777);
+  background-color: #052e16;
+  border: 2px solid var(--accent-pink);
   border-radius: 0.5rem;
   padding: 1.25rem 1rem;
   margin-bottom: 1.5rem;
@@ -66,7 +66,7 @@
 #phrase-category {
   font-family: monospace;
   font-weight: bold;
-  color: light-dark(#be185d, #f472b6);
+  color: var(--accent-gold);
   margin-bottom: 0.75rem;
 }
 
@@ -83,14 +83,14 @@
   font-family: monospace;
   font-size: 1.3rem;
   font-weight: bold;
-  background-color: #ffffff;
-  color: #831843;
-  border: 2px solid #ec4899;
+  background-color: var(--ink-light);
+  color: var(--accent-plum);
+  border: 2px solid var(--accent-pink);
   border-radius: 0.25rem;
 }
 
 .phrase-tile:empty {
-  background-color: light-dark(#fce7f3, #701a75);
+  background-color: #15803d;
   border-bottom: 4px solid var(--accent-plum);
 }
 
@@ -121,22 +121,22 @@
   cursor: pointer;
   transition: transform 0.1s ease;
   
-  background-color: #ffffff;
-  color: #1e293b;
-  border: 2px solid #cbd5e1;
+  background-color: var(--ink-light);
+  color: var(--ink-dark);
+  border: 2px solid #bbf7d0;
 }
 
 .letter-options button:hover:not(:disabled),
 .vowel-options button:hover:not(:disabled) {
   transform: translateY(-2px);
-  border-color: #94a3b8;
+  border-color: var(--accent-pink);
 }
 
 .letter-options button:disabled:not(.selected):not(.incorrect),
 .vowel-options button:disabled:not(.selected):not(.incorrect) {
-  background-color: #e2e8f0;
-  border-color: #cbd5e1;
-  color: #94a3b8;
+  background-color: #dcfce7;
+  border-color: #bbf7d0;
+  color: #166534;
   cursor: not-allowed;
   transform: none;
 }
@@ -172,8 +172,8 @@
 #wheel-panel button,
 #turn-actions button {
     background-color: var(--accent-gold);
-    color: #1e293b;
-    border: 2px solid #1e293b;
+    color: var(--ink-dark);
+    border: 2px solid var(--ink-dark);
     border-radius: 50%;
     shape-outside: circle();
     shape-margin: 5px;
@@ -184,7 +184,7 @@
 #wheel-panel button:hover:not(:disabled),
 #turn-actions button:hover:not(:disabled) {
     transform: translateY(-2px);
-    border-color: #94a3b8;
+    border-color: var(--accent-pink);
 }
 
 #wheel-panel{
@@ -220,12 +220,14 @@
   border-radius: 0.5rem;
   padding: 0.75rem 1rem;
   margin: 0.35rem;
+  color: var(--ink-light);
 }
 
 .score-card.active {
-  background-color: #eea5cb;
-  border-color: #a59306;
-  outline: 2px solid #a59306;
+  background-color: #f59e0b;
+  border-color: var(--accent-gold);
+  outline: 2px solid var(--accent-gold);
+  color: var(--ink-dark);
 }
 
 /* Current Player Turn Status Banner */
@@ -233,9 +235,9 @@
   text-align: center;
   font-family: monospace;
   font-weight: bold;
-  color: #ffffff;
-  background-color: #b40e92;
-  border: 2px solid #5f1459;
+  color: var(--ink-light);
+  background-color: #92400e;
+  border: 2px solid #451a03;
   border-radius: 5px;
   padding: 0.75rem;
   margin: 0.5rem 5px;
@@ -259,11 +261,11 @@
 
 #leaderboard thead th {
   background-color: var(--panel-border);
-  color: #ffffff;
+  color: var(--ink-light);
 }
 
 #leaderboard tbody tr:hover {
-  background-color: rgba(248, 129, 224, 0.2);
+  background-color: rgba(217, 119, 6, 0.25);
 }
 
 /* Game Log Ordered List */
@@ -273,7 +275,7 @@
   font-size: 0.9rem;
   padding-left: 1.5rem;
   margin: 0;
-  color: #ffffff;
+  color: var(--ink-light);
 }
 
 #game-log li {
@@ -302,7 +304,7 @@
   text-align: center;
   font-family: monospace;
   font-size: 0.85rem;
-  color: #ffffff;
+  color: var(--ink-light);
   padding: 0.75rem;
   margin-top: 1rem;
 }
