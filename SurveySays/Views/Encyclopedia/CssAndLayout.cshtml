@@ -38,4 +38,70 @@
         </p>
     </section>
 
+    <section>
+        <h2>Ids and Class Attributes</h2>
+        <p>
+            In CSS, IDs and classes are used to select and style HTML elements. An ID is a unique identifier for a single element, while a class can be applied to multiple elements. IDs are defined with a '#' prefix, and classes are defined with a '.' prefix.
+            Ids are used for specific elements that need unique styling or behavior, while classes are used for groups of elements that share the same style. Using IDs and classes effectively allows developers to create targeted styles and maintain a clean and organized codebase.
+        </p>
+    </section>
+
+    <section>
+        <h2>Adding Dark Mode to a System</h2>
+        <p>
+            Adding Dark Mode to a system involves creating an alternative color scheme that is easier on the eyes in low-light environments. This can be achieved by defining a set of CSS variables for colors and using media queries to detect the user's preferred color scheme. When Dark Mode is enabled, the website's background, text, and other elements are adjusted to darker colors, providing a more comfortable viewing experience.
+            To add the alternate color scheme, replace the call for colors with a light dark option. Use a command like: color: light-dark(#0f172a, #f1f5f9); This will allow the system to switch between light and dark modes based on user preference or system settings, for text color. We can use light-dark for background colors as well, like: background-color: light-dark(#f1f5f9, #0f172a); 
+        </p>
+        <h3>Dark Light edits in Demographics</h3>
+        <p>
+            In the Demographics edit page, I changed several elements for dark mode. I changed background color and text color to start. I also changed accents, border colors, etc. The background image is also different for dark mode, to match the color scheme.
+        </p>
+    </section>
+
+    <section>
+        <h2>Improving the Edit page with Bootstrap and Personal Styling</h2>
+        <p>
+            I edited the Demographics edit page in two ways. I used Bootstrap to improve the layout and responsiveness of the page.
+            My own personal styling was also added to improve the look of the page. I took on color schemes, spacing, round borders, and other visual elements to make the page more visually appealing and user-friendly. The combination of Bootstrap and personal styling allowed me to create a more polished and professional-looking edit page.
+        </p>
+    </section>
+
+    <section>
+        <h2>Personal Styling for Spin or Spell</h2>
+        <p>
+            Spin or Spell has two different versions. The first is style only, which only uses personal css styling.
+            This version only changes the visual appearance, using elements like background color, fonts, spacing, borders, and button design.
+            Each shared class and some individual elements got a stylistic overhaul.
+        </p>
+    </section>
+
+    <section>
+        <h2>Using grid/flex in the Responsive Spin or Spell</h2>
+        <p>
+            In the responsive Spin or Spell version, I used the grid and flex elements to update the layout at different sizes.
+            The main layout is a grid, which allows for a flexible and adaptive arrangement of elements. The grid layout is explicitly outlined at four seperations of screen sizes.
+            Flex is used for the individual elements within the grid, allowing them to adjust their size and position based on the available space. This combination of grid and flex ensures that the Spin or Spell game is visually appealing and functional across a wide range of devices and screen sizes.
+        </p>
+    </section>
+
+    <section>
+        <h2>Accessibility Considerations</h2>
+        <p>
+            When designing Spin or Spell's CSS page, I still had to consider accessibility. The html provided had semantic elements for those using a screen reader, but for those with other impairments,
+            the CSS had to be designed to be accessible. Some considerations taken was to disable movements for those who choose to reduce motion, and to use color contrast for those with visual impairments. I also made sure that the layout was easy to navigate and that interactive elements were easily identifiable.
+            Letters that are disabled are visually different besides just color. I used strikethrough and adjusted borders to make it clear to all which letters were no longer available. 
+        </p>
+    </section>
+
+    <section>
+        <h2>Testing and Refinement</h2>
+        <p>
+            The way to test CSS easily is combining the dotnet watch run command with the browser's developer tools. This allows for real-time updates and adjustments to the CSS, making it easier to refine the design and layout.
+            Dotnet watch allows quick updates for testing out changes. I used this the whole time to see my updates in real time. It makes picking out individual updates easier.
+            Using developer tools, I could inspect elements to get their class name, grouping, and hierarchy. This allowed me to find the elements I wanted to style or update much quicker than scanning the source HTML.
+            Developer tools also allow for quick testing of light or dark mode, and for testing reduced motion settings.
+            They also make it clear when CSS doesn't update, as we can see the actual class the element inherits style from, which reveals when to use ::deep.
+        </p>
+    </section>
+
 </article>
