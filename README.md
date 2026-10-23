@@ -8,6 +8,7 @@ Domains: seth-orion.org (Seth Morgan)
 
 Description:
 Survey Says is a web game where the user is prompted to answer a series of questions. The answers from all users are pooled and the game will then have the user guess what the majority of players answered. 
+Users can create questions for the game, and update their own information.
 The game is structured in a ASP.NET Core Model-View-Controller (MVC) application.
 
 Building and Running:
@@ -20,16 +21,20 @@ Current Features:
 - Home Page with a brief introduction
 - About Page featuring our team's goals and each member's profile
 - Encyclopedia dropdown with informative pages about web development
-- Demographics page for student and admin, editing is purely for admin currently.
 - Login features with Google autherntication
-- Admin, Student, Rando roles integrated into login
+- Admin, User roles integrated into login
 - Application is walled off for certain sections for user types
+- Database stores user data and demographics
+- Users can create questions, Admin can moderate questions. (also stored in database)
+- Style examples in Encyclopedia
+- CSS styled demographics edit page
 
 Work Division:
 Our work was done in pair programming completely, both in person and virtually.
 
 AI usage:
 AI was used as a resource to learn how to properly use html tags to better make use of the language.
+AI was used to generate certain CSS elements
 
 Issues:
 There are no current issues that we know of.
