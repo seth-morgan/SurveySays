@@ -75,15 +75,26 @@ button.accept-policy {
 }
 
 .dropdown-menu {
+  --bs-dropdown-bg: var(--bg-color);
+  --bs-dropdown-border-color: var(--border-color);
+  --bs-dropdown-color: var(--text-color);
+  --bs-dropdown-link-color: var(--text-color);
+  --bs-dropdown-link-hover-color: var(--text-color);
+  --bs-dropdown-link-hover-bg: rgba(125, 125, 125, 0.15);
+
   background-color: var(--bg-color);
   border-color: var(--border-color);
 }
 
-.dropdown-item {
-  color: var(--text-color);
+.dropdown-menu .dropdown-item,
+::deep .dropdown-item {
+  color: var(--text-color) !important;
 }
 
-.dropdown-item:hover {
-  background-color: rgba(125, 125, 125, 0.15);
-  color: var(--text-color);
+.dropdown-menu .dropdown-item:hover,
+.dropdown-menu .dropdown-item:focus,
+::deep .dropdown-item:hover,
+::deep .dropdown-item:focus {
+  background-color: rgba(125, 125, 125, 0.15) !important;
+  color: var(--text-color) !important;
 }
