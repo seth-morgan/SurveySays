@@ -1,9 +1,11 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
-namespace SurveySays.Models;
+namespace SurveySays.Models.DbModels;
 
+[Index(nameof(QuestionId), nameof(UserId), IsUnique = true)]
 public class Response
 {
     [Key]

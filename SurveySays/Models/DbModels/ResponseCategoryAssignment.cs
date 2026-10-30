@@ -1,8 +1,10 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.EntityFrameworkCore;
 
-namespace SurveySays.Models;
+namespace SurveySays.Models.DbModels;
 
+[Index(nameof(ResponseId), IsUnique = true)]
 public class ResponseCategoryAssignment
 {
     [Key]
