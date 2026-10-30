@@ -1,0 +1,4908 @@
+{
+  "isAnonymized": true,
+  "users": [
+    {
+      "email": "admin@surveysays.org",
+      "role": "admin"
+    },
+    {
+      "email": "u0000001@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000002@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000003@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000004@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000005@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000006@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000007@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000008@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000009@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000010@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000011@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000012@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000013@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000014@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000015@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000016@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000017@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000018@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000019@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000020@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000021@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000022@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000023@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000024@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000025@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000026@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000027@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000028@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000029@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000030@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000031@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000032@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000033@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000034@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000035@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000036@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000037@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000038@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000039@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000040@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000041@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000042@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000043@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000044@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000045@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000046@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000047@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000048@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000049@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "u0000050@gcloud.utah.edu",
+      "role": "user"
+    },
+    {
+      "email": "anonymous-question-author@surveysays.org",
+      "role": "user"
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "prompt": "What is your favorite topic in computing?",
+      "authorEmail": "admin@surveysays.org",
+      "status": "Approved"
+    },
+    {
+      "id": 2,
+      "prompt": "What is your favorite outdoor activity?",
+      "authorEmail": "admin@surveysays.org",
+      "status": "Approved"
+    },
+    {
+      "id": 3,
+      "prompt": "What is your favorite book?",
+      "authorEmail": "admin@surveysays.org",
+      "status": "Approved"
+    },
+    {
+      "id": 4,
+      "prompt": "What is your favorite movie genre?",
+      "authorEmail": "admin@surveysays.org",
+      "status": "Approved"
+    },
+    {
+      "id": 5,
+      "prompt": "What is your favorite comfort food?",
+      "authorEmail": "admin@surveysays.org",
+      "status": "Approved"
+    },
+    {
+      "id": 6,
+      "prompt": "What is your favorite place to travel?",
+      "authorEmail": "admin@surveysays.org",
+      "status": "Approved"
+    },
+    {
+      "id": 7,
+      "prompt": "What is your favorite kind of music?",
+      "authorEmail": "admin@surveysays.org",
+      "status": "Approved"
+    },
+    {
+      "id": 8,
+      "prompt": "What is your favorite season?",
+      "authorEmail": "admin@surveysays.org",
+      "status": "Approved"
+    },
+    {
+      "id": 9,
+      "prompt": "What is your favorite hobby?",
+      "authorEmail": "admin@surveysays.org",
+      "status": "Approved"
+    },
+    {
+      "id": 10,
+      "prompt": "What is your favorite Zoo animal?",
+      "authorEmail": "admin@surveysays.org",
+      "status": "Approved"
+    },
+    {
+      "id": 11,
+      "prompt": "How much time did you spend (or will you spend) completing assignment Six?",
+      "authorEmail": "admin@surveysays.org",
+      "status": "Approved"
+    },
+    {
+      "id": 12,
+      "prompt": "In what grade (e.g., 1st) should you stop Trick-or-Treating?",
+      "authorEmail": "admin@surveysays.org",
+      "status": "Approved"
+    },
+    {
+      "id": 13,
+      "prompt": "How many Halloween parties do you plan to attend this year?",
+      "authorEmail": "admin@surveysays.org",
+      "status": "Approved"
+    },
+    {
+      "id": 14,
+      "prompt": "What is the term for making a web page re-size itself based on screen size?",
+      "authorEmail": "admin@surveysays.org",
+      "status": "Approved"
+    },
+    {
+      "id": 15,
+      "prompt": "How much of your AWS Academy Budget have you spent (e.g., $20)?",
+      "authorEmail": "admin@surveysays.org",
+      "status": "Approved"
+    },
+    {
+      "id": 16,
+      "prompt": "What is the most important thing for a student to have in their backpack?",
+      "authorEmail": "anonymous-question-author@surveysays.org",
+      "status": "Approved"
+    },
+    {
+      "id": 17,
+      "prompt": "Do you prefer using GitHub Copilot or writing your code entirely manually?",
+      "authorEmail": "u0000045@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 18,
+      "prompt": "Do you like pineapple on pizza?",
+      "authorEmail": "anonymous-question-author@surveysays.org",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 19,
+      "prompt": "What is your favorite coding language?",
+      "authorEmail": "u0000045@gcloud.utah.edu",
+      "status": "Approved"
+    },
+    {
+      "id": 20,
+      "prompt": "Which is better, Apple or Android?",
+      "authorEmail": "anonymous-question-author@surveysays.org",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 21,
+      "prompt": "What is love (baby don\u0027t hurt me)?",
+      "authorEmail": "u0000030@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 22,
+      "prompt": "What brand water bottle do you have?",
+      "authorEmail": "u0000032@gcloud.utah.edu",
+      "status": "Approved"
+    },
+    {
+      "id": 23,
+      "prompt": "If given the chance, would you go to outer space?",
+      "authorEmail": "anonymous-question-author@surveysays.org",
+      "status": "Approved"
+    },
+    {
+      "id": 24,
+      "prompt": "what is the air velocity of an unladen swallow?",
+      "authorEmail": "u0000045@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 25,
+      "prompt": "What is your favorite sport",
+      "authorEmail": "u0000016@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 26,
+      "prompt": "When collaborating on a team with Git, do you generally prefer rebasing or merging your branches?",
+      "authorEmail": "u0000045@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 27,
+      "prompt": "Which AI tool is your favorite? (Claude, ChatGPT, CoPilot, etc)\r\nIf you don\u0027t like AI, say none.",
+      "authorEmail": "u0000036@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 28,
+      "prompt": "Name a household chore you would gladly pay someone else to do.",
+      "authorEmail": "u0000045@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 29,
+      "prompt": "Do you write scholarly notes digitally or on paper?",
+      "authorEmail": "u0000009@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 30,
+      "prompt": "What is a popular board game that often causes family arguments?",
+      "authorEmail": "u0000045@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 31,
+      "prompt": "Name a profession that is known for requiring very early mornings.",
+      "authorEmail": "u0000045@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 32,
+      "prompt": "Which browser do you use?",
+      "authorEmail": "u0000029@gcloud.utah.edu",
+      "status": "Approved"
+    },
+    {
+      "id": 33,
+      "prompt": "Name a superpower you would choose if you could only pick one.",
+      "authorEmail": "u0000045@gcloud.utah.edu",
+      "status": "Approved"
+    },
+    {
+      "id": 34,
+      "prompt": "Who will win the 2026-2027 NFL Season?",
+      "authorEmail": "u0000010@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 35,
+      "prompt": "Name something people commonly lose on a regular basis.",
+      "authorEmail": "u0000045@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 36,
+      "prompt": "What is your go-to beverage when you need an energy boost?",
+      "authorEmail": "u0000045@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 37,
+      "prompt": "What is your favorite clothing item?",
+      "authorEmail": "u0000028@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 38,
+      "prompt": "What is your favorite type of cuisine to order for takeout?",
+      "authorEmail": "u0000045@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 39,
+      "prompt": "What is your favorite sport?",
+      "authorEmail": "u0000028@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 40,
+      "prompt": "Is a hotdog a sandwich?",
+      "authorEmail": "u0000031@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 41,
+      "prompt": "Whats your favorite car?",
+      "authorEmail": "u0000031@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 42,
+      "prompt": "What is your favorite CS class?",
+      "authorEmail": "u0000028@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 43,
+      "prompt": "Are you a dog or a cat person",
+      "authorEmail": "u0000002@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 44,
+      "prompt": "Who will never give you up, let you down, or run around and hurt you?",
+      "authorEmail": "u0000030@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 45,
+      "prompt": "What do you have a phobia of?",
+      "authorEmail": "u0000020@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 46,
+      "prompt": "Will the Utes win it all this season?",
+      "authorEmail": "u0000028@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 47,
+      "prompt": "Whats your favorite NBA team?",
+      "authorEmail": "u0000031@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 48,
+      "prompt": "Do you like small classes or big classes?",
+      "authorEmail": "anonymous-question-author@surveysays.org",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 49,
+      "prompt": "The Best Place To Get A Taco",
+      "authorEmail": "u0000027@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 50,
+      "prompt": "What brand is most overrated, and why?",
+      "authorEmail": "u0000009@gcloud.utah.edu",
+      "status": "Approved"
+    },
+    {
+      "id": 51,
+      "prompt": "What is your favorite dinosaur?",
+      "authorEmail": "anonymous-question-author@surveysays.org",
+      "status": "Approved"
+    },
+    {
+      "id": 52,
+      "prompt": "What is most scary to you about code reviews",
+      "authorEmail": "u0000002@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 53,
+      "prompt": "A 3.6-kg chihuahua charges at a speed of 3.3m/s. What is the magnitude of the average force needed to bring the chihuahua to a stop in 0.50s?",
+      "authorEmail": "u0000022@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 54,
+      "prompt": "What is your favorite video game",
+      "authorEmail": "u0000027@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 55,
+      "prompt": "Who is your favorite CS professor",
+      "authorEmail": "u0000002@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 56,
+      "prompt": "Coke or Pepsi?",
+      "authorEmail": "anonymous-question-author@surveysays.org",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 57,
+      "prompt": "Favorite Minecraft Block?",
+      "authorEmail": "u0000027@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 58,
+      "prompt": "Favorite Pokemon Character?",
+      "authorEmail": "u0000027@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 59,
+      "prompt": "What is the capital of Assyria?",
+      "authorEmail": "u0000045@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 60,
+      "prompt": "Favorite type of Cat Breed?",
+      "authorEmail": "u0000027@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 61,
+      "prompt": "How many plays/musicals have you seen in your life?",
+      "authorEmail": "u0000002@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 62,
+      "prompt": "What is the quadratic formula?",
+      "authorEmail": "u0000021@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 63,
+      "prompt": "What are the differences between .NET \u0026 Django outside of programming language alone?",
+      "authorEmail": "u0000021@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 64,
+      "prompt": "What came first, the chicken or the egg?",
+      "authorEmail": "u0000021@gcloud.utah.edu",
+      "status": "Draft"
+    },
+    {
+      "id": 65,
+      "prompt": "What brand of computer do you use?",
+      "authorEmail": "u0000049@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 66,
+      "prompt": "Who is your favorite professor?",
+      "authorEmail": "u0000049@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 67,
+      "prompt": "How many credits are you taking?",
+      "authorEmail": "u0000049@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 68,
+      "prompt": "If you could keep any animal as a pet, what would you choose?",
+      "authorEmail": "u0000038@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 69,
+      "prompt": "What time do you wake up on a typical Saturday?",
+      "authorEmail": "u0000049@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 70,
+      "prompt": "A 1700kg rhino charges at a speed of 50.0km/h. What is the magnitude of the average force needed to bring the rhino to a stop in 0.50s? Express your answer to two significant figures.",
+      "authorEmail": "u0000022@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 71,
+      "prompt": "What\u0027s your favorite video game?",
+      "authorEmail": "u0000011@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 72,
+      "prompt": "What is your favorite kind of cake",
+      "authorEmail": "u0000048@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 73,
+      "prompt": "How many hours of sleep do you get each night?",
+      "authorEmail": "anonymous-question-author@surveysays.org",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 74,
+      "prompt": "This is a draft",
+      "authorEmail": "anonymous-question-author@surveysays.org",
+      "status": "Draft"
+    },
+    {
+      "id": 75,
+      "prompt": "What is your favorite streaming service to use?",
+      "authorEmail": "u0000019@gcloud.utah.edu",
+      "status": "PendingApproval"
+    },
+    {
+      "id": 76,
+      "prompt": "Do you prefer Diet Dr. Pepper or Dr. Pepper Zero?",
+      "authorEmail": "u0000018@gcloud.utah.edu",
+      "status": "PendingApproval"
+    }
+  ],
+  "responses": [
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000045@gcloud.utah.edu",
+      "originalText": "12.4"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000045@gcloud.utah.edu",
+      "originalText": "1"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000045@gcloud.utah.edu",
+      "originalText": "1 week 2 days"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000045@gcloud.utah.edu",
+      "originalText": "Sometime after getting a PHD"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000045@gcloud.utah.edu",
+      "originalText": "pencil"
+    },
+    {
+      "questionId": 3,
+      "respondentEmail": "u0000045@gcloud.utah.edu",
+      "originalText": "The Sword of Truth"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000045@gcloud.utah.edu",
+      "originalText": "Anime"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000045@gcloud.utah.edu",
+      "originalText": "Coding"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000045@gcloud.utah.edu",
+      "originalText": "Fall"
+    },
+    {
+      "questionId": 1,
+      "respondentEmail": "u0000045@gcloud.utah.edu",
+      "originalText": "Web Development"
+    },
+    {
+      "questionId": 6,
+      "respondentEmail": "u0000045@gcloud.utah.edu",
+      "originalText": "In my frontroom, via a book"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000010@gcloud.utah.edu",
+      "originalText": "1"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000006@gcloud.utah.edu",
+      "originalText": "2"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000032@gcloud.utah.edu",
+      "originalText": "2"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000028@gcloud.utah.edu",
+      "originalText": "1"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000024@gcloud.utah.edu",
+      "originalText": "2"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000003@gcloud.utah.edu",
+      "originalText": "3"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000029@gcloud.utah.edu",
+      "originalText": "2"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000050@gcloud.utah.edu",
+      "originalText": "2"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000006@gcloud.utah.edu",
+      "originalText": "$10"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000007@gcloud.utah.edu",
+      "originalText": "0"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000036@gcloud.utah.edu",
+      "originalText": "1-2"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000016@gcloud.utah.edu",
+      "originalText": "one"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000005@gcloud.utah.edu",
+      "originalText": "One"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000013@gcloud.utah.edu",
+      "originalText": "2"
+    },
+    {
+      "questionId": 14,
+      "respondentEmail": "u0000045@gcloud.utah.edu",
+      "originalText": "Responsive web design"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000022@gcloud.utah.edu",
+      "originalText": "1"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000014@gcloud.utah.edu",
+      "originalText": "2"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000024@gcloud.utah.edu",
+      "originalText": "$7"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000039@gcloud.utah.edu",
+      "originalText": "2"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000042@gcloud.utah.edu",
+      "originalText": "2"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000026@gcloud.utah.edu",
+      "originalText": "0"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000006@gcloud.utah.edu",
+      "originalText": "7hrs"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000020@gcloud.utah.edu",
+      "originalText": "0"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000032@gcloud.utah.edu",
+      "originalText": "4 hours or so"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000042@gcloud.utah.edu",
+      "originalText": "$11"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000010@gcloud.utah.edu",
+      "originalText": "$12"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000030@gcloud.utah.edu",
+      "originalText": "1"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000039@gcloud.utah.edu",
+      "originalText": "$7.50"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000016@gcloud.utah.edu",
+      "originalText": "$7"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000007@gcloud.utah.edu",
+      "originalText": "TBD (Not Done Yet)"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000003@gcloud.utah.edu",
+      "originalText": "35"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000038@gcloud.utah.edu",
+      "originalText": "0"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000034@gcloud.utah.edu",
+      "originalText": "2"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000030@gcloud.utah.edu",
+      "originalText": "$10"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000039@gcloud.utah.edu",
+      "originalText": "2 days"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000045@gcloud.utah.edu",
+      "originalText": "Otter"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000009@gcloud.utah.edu",
+      "originalText": "1-2"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000033@gcloud.utah.edu",
+      "originalText": "1"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000008@gcloud.utah.edu",
+      "originalText": "3"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000032@gcloud.utah.edu",
+      "originalText": "7th"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000024@gcloud.utah.edu",
+      "originalText": "At least 4 hours"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000010@gcloud.utah.edu",
+      "originalText": "5 hours"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000038@gcloud.utah.edu",
+      "originalText": "$9.8"
+    },
+    {
+      "questionId": 5,
+      "respondentEmail": "u0000045@gcloud.utah.edu",
+      "originalText": "Pecan Pie"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000042@gcloud.utah.edu",
+      "originalText": "Probably 5 hours"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000009@gcloud.utah.edu",
+      "originalText": "$8"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000033@gcloud.utah.edu",
+      "originalText": "5"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000016@gcloud.utah.edu",
+      "originalText": "Laptop"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000007@gcloud.utah.edu",
+      "originalText": "Videogames"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000006@gcloud.utah.edu",
+      "originalText": "12th"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000040@gcloud.utah.edu",
+      "originalText": "0"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000003@gcloud.utah.edu",
+      "originalText": "4hr"
+    },
+    {
+      "questionId": 14,
+      "respondentEmail": "u0000032@gcloud.utah.edu",
+      "originalText": "Responsiveness"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000029@gcloud.utah.edu",
+      "originalText": "$9"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000036@gcloud.utah.edu",
+      "originalText": "$11"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000030@gcloud.utah.edu",
+      "originalText": "Ten hours"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000050@gcloud.utah.edu",
+      "originalText": "$10.60"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000032@gcloud.utah.edu",
+      "originalText": "Zebra"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000024@gcloud.utah.edu",
+      "originalText": "11th grade"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000003@gcloud.utah.edu",
+      "originalText": "7th grade"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000008@gcloud.utah.edu",
+      "originalText": "$11"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000042@gcloud.utah.edu",
+      "originalText": "10th"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000003@gcloud.utah.edu",
+      "originalText": "Laptop"
+    },
+    {
+      "questionId": 3,
+      "respondentEmail": "u0000032@gcloud.utah.edu",
+      "originalText": "Bone Gap by Laura Ruby"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000033@gcloud.utah.edu",
+      "originalText": "Laptop charger"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000030@gcloud.utah.edu",
+      "originalText": "Never"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000007@gcloud.utah.edu",
+      "originalText": "Fall"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000005@gcloud.utah.edu",
+      "originalText": "$10.50"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000010@gcloud.utah.edu",
+      "originalText": "5th grade"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000029@gcloud.utah.edu",
+      "originalText": "Never"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000042@gcloud.utah.edu",
+      "originalText": "Laptop"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000040@gcloud.utah.edu",
+      "originalText": "$15"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000009@gcloud.utah.edu",
+      "originalText": "6 hours"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000036@gcloud.utah.edu",
+      "originalText": "7 or 8"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000024@gcloud.utah.edu",
+      "originalText": "Laptop, or pencil and paper"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000008@gcloud.utah.edu",
+      "originalText": "6 hours"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000032@gcloud.utah.edu",
+      "originalText": "Laptop"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000026@gcloud.utah.edu",
+      "originalText": "$9.40"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000028@gcloud.utah.edu",
+      "originalText": "$13"
+    },
+    {
+      "questionId": 14,
+      "respondentEmail": "u0000042@gcloud.utah.edu",
+      "originalText": "Responsive design"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000045@gcloud.utah.edu",
+      "originalText": "Rock"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000006@gcloud.utah.edu",
+      "originalText": "pen"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000029@gcloud.utah.edu",
+      "originalText": "Elephant"
+    },
+    {
+      "questionId": 14,
+      "respondentEmail": "u0000003@gcloud.utah.edu",
+      "originalText": "Responsive web design"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000030@gcloud.utah.edu",
+      "originalText": "Rotisserie Chicken"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000009@gcloud.utah.edu",
+      "originalText": "10th"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000038@gcloud.utah.edu",
+      "originalText": "7 hours"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000022@gcloud.utah.edu",
+      "originalText": "$10.3"
+    },
+    {
+      "questionId": 2,
+      "respondentEmail": "u0000045@gcloud.utah.edu",
+      "originalText": "Rock Climbing"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000043@gcloud.utah.edu",
+      "originalText": "0"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000042@gcloud.utah.edu",
+      "originalText": "Polar bear"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000028@gcloud.utah.edu",
+      "originalText": "3-5 hours"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000003@gcloud.utah.edu",
+      "originalText": "Penguin"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000029@gcloud.utah.edu",
+      "originalText": "Fall"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000005@gcloud.utah.edu",
+      "originalText": "Five hours"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000040@gcloud.utah.edu",
+      "originalText": "Around 7 hours total"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000020@gcloud.utah.edu",
+      "originalText": "$9.6"
+    },
+    {
+      "questionId": 14,
+      "respondentEmail": "u0000030@gcloud.utah.edu",
+      "originalText": "@media"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000009@gcloud.utah.edu",
+      "originalText": "Laptop"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000026@gcloud.utah.edu",
+      "originalText": "8 hours"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000038@gcloud.utah.edu",
+      "originalText": "spring"
+    },
+    {
+      "questionId": 3,
+      "respondentEmail": "u0000042@gcloud.utah.edu",
+      "originalText": "Norwegian wood"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000010@gcloud.utah.edu",
+      "originalText": "Computer"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000033@gcloud.utah.edu",
+      "originalText": "Gorilla"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000028@gcloud.utah.edu",
+      "originalText": "12th"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000031@gcloud.utah.edu",
+      "originalText": "Two"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000020@gcloud.utah.edu",
+      "originalText": "Laptop"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000030@gcloud.utah.edu",
+      "originalText": "Monkey"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000040@gcloud.utah.edu",
+      "originalText": "8th"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000029@gcloud.utah.edu",
+      "originalText": "6 hours"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000050@gcloud.utah.edu",
+      "originalText": "5 hours"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000006@gcloud.utah.edu",
+      "originalText": "Tiger"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000017@gcloud.utah.edu",
+      "originalText": "2"
+    },
+    {
+      "questionId": 14,
+      "respondentEmail": "u0000009@gcloud.utah.edu",
+      "originalText": "Adaptive layout"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000038@gcloud.utah.edu",
+      "originalText": "horror"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000008@gcloud.utah.edu",
+      "originalText": "8th"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000028@gcloud.utah.edu",
+      "originalText": "Pencil"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000016@gcloud.utah.edu",
+      "originalText": "9"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000041@gcloud.utah.edu",
+      "originalText": "1"
+    },
+    {
+      "questionId": 5,
+      "respondentEmail": "u0000042@gcloud.utah.edu",
+      "originalText": "Pizza"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000033@gcloud.utah.edu",
+      "originalText": "$6.50"
+    },
+    {
+      "questionId": 3,
+      "respondentEmail": "u0000030@gcloud.utah.edu",
+      "originalText": "The Necronomicon"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000005@gcloud.utah.edu",
+      "originalText": "6th"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000031@gcloud.utah.edu",
+      "originalText": "10 hours"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000023@gcloud.utah.edu",
+      "originalText": "Two"
+    },
+    {
+      "questionId": 5,
+      "respondentEmail": "u0000006@gcloud.utah.edu",
+      "originalText": "Soup"
+    },
+    {
+      "questionId": 5,
+      "respondentEmail": "u0000024@gcloud.utah.edu",
+      "originalText": "Cereal"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000004@gcloud.utah.edu",
+      "originalText": "Never"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000038@gcloud.utah.edu",
+      "originalText": "laptop"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000002@gcloud.utah.edu",
+      "originalText": "4 or 5"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000042@gcloud.utah.edu",
+      "originalText": "Skiing"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000032@gcloud.utah.edu",
+      "originalText": "15.50$"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000043@gcloud.utah.edu",
+      "originalText": "11th"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000026@gcloud.utah.edu",
+      "originalText": "Never"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000022@gcloud.utah.edu",
+      "originalText": "6 hours"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000020@gcloud.utah.edu",
+      "originalText": "25 hours"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000016@gcloud.utah.edu",
+      "originalText": "summer"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000031@gcloud.utah.edu",
+      "originalText": "8th grade"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000027@gcloud.utah.edu",
+      "originalText": "2"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000010@gcloud.utah.edu",
+      "originalText": "Lion"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000033@gcloud.utah.edu",
+      "originalText": "7th"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000036@gcloud.utah.edu",
+      "originalText": "10th"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000040@gcloud.utah.edu",
+      "originalText": "Notebooks"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000006@gcloud.utah.edu",
+      "originalText": "Art"
+    },
+    {
+      "questionId": 5,
+      "respondentEmail": "u0000030@gcloud.utah.edu",
+      "originalText": "Gravel"
+    },
+    {
+      "questionId": 5,
+      "respondentEmail": "u0000032@gcloud.utah.edu",
+      "originalText": "Soup"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000024@gcloud.utah.edu",
+      "originalText": "Bedroom pop"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000004@gcloud.utah.edu",
+      "originalText": "A Computer"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000009@gcloud.utah.edu",
+      "originalText": "Hippo"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000031@gcloud.utah.edu",
+      "originalText": "Lion"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000027@gcloud.utah.edu",
+      "originalText": "$5.50"
+    },
+    {
+      "questionId": 3,
+      "respondentEmail": "u0000010@gcloud.utah.edu",
+      "originalText": "The Martian"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000016@gcloud.utah.edu",
+      "originalText": "action"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000036@gcloud.utah.edu",
+      "originalText": "laptop"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000050@gcloud.utah.edu",
+      "originalText": "12th"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000020@gcloud.utah.edu",
+      "originalText": "none"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000006@gcloud.utah.edu",
+      "originalText": "Sci-Fi"
+    },
+    {
+      "questionId": 14,
+      "respondentEmail": "u0000029@gcloud.utah.edu",
+      "originalText": "responsive layout"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000024@gcloud.utah.edu",
+      "originalText": "Fall"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000010@gcloud.utah.edu",
+      "originalText": "Volleyball"
+    },
+    {
+      "questionId": 1,
+      "respondentEmail": "u0000032@gcloud.utah.edu",
+      "originalText": "Algorithms"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000039@gcloud.utah.edu",
+      "originalText": "none"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000008@gcloud.utah.edu",
+      "originalText": "Laptop"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000022@gcloud.utah.edu",
+      "originalText": "Whenever you want to!"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000033@gcloud.utah.edu",
+      "originalText": "Rock climbing"
+    },
+    {
+      "questionId": 3,
+      "respondentEmail": "u0000031@gcloud.utah.edu",
+      "originalText": "Harry Potter"
+    },
+    {
+      "questionId": 3,
+      "respondentEmail": "u0000003@gcloud.utah.edu",
+      "originalText": "The Body Keeps the Score - Bessel Van Der Kolk"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000038@gcloud.utah.edu",
+      "originalText": "tiger"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000050@gcloud.utah.edu",
+      "originalText": "computer"
+    },
+    {
+      "questionId": 2,
+      "respondentEmail": "u0000006@gcloud.utah.edu",
+      "originalText": "Skiing"
+    },
+    {
+      "questionId": 14,
+      "respondentEmail": "u0000036@gcloud.utah.edu",
+      "originalText": "responsive"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000027@gcloud.utah.edu",
+      "originalText": "4 hours"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000029@gcloud.utah.edu",
+      "originalText": "Pop"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000028@gcloud.utah.edu",
+      "originalText": "Fox"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000032@gcloud.utah.edu",
+      "originalText": "Fall"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000033@gcloud.utah.edu",
+      "originalText": "Rap"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000031@gcloud.utah.edu",
+      "originalText": "Winter"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000005@gcloud.utah.edu",
+      "originalText": "Laptop"
+    },
+    {
+      "questionId": 2,
+      "respondentEmail": "u0000016@gcloud.utah.edu",
+      "originalText": "soccer"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000036@gcloud.utah.edu",
+      "originalText": "elephants"
+    },
+    {
+      "questionId": 3,
+      "respondentEmail": "u0000009@gcloud.utah.edu",
+      "originalText": "Crime \u0026 Punishment"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000030@gcloud.utah.edu",
+      "originalText": "Dirty Deeds Done Dirt Cheap"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000006@gcloud.utah.edu",
+      "originalText": "Winter"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000040@gcloud.utah.edu",
+      "originalText": "Red panda"
+    },
+    {
+      "questionId": 2,
+      "respondentEmail": "u0000029@gcloud.utah.edu",
+      "originalText": "Paddleboarding"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000039@gcloud.utah.edu",
+      "originalText": "charger"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000042@gcloud.utah.edu",
+      "originalText": "Drama"
+    },
+    {
+      "questionId": 2,
+      "respondentEmail": "u0000032@gcloud.utah.edu",
+      "originalText": "Skiing"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000027@gcloud.utah.edu",
+      "originalText": "8th"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000033@gcloud.utah.edu",
+      "originalText": "Comedies"
+    },
+    {
+      "questionId": 3,
+      "respondentEmail": "u0000028@gcloud.utah.edu",
+      "originalText": "Dungeon Crawler Dave"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000024@gcloud.utah.edu",
+      "originalText": "Tiger"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000014@gcloud.utah.edu",
+      "originalText": "$17"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000020@gcloud.utah.edu",
+      "originalText": "Snake"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000010@gcloud.utah.edu",
+      "originalText": "Action/Adventure"
+    },
+    {
+      "questionId": 6,
+      "respondentEmail": "u0000031@gcloud.utah.edu",
+      "originalText": "Lake Placid, New York"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000026@gcloud.utah.edu",
+      "originalText": "Laptop/tablet"
+    },
+    {
+      "questionId": 2,
+      "respondentEmail": "u0000042@gcloud.utah.edu",
+      "originalText": "Skiing"
+    },
+    {
+      "questionId": 1,
+      "respondentEmail": "u0000006@gcloud.utah.edu",
+      "originalText": "Software"
+    },
+    {
+      "questionId": 5,
+      "respondentEmail": "u0000028@gcloud.utah.edu",
+      "originalText": "Chicken Tikka Masala"
+    },
+    {
+      "questionId": 5,
+      "respondentEmail": "u0000033@gcloud.utah.edu",
+      "originalText": "Chicken parm"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000050@gcloud.utah.edu",
+      "originalText": "Leopard"
+    },
+    {
+      "questionId": 5,
+      "respondentEmail": "u0000003@gcloud.utah.edu",
+      "originalText": "Stew"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000029@gcloud.utah.edu",
+      "originalText": "Sci fi"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000027@gcloud.utah.edu",
+      "originalText": "Pencils"
+    },
+    {
+      "questionId": 3,
+      "respondentEmail": "u0000036@gcloud.utah.edu",
+      "originalText": "Project Hail Mary"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000043@gcloud.utah.edu",
+      "originalText": "Penguin"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000032@gcloud.utah.edu",
+      "originalText": "Hiking"
+    },
+    {
+      "questionId": 2,
+      "respondentEmail": "u0000031@gcloud.utah.edu",
+      "originalText": "Snowboarding"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000030@gcloud.utah.edu",
+      "originalText": "Jazz"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000002@gcloud.utah.edu",
+      "originalText": "$10.40"
+    },
+    {
+      "questionId": 3,
+      "respondentEmail": "u0000040@gcloud.utah.edu",
+      "originalText": "Dune"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000028@gcloud.utah.edu",
+      "originalText": "Playing video games"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000003@gcloud.utah.edu",
+      "originalText": "Climbing"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000017@gcloud.utah.edu",
+      "originalText": "2 hours so far, probably 3 more"
+    },
+    {
+      "questionId": 2,
+      "respondentEmail": "u0000010@gcloud.utah.edu",
+      "originalText": "Biking"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000029@gcloud.utah.edu",
+      "originalText": "laptop"
+    },
+    {
+      "questionId": 6,
+      "respondentEmail": "u0000042@gcloud.utah.edu",
+      "originalText": "Australia"
+    },
+    {
+      "questionId": 5,
+      "respondentEmail": "u0000036@gcloud.utah.edu",
+      "originalText": "Macaroni and Cheese"
+    },
+    {
+      "questionId": 5,
+      "respondentEmail": "u0000004@gcloud.utah.edu",
+      "originalText": "Cinnamon Knots"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000038@gcloud.utah.edu",
+      "originalText": "emo"
+    },
+    {
+      "questionId": 6,
+      "respondentEmail": "u0000024@gcloud.utah.edu",
+      "originalText": "Universal Studios Florida"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000022@gcloud.utah.edu",
+      "originalText": "Water"
+    },
+    {
+      "questionId": 14,
+      "respondentEmail": "u0000027@gcloud.utah.edu",
+      "originalText": "the resize tool"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000042@gcloud.utah.edu",
+      "originalText": "Summer"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000036@gcloud.utah.edu",
+      "originalText": "rock climbing"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000030@gcloud.utah.edu",
+      "originalText": "Science Fiction"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000003@gcloud.utah.edu",
+      "originalText": "Alternative"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000032@gcloud.utah.edu",
+      "originalText": "Indie"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000002@gcloud.utah.edu",
+      "originalText": "6 hours"
+    },
+    {
+      "questionId": 14,
+      "respondentEmail": "u0000026@gcloud.utah.edu",
+      "originalText": "Responsive Web Design"
+    },
+    {
+      "questionId": 6,
+      "respondentEmail": "u0000033@gcloud.utah.edu",
+      "originalText": "New York"
+    },
+    {
+      "questionId": 5,
+      "respondentEmail": "u0000040@gcloud.utah.edu",
+      "originalText": "Mac and cheese"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000029@gcloud.utah.edu",
+      "originalText": "Gaming"
+    },
+    {
+      "questionId": 5,
+      "respondentEmail": "u0000009@gcloud.utah.edu",
+      "originalText": "Empanadas"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000028@gcloud.utah.edu",
+      "originalText": "Indie"
+    },
+    {
+      "questionId": 6,
+      "respondentEmail": "u0000006@gcloud.utah.edu",
+      "originalText": "Mountians"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000008@gcloud.utah.edu",
+      "originalText": "Elephant"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000027@gcloud.utah.edu",
+      "originalText": "Wolf"
+    },
+    {
+      "questionId": 3,
+      "respondentEmail": "u0000043@gcloud.utah.edu",
+      "originalText": "The Order of Time"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000031@gcloud.utah.edu",
+      "originalText": "House"
+    },
+    {
+      "questionId": 2,
+      "respondentEmail": "u0000030@gcloud.utah.edu",
+      "originalText": "Eating dirt"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000016@gcloud.utah.edu",
+      "originalText": "soccer"
+    },
+    {
+      "questionId": 1,
+      "respondentEmail": "u0000042@gcloud.utah.edu",
+      "originalText": "App design"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000004@gcloud.utah.edu",
+      "originalText": "Synthwave"
+    },
+    {
+      "questionId": 3,
+      "respondentEmail": "u0000020@gcloud.utah.edu",
+      "originalText": "Fire Within"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000036@gcloud.utah.edu",
+      "originalText": "indie folk pop"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000013@gcloud.utah.edu",
+      "originalText": "8th"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000010@gcloud.utah.edu",
+      "originalText": "Fall"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000039@gcloud.utah.edu",
+      "originalText": "monkey"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000023@gcloud.utah.edu",
+      "originalText": "$10.7"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000040@gcloud.utah.edu",
+      "originalText": "Playing videogames"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000042@gcloud.utah.edu",
+      "originalText": "Folk"
+    },
+    {
+      "questionId": 5,
+      "respondentEmail": "u0000031@gcloud.utah.edu",
+      "originalText": "Cheeseburger"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000033@gcloud.utah.edu",
+      "originalText": "Fall"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000017@gcloud.utah.edu",
+      "originalText": "Why stop?"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000043@gcloud.utah.edu",
+      "originalText": "Gaming"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000024@gcloud.utah.edu",
+      "originalText": "Horror"
+    },
+    {
+      "questionId": 3,
+      "respondentEmail": "u0000050@gcloud.utah.edu",
+      "originalText": "Dragon Rider by Cornelia Funke"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000004@gcloud.utah.edu",
+      "originalText": "Science Fiction"
+    },
+    {
+      "questionId": 3,
+      "respondentEmail": "u0000029@gcloud.utah.edu",
+      "originalText": "Tress of the emerald sea"
+    },
+    {
+      "questionId": 3,
+      "respondentEmail": "u0000008@gcloud.utah.edu",
+      "originalText": "Dune"
+    },
+    {
+      "questionId": 6,
+      "respondentEmail": "u0000030@gcloud.utah.edu",
+      "originalText": "Your mother\u0027s house"
+    },
+    {
+      "questionId": 6,
+      "respondentEmail": "u0000039@gcloud.utah.edu",
+      "originalText": "mexico"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000031@gcloud.utah.edu",
+      "originalText": "Snowboarding"
+    },
+    {
+      "questionId": 14,
+      "respondentEmail": "u0000022@gcloud.utah.edu",
+      "originalText": "Layout"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000013@gcloud.utah.edu",
+      "originalText": "$11.4"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000023@gcloud.utah.edu",
+      "originalText": "4 hours"
+    },
+    {
+      "questionId": 14,
+      "respondentEmail": "u0000007@gcloud.utah.edu",
+      "originalText": "Responsive Design"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000009@gcloud.utah.edu",
+      "originalText": "Hanging out"
+    },
+    {
+      "questionId": 5,
+      "respondentEmail": "u0000043@gcloud.utah.edu",
+      "originalText": "Spaghetti"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000030@gcloud.utah.edu",
+      "originalText": "Fall"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000003@gcloud.utah.edu",
+      "originalText": "Superhero"
+    },
+    {
+      "questionId": 3,
+      "respondentEmail": "u0000027@gcloud.utah.edu",
+      "originalText": "Skyward"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000026@gcloud.utah.edu",
+      "originalText": "Leopard"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000031@gcloud.utah.edu",
+      "originalText": "Action"
+    },
+    {
+      "questionId": 1,
+      "respondentEmail": "u0000004@gcloud.utah.edu",
+      "originalText": "Extended Reality"
+    },
+    {
+      "questionId": 5,
+      "respondentEmail": "u0000050@gcloud.utah.edu",
+      "originalText": "Fried Chicken"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000039@gcloud.utah.edu",
+      "originalText": "rap/hiphop"
+    },
+    {
+      "questionId": 2,
+      "respondentEmail": "u0000036@gcloud.utah.edu",
+      "originalText": "Hiking"
+    },
+    {
+      "questionId": 6,
+      "respondentEmail": "u0000010@gcloud.utah.edu",
+      "originalText": "Hawaii"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000023@gcloud.utah.edu",
+      "originalText": "Never"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000004@gcloud.utah.edu",
+      "originalText": "Summer"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000050@gcloud.utah.edu",
+      "originalText": "Reading"
+    },
+    {
+      "questionId": 5,
+      "respondentEmail": "u0000020@gcloud.utah.edu",
+      "originalText": "Soup"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000032@gcloud.utah.edu",
+      "originalText": "Comedy or action"
+    },
+    {
+      "questionId": 2,
+      "respondentEmail": "u0000003@gcloud.utah.edu",
+      "originalText": "Rock climbing"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000009@gcloud.utah.edu",
+      "originalText": "Techno"
+    },
+    {
+      "questionId": 14,
+      "respondentEmail": "u0000016@gcloud.utah.edu",
+      "originalText": "responsive layout"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000039@gcloud.utah.edu",
+      "originalText": "Fall"
+    },
+    {
+      "questionId": 6,
+      "respondentEmail": "u0000029@gcloud.utah.edu",
+      "originalText": "Ocean"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000022@gcloud.utah.edu",
+      "originalText": "Any cat"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000050@gcloud.utah.edu",
+      "originalText": "Pop"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000028@gcloud.utah.edu",
+      "originalText": "Drama"
+    },
+    {
+      "questionId": 5,
+      "respondentEmail": "u0000008@gcloud.utah.edu",
+      "originalText": "Chili"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000043@gcloud.utah.edu",
+      "originalText": "Rock"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000002@gcloud.utah.edu",
+      "originalText": "6th"
+    },
+    {
+      "questionId": 1,
+      "respondentEmail": "u0000030@gcloud.utah.edu",
+      "originalText": "Computer Systems"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000006@gcloud.utah.edu",
+      "originalText": "Rock"
+    },
+    {
+      "questionId": 2,
+      "respondentEmail": "u0000039@gcloud.utah.edu",
+      "originalText": "Hiking"
+    },
+    {
+      "questionId": 3,
+      "respondentEmail": "u0000033@gcloud.utah.edu",
+      "originalText": "Ready player one"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000040@gcloud.utah.edu",
+      "originalText": "Psychadelic rock"
+    },
+    {
+      "questionId": 5,
+      "respondentEmail": "u0000027@gcloud.utah.edu",
+      "originalText": "Lasanga"
+    },
+    {
+      "questionId": 6,
+      "respondentEmail": "u0000032@gcloud.utah.edu",
+      "originalText": "Beach"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000020@gcloud.utah.edu",
+      "originalText": "Video Games"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000050@gcloud.utah.edu",
+      "originalText": "Comedy"
+    },
+    {
+      "questionId": 6,
+      "respondentEmail": "u0000003@gcloud.utah.edu",
+      "originalText": "Hawaii"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000009@gcloud.utah.edu",
+      "originalText": "Comedy"
+    },
+    {
+      "questionId": 3,
+      "respondentEmail": "u0000022@gcloud.utah.edu",
+      "originalText": "The Lord of the Rings"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000014@gcloud.utah.edu",
+      "originalText": "We have spent 5 hours so far, and will probably need 4 hours more"
+    },
+    {
+      "questionId": 2,
+      "respondentEmail": "u0000028@gcloud.utah.edu",
+      "originalText": "Pickleball"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000008@gcloud.utah.edu",
+      "originalText": "Heavy Metal"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000027@gcloud.utah.edu",
+      "originalText": "Video Gaming"
+    },
+    {
+      "questionId": 5,
+      "respondentEmail": "u0000010@gcloud.utah.edu",
+      "originalText": "Pan Fried Noodles"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000043@gcloud.utah.edu",
+      "originalText": "Fantasy"
+    },
+    {
+      "questionId": 2,
+      "respondentEmail": "u0000050@gcloud.utah.edu",
+      "originalText": "Hiking"
+    },
+    {
+      "questionId": 6,
+      "respondentEmail": "u0000004@gcloud.utah.edu",
+      "originalText": "California"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000023@gcloud.utah.edu",
+      "originalText": "Notebook"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000002@gcloud.utah.edu",
+      "originalText": "charged laptop"
+    },
+    {
+      "questionId": 2,
+      "respondentEmail": "u0000033@gcloud.utah.edu",
+      "originalText": "Walking my dogs"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000013@gcloud.utah.edu",
+      "originalText": "about 2 hours so far and probably another 3 or 4"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000003@gcloud.utah.edu",
+      "originalText": "Summer"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000027@gcloud.utah.edu",
+      "originalText": "Video Game"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000026@gcloud.utah.edu",
+      "originalText": "Autumn"
+    },
+    {
+      "questionId": 6,
+      "respondentEmail": "u0000028@gcloud.utah.edu",
+      "originalText": "Home"
+    },
+    {
+      "questionId": 14,
+      "respondentEmail": "u0000031@gcloud.utah.edu",
+      "originalText": "Responsive Web Design"
+    },
+    {
+      "questionId": 2,
+      "respondentEmail": "u0000009@gcloud.utah.edu",
+      "originalText": "Hiking"
+    },
+    {
+      "questionId": 2,
+      "respondentEmail": "u0000043@gcloud.utah.edu",
+      "originalText": "Walks"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000020@gcloud.utah.edu",
+      "originalText": "Rock"
+    },
+    {
+      "questionId": 1,
+      "respondentEmail": "u0000036@gcloud.utah.edu",
+      "originalText": "UX/UI Design (how we make people want to use our tool)"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000028@gcloud.utah.edu",
+      "originalText": "Fall"
+    },
+    {
+      "questionId": 5,
+      "respondentEmail": "u0000022@gcloud.utah.edu",
+      "originalText": "Chili"
+    },
+    {
+      "questionId": 2,
+      "respondentEmail": "u0000004@gcloud.utah.edu",
+      "originalText": "Playing Drums"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000027@gcloud.utah.edu",
+      "originalText": "Action"
+    },
+    {
+      "questionId": 1,
+      "respondentEmail": "u0000017@gcloud.utah.edu",
+      "originalText": "Web Development"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000036@gcloud.utah.edu",
+      "originalText": "Fall"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000034@gcloud.utah.edu",
+      "originalText": "6 hours"
+    },
+    {
+      "questionId": 5,
+      "respondentEmail": "u0000029@gcloud.utah.edu",
+      "originalText": "Cookies"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000013@gcloud.utah.edu",
+      "originalText": "laptop"
+    },
+    {
+      "questionId": 1,
+      "respondentEmail": "u0000028@gcloud.utah.edu",
+      "originalText": "Web Dev!"
+    },
+    {
+      "questionId": 6,
+      "respondentEmail": "u0000009@gcloud.utah.edu",
+      "originalText": "Miami"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000020@gcloud.utah.edu",
+      "originalText": "Fantasy"
+    },
+    {
+      "questionId": 2,
+      "respondentEmail": "u0000027@gcloud.utah.edu",
+      "originalText": "Running"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000004@gcloud.utah.edu",
+      "originalText": "Drums"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000007@gcloud.utah.edu",
+      "originalText": "When the houses stop giving you free candy."
+    },
+    {
+      "questionId": 1,
+      "respondentEmail": "u0000039@gcloud.utah.edu",
+      "originalText": "UIs"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000023@gcloud.utah.edu",
+      "originalText": "Panda"
+    },
+    {
+      "questionId": 1,
+      "respondentEmail": "u0000003@gcloud.utah.edu",
+      "originalText": "Systems thinking"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000008@gcloud.utah.edu",
+      "originalText": "Playing Bass"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000022@gcloud.utah.edu",
+      "originalText": "Riding my bike"
+    },
+    {
+      "questionId": 6,
+      "respondentEmail": "u0000027@gcloud.utah.edu",
+      "originalText": "Japan"
+    },
+    {
+      "questionId": 1,
+      "respondentEmail": "u0000026@gcloud.utah.edu",
+      "originalText": "Algorithms"
+    },
+    {
+      "questionId": 2,
+      "respondentEmail": "u0000020@gcloud.utah.edu",
+      "originalText": "Hiking"
+    },
+    {
+      "questionId": 6,
+      "respondentEmail": "u0000017@gcloud.utah.edu",
+      "originalText": "Beach"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000009@gcloud.utah.edu",
+      "originalText": "Spring"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000040@gcloud.utah.edu",
+      "originalText": "Action drama"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000002@gcloud.utah.edu",
+      "originalText": "red panda"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000027@gcloud.utah.edu",
+      "originalText": "Winter"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000043@gcloud.utah.edu",
+      "originalText": "Fall"
+    },
+    {
+      "questionId": 3,
+      "respondentEmail": "u0000004@gcloud.utah.edu",
+      "originalText": "A Series of Unfortunate Events"
+    },
+    {
+      "questionId": 14,
+      "respondentEmail": "u0000005@gcloud.utah.edu",
+      "originalText": "Responsive design"
+    },
+    {
+      "questionId": 14,
+      "respondentEmail": "u0000013@gcloud.utah.edu",
+      "originalText": "responsive"
+    },
+    {
+      "questionId": 2,
+      "respondentEmail": "u0000008@gcloud.utah.edu",
+      "originalText": "Hiking"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000017@gcloud.utah.edu",
+      "originalText": "Fall"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000022@gcloud.utah.edu",
+      "originalText": "Alt Rock"
+    },
+    {
+      "questionId": 1,
+      "respondentEmail": "u0000033@gcloud.utah.edu",
+      "originalText": "Data analysis"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000008@gcloud.utah.edu",
+      "originalText": "Horror"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000004@gcloud.utah.edu",
+      "originalText": "Cockatoo"
+    },
+    {
+      "questionId": 2,
+      "respondentEmail": "u0000017@gcloud.utah.edu",
+      "originalText": "Hiking"
+    },
+    {
+      "questionId": 1,
+      "respondentEmail": "u0000027@gcloud.utah.edu",
+      "originalText": "Computing"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000034@gcloud.utah.edu",
+      "originalText": "9th"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000039@gcloud.utah.edu",
+      "originalText": "Spending time with friends"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000013@gcloud.utah.edu",
+      "originalText": "monkey"
+    },
+    {
+      "questionId": 6,
+      "respondentEmail": "u0000020@gcloud.utah.edu",
+      "originalText": "Fiji"
+    },
+    {
+      "questionId": 6,
+      "respondentEmail": "u0000008@gcloud.utah.edu",
+      "originalText": "Spain"
+    },
+    {
+      "questionId": 1,
+      "respondentEmail": "u0000029@gcloud.utah.edu",
+      "originalText": "GUI"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000014@gcloud.utah.edu",
+      "originalText": "Whenever you want"
+    },
+    {
+      "questionId": 3,
+      "respondentEmail": "u0000006@gcloud.utah.edu",
+      "originalText": "Hunger Games"
+    },
+    {
+      "questionId": 1,
+      "respondentEmail": "u0000043@gcloud.utah.edu",
+      "originalText": "Software Development"
+    },
+    {
+      "questionId": 14,
+      "respondentEmail": "u0000002@gcloud.utah.edu",
+      "originalText": "responsive"
+    },
+    {
+      "questionId": 5,
+      "respondentEmail": "u0000023@gcloud.utah.edu",
+      "originalText": "Grilled Cheese"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000020@gcloud.utah.edu",
+      "originalText": "Winter"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000008@gcloud.utah.edu",
+      "originalText": "Fall"
+    },
+    {
+      "questionId": 14,
+      "respondentEmail": "u0000004@gcloud.utah.edu",
+      "originalText": "Flex"
+    },
+    {
+      "questionId": 3,
+      "respondentEmail": "u0000013@gcloud.utah.edu",
+      "originalText": "Night"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000014@gcloud.utah.edu",
+      "originalText": "Laptop"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000022@gcloud.utah.edu",
+      "originalText": "Sci-Fi"
+    },
+    {
+      "questionId": 6,
+      "respondentEmail": "u0000050@gcloud.utah.edu",
+      "originalText": "California"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000036@gcloud.utah.edu",
+      "originalText": "Adventure"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000004@gcloud.utah.edu",
+      "originalText": "Eternity"
+    },
+    {
+      "questionId": 3,
+      "respondentEmail": "u0000002@gcloud.utah.edu",
+      "originalText": "Dungeon Crawler Carl"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000050@gcloud.utah.edu",
+      "originalText": "Spring"
+    },
+    {
+      "questionId": 6,
+      "respondentEmail": "u0000036@gcloud.utah.edu",
+      "originalText": "Disneyland"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000023@gcloud.utah.edu",
+      "originalText": "Spring"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000004@gcloud.utah.edu",
+      "originalText": "$6"
+    },
+    {
+      "questionId": 14,
+      "respondentEmail": "u0000010@gcloud.utah.edu",
+      "originalText": "RWD"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000004@gcloud.utah.edu",
+      "originalText": "1"
+    },
+    {
+      "questionId": 5,
+      "respondentEmail": "u0000002@gcloud.utah.edu",
+      "originalText": "big ass nacho tray"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000010@gcloud.utah.edu",
+      "originalText": "Rock"
+    },
+    {
+      "questionId": 1,
+      "respondentEmail": "u0000008@gcloud.utah.edu",
+      "originalText": "Hardware"
+    },
+    {
+      "questionId": 2,
+      "respondentEmail": "u0000022@gcloud.utah.edu",
+      "originalText": "Camping"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000002@gcloud.utah.edu",
+      "originalText": "yes"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000004@gcloud.utah.edu",
+      "originalText": "Yes"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000034@gcloud.utah.edu",
+      "originalText": "Pencil"
+    },
+    {
+      "questionId": 5,
+      "respondentEmail": "u0000013@gcloud.utah.edu",
+      "originalText": "Detroit style pizza"
+    },
+    {
+      "questionId": 3,
+      "respondentEmail": "u0000026@gcloud.utah.edu",
+      "originalText": "Light from Uncommon Stars"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000010@gcloud.utah.edu",
+      "originalText": "Yes"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000013@gcloud.utah.edu",
+      "originalText": "No"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000002@gcloud.utah.edu",
+      "originalText": "reading"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000022@gcloud.utah.edu",
+      "originalText": "Yeah"
+    },
+    {
+      "questionId": 3,
+      "respondentEmail": "u0000005@gcloud.utah.edu",
+      "originalText": "The Song of Achilles"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000008@gcloud.utah.edu",
+      "originalText": "Yes"
+    },
+    {
+      "questionId": 2,
+      "respondentEmail": "u0000040@gcloud.utah.edu",
+      "originalText": "Swimming"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000050@gcloud.utah.edu",
+      "originalText": "yes"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000026@gcloud.utah.edu",
+      "originalText": "No"
+    },
+    {
+      "questionId": 14,
+      "respondentEmail": "u0000014@gcloud.utah.edu",
+      "originalText": "Responsive design"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000041@gcloud.utah.edu",
+      "originalText": "$10.7"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000034@gcloud.utah.edu",
+      "originalText": "Yes"
+    },
+    {
+      "questionId": 1,
+      "respondentEmail": "u0000020@gcloud.utah.edu",
+      "originalText": "Algorithms"
+    },
+    {
+      "questionId": 6,
+      "respondentEmail": "u0000022@gcloud.utah.edu",
+      "originalText": "New York City"
+    },
+    {
+      "questionId": 14,
+      "respondentEmail": "u0000040@gcloud.utah.edu",
+      "originalText": "Wrapping"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000005@gcloud.utah.edu",
+      "originalText": "Yes"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000013@gcloud.utah.edu",
+      "originalText": "Collecting Vinyls"
+    },
+    {
+      "questionId": 22,
+      "respondentEmail": "u0000020@gcloud.utah.edu",
+      "originalText": "N/A"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000040@gcloud.utah.edu",
+      "originalText": "No"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000002@gcloud.utah.edu",
+      "originalText": "jazz rock"
+    },
+    {
+      "questionId": 1,
+      "respondentEmail": "u0000009@gcloud.utah.edu",
+      "originalText": "UX"
+    },
+    {
+      "questionId": 22,
+      "respondentEmail": "u0000013@gcloud.utah.edu",
+      "originalText": "Owala"
+    },
+    {
+      "questionId": 1,
+      "respondentEmail": "u0000010@gcloud.utah.edu",
+      "originalText": "Networking"
+    },
+    {
+      "questionId": 22,
+      "respondentEmail": "u0000002@gcloud.utah.edu",
+      "originalText": "owala"
+    },
+    {
+      "questionId": 22,
+      "respondentEmail": "u0000022@gcloud.utah.edu",
+      "originalText": "WellyBottle"
+    },
+    {
+      "questionId": 22,
+      "respondentEmail": "u0000004@gcloud.utah.edu",
+      "originalText": "Some Chinese Company"
+    },
+    {
+      "questionId": 22,
+      "respondentEmail": "u0000040@gcloud.utah.edu",
+      "originalText": "Hydroflask"
+    },
+    {
+      "questionId": 22,
+      "respondentEmail": "u0000006@gcloud.utah.edu",
+      "originalText": "Contigo"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000020@gcloud.utah.edu",
+      "originalText": "I guess"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000041@gcloud.utah.edu",
+      "originalText": "6-8 hours"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000014@gcloud.utah.edu",
+      "originalText": "If it was free yeah"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000049@gcloud.utah.edu",
+      "originalText": "1"
+    },
+    {
+      "questionId": 22,
+      "respondentEmail": "u0000005@gcloud.utah.edu",
+      "originalText": "Owala"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000022@gcloud.utah.edu",
+      "originalText": "Fall"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000031@gcloud.utah.edu",
+      "originalText": "Laptop"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000043@gcloud.utah.edu",
+      "originalText": "$15.4"
+    },
+    {
+      "questionId": 6,
+      "respondentEmail": "u0000040@gcloud.utah.edu",
+      "originalText": "Home"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000013@gcloud.utah.edu",
+      "originalText": "Rap/Hip-Hop"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000031@gcloud.utah.edu",
+      "originalText": "Yes"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000006@gcloud.utah.edu",
+      "originalText": "Yes"
+    },
+    {
+      "questionId": 22,
+      "respondentEmail": "u0000014@gcloud.utah.edu",
+      "originalText": "owala"
+    },
+    {
+      "questionId": 1,
+      "respondentEmail": "u0000022@gcloud.utah.edu",
+      "originalText": "Software Development"
+    },
+    {
+      "questionId": 22,
+      "respondentEmail": "u0000043@gcloud.utah.edu",
+      "originalText": "Owala"
+    },
+    {
+      "questionId": 22,
+      "respondentEmail": "u0000031@gcloud.utah.edu",
+      "originalText": "Nalgene"
+    },
+    {
+      "questionId": 22,
+      "respondentEmail": "u0000050@gcloud.utah.edu",
+      "originalText": "Hydrojug"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000040@gcloud.utah.edu",
+      "originalText": "Autumn"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000014@gcloud.utah.edu",
+      "originalText": "Penguin"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000002@gcloud.utah.edu",
+      "originalText": "sci-fi"
+    },
+    {
+      "questionId": 19,
+      "respondentEmail": "u0000031@gcloud.utah.edu",
+      "originalText": "Java"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000017@gcloud.utah.edu",
+      "originalText": "Superhero"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000012@gcloud.utah.edu",
+      "originalText": "2"
+    },
+    {
+      "questionId": 19,
+      "respondentEmail": "u0000006@gcloud.utah.edu",
+      "originalText": "C#"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000041@gcloud.utah.edu",
+      "originalText": "Depends on how long the trip is"
+    },
+    {
+      "questionId": 22,
+      "respondentEmail": "u0000034@gcloud.utah.edu",
+      "originalText": "Yeti"
+    },
+    {
+      "questionId": 22,
+      "respondentEmail": "u0000010@gcloud.utah.edu",
+      "originalText": "Owala"
+    },
+    {
+      "questionId": 19,
+      "respondentEmail": "u0000002@gcloud.utah.edu",
+      "originalText": "python"
+    },
+    {
+      "questionId": 5,
+      "respondentEmail": "u0000005@gcloud.utah.edu",
+      "originalText": "Soup"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000043@gcloud.utah.edu",
+      "originalText": "Yes"
+    },
+    {
+      "questionId": 19,
+      "respondentEmail": "u0000040@gcloud.utah.edu",
+      "originalText": "C#"
+    },
+    {
+      "questionId": 14,
+      "respondentEmail": "u0000008@gcloud.utah.edu",
+      "originalText": "Dynamic Page Sizing"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000017@gcloud.utah.edu",
+      "originalText": "$11"
+    },
+    {
+      "questionId": 1,
+      "respondentEmail": "u0000031@gcloud.utah.edu",
+      "originalText": "Recursion"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000012@gcloud.utah.edu",
+      "originalText": "5"
+    },
+    {
+      "questionId": 14,
+      "respondentEmail": "u0000033@gcloud.utah.edu",
+      "originalText": "Flex"
+    },
+    {
+      "questionId": 22,
+      "respondentEmail": "u0000029@gcloud.utah.edu",
+      "originalText": "Owala"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000049@gcloud.utah.edu",
+      "originalText": "$8"
+    },
+    {
+      "questionId": 14,
+      "respondentEmail": "u0000043@gcloud.utah.edu",
+      "originalText": "Flex"
+    },
+    {
+      "questionId": 14,
+      "respondentEmail": "u0000028@gcloud.utah.edu",
+      "originalText": "responsive design"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000036@gcloud.utah.edu",
+      "originalText": "Probably"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000023@gcloud.utah.edu",
+      "originalText": "No"
+    },
+    {
+      "questionId": 2,
+      "respondentEmail": "u0000002@gcloud.utah.edu",
+      "originalText": "swimming"
+    },
+    {
+      "questionId": 19,
+      "respondentEmail": "u0000010@gcloud.utah.edu",
+      "originalText": "C#"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000028@gcloud.utah.edu",
+      "originalText": "Yes"
+    },
+    {
+      "questionId": 19,
+      "respondentEmail": "u0000033@gcloud.utah.edu",
+      "originalText": "C\u002B\u002B"
+    },
+    {
+      "questionId": 19,
+      "respondentEmail": "u0000029@gcloud.utah.edu",
+      "originalText": "c#"
+    },
+    {
+      "questionId": 19,
+      "respondentEmail": "u0000005@gcloud.utah.edu",
+      "originalText": "Java"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000032@gcloud.utah.edu",
+      "originalText": "Yes"
+    },
+    {
+      "questionId": 22,
+      "respondentEmail": "u0000023@gcloud.utah.edu",
+      "originalText": "Owala"
+    },
+    {
+      "questionId": 14,
+      "respondentEmail": "u0000020@gcloud.utah.edu",
+      "originalText": "Layout"
+    },
+    {
+      "questionId": 22,
+      "respondentEmail": "u0000008@gcloud.utah.edu",
+      "originalText": "Stanley"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000033@gcloud.utah.edu",
+      "originalText": "Nope"
+    },
+    {
+      "questionId": 22,
+      "respondentEmail": "u0000036@gcloud.utah.edu",
+      "originalText": "Nalgene"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000043@gcloud.utah.edu",
+      "originalText": "5-7 Hours"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000041@gcloud.utah.edu",
+      "originalText": "4th"
+    },
+    {
+      "questionId": 6,
+      "respondentEmail": "u0000002@gcloud.utah.edu",
+      "originalText": "Ireland"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000005@gcloud.utah.edu",
+      "originalText": "Reading"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000029@gcloud.utah.edu",
+      "originalText": "Probably"
+    },
+    {
+      "questionId": 19,
+      "respondentEmail": "u0000050@gcloud.utah.edu",
+      "originalText": "c#"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000002@gcloud.utah.edu",
+      "originalText": "Winter"
+    },
+    {
+      "questionId": 19,
+      "respondentEmail": "u0000017@gcloud.utah.edu",
+      "originalText": "ChatGPT prompt language"
+    },
+    {
+      "questionId": 22,
+      "respondentEmail": "u0000028@gcloud.utah.edu",
+      "originalText": "Brumate"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000023@gcloud.utah.edu",
+      "originalText": "Thriller"
+    },
+    {
+      "questionId": 22,
+      "respondentEmail": "u0000033@gcloud.utah.edu",
+      "originalText": "Owala"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000012@gcloud.utah.edu",
+      "originalText": "15 hrs"
+    },
+    {
+      "questionId": 22,
+      "respondentEmail": "u0000032@gcloud.utah.edu",
+      "originalText": "Hydroflask"
+    },
+    {
+      "questionId": 22,
+      "respondentEmail": "u0000041@gcloud.utah.edu",
+      "originalText": "Yeti"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000034@gcloud.utah.edu",
+      "originalText": "Leopards"
+    },
+    {
+      "questionId": 19,
+      "respondentEmail": "u0000043@gcloud.utah.edu",
+      "originalText": "C#"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000012@gcloud.utah.edu",
+      "originalText": "hell nah"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000005@gcloud.utah.edu",
+      "originalText": "Indie"
+    },
+    {
+      "questionId": 14,
+      "respondentEmail": "u0000050@gcloud.utah.edu",
+      "originalText": "responsive web design"
+    },
+    {
+      "questionId": 19,
+      "respondentEmail": "u0000020@gcloud.utah.edu",
+      "originalText": "Shplait"
+    },
+    {
+      "questionId": 19,
+      "respondentEmail": "u0000013@gcloud.utah.edu",
+      "originalText": "Javascript"
+    },
+    {
+      "questionId": 19,
+      "respondentEmail": "u0000032@gcloud.utah.edu",
+      "originalText": "C#"
+    },
+    {
+      "questionId": 19,
+      "respondentEmail": "u0000028@gcloud.utah.edu",
+      "originalText": "C#"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000017@gcloud.utah.edu",
+      "originalText": "Country"
+    },
+    {
+      "questionId": 19,
+      "respondentEmail": "u0000022@gcloud.utah.edu",
+      "originalText": "Spanish"
+    },
+    {
+      "questionId": 3,
+      "respondentEmail": "u0000014@gcloud.utah.edu",
+      "originalText": "Son of Neptune"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000012@gcloud.utah.edu",
+      "originalText": "9th"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000007@gcloud.utah.edu",
+      "originalText": "$9"
+    },
+    {
+      "questionId": 19,
+      "respondentEmail": "u0000008@gcloud.utah.edu",
+      "originalText": "C"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000005@gcloud.utah.edu",
+      "originalText": "Comedy"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000041@gcloud.utah.edu",
+      "originalText": "Pencil"
+    },
+    {
+      "questionId": 22,
+      "respondentEmail": "u0000012@gcloud.utah.edu",
+      "originalText": "hydro"
+    },
+    {
+      "questionId": 19,
+      "respondentEmail": "u0000014@gcloud.utah.edu",
+      "originalText": "C#"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000030@gcloud.utah.edu",
+      "originalText": "Yes"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000017@gcloud.utah.edu",
+      "originalText": "Doing web dev assignment"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000013@gcloud.utah.edu",
+      "originalText": "Comedy"
+    },
+    {
+      "questionId": 22,
+      "respondentEmail": "u0000030@gcloud.utah.edu",
+      "originalText": "Nalgene"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000017@gcloud.utah.edu",
+      "originalText": "Tiger"
+    },
+    {
+      "questionId": 1,
+      "respondentEmail": "u0000002@gcloud.utah.edu",
+      "originalText": "game scripting"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000016@gcloud.utah.edu",
+      "originalText": "no"
+    },
+    {
+      "questionId": 2,
+      "respondentEmail": "u0000005@gcloud.utah.edu",
+      "originalText": "Volleyball"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000017@gcloud.utah.edu",
+      "originalText": "Laptop"
+    },
+    {
+      "questionId": 19,
+      "respondentEmail": "u0000030@gcloud.utah.edu",
+      "originalText": "Assembly"
+    },
+    {
+      "questionId": 3,
+      "respondentEmail": "u0000041@gcloud.utah.edu",
+      "originalText": "Red Rising"
+    },
+    {
+      "questionId": 6,
+      "respondentEmail": "u0000005@gcloud.utah.edu",
+      "originalText": "Asia"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000012@gcloud.utah.edu",
+      "originalText": "laptop"
+    },
+    {
+      "questionId": 5,
+      "respondentEmail": "u0000014@gcloud.utah.edu",
+      "originalText": "Pozole"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000031@gcloud.utah.edu",
+      "originalText": "$10.10"
+    },
+    {
+      "questionId": 19,
+      "respondentEmail": "u0000041@gcloud.utah.edu",
+      "originalText": "C#"
+    },
+    {
+      "questionId": 1,
+      "respondentEmail": "u0000040@gcloud.utah.edu",
+      "originalText": "Algorithmic design"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000001@gcloud.utah.edu",
+      "originalText": "1"
+    },
+    {
+      "questionId": 2,
+      "respondentEmail": "u0000013@gcloud.utah.edu",
+      "originalText": "Pickleball"
+    },
+    {
+      "questionId": 14,
+      "respondentEmail": "u0000017@gcloud.utah.edu",
+      "originalText": "Responsive"
+    },
+    {
+      "questionId": 6,
+      "respondentEmail": "u0000043@gcloud.utah.edu",
+      "originalText": "WEB L104"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000014@gcloud.utah.edu",
+      "originalText": "Video Games"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000005@gcloud.utah.edu",
+      "originalText": "Fall"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000045@gcloud.utah.edu",
+      "originalText": "In a twinkling"
+    },
+    {
+      "questionId": 1,
+      "respondentEmail": "u0000050@gcloud.utah.edu",
+      "originalText": "machine learning"
+    },
+    {
+      "questionId": 6,
+      "respondentEmail": "u0000013@gcloud.utah.edu",
+      "originalText": "Maui Hawaii"
+    },
+    {
+      "questionId": 1,
+      "respondentEmail": "u0000041@gcloud.utah.edu",
+      "originalText": "Algorithms"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000007@gcloud.utah.edu",
+      "originalText": "After a few thousand others have gone and returned without incident, sure."
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000043@gcloud.utah.edu",
+      "originalText": "Laptop"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000013@gcloud.utah.edu",
+      "originalText": "Spring"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000014@gcloud.utah.edu",
+      "originalText": "Pop"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000041@gcloud.utah.edu",
+      "originalText": "Winter"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000049@gcloud.utah.edu",
+      "originalText": "10 hours"
+    },
+    {
+      "questionId": 14,
+      "respondentEmail": "u0000006@gcloud.utah.edu",
+      "originalText": "Layout"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000014@gcloud.utah.edu",
+      "originalText": "Action"
+    },
+    {
+      "questionId": 1,
+      "respondentEmail": "u0000013@gcloud.utah.edu",
+      "originalText": "Web"
+    },
+    {
+      "questionId": 3,
+      "respondentEmail": "u0000034@gcloud.utah.edu",
+      "originalText": "The Great Gatsby"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000049@gcloud.utah.edu",
+      "originalText": "Yes"
+    },
+    {
+      "questionId": 2,
+      "respondentEmail": "u0000014@gcloud.utah.edu",
+      "originalText": "Basketball"
+    },
+    {
+      "questionId": 19,
+      "respondentEmail": "u0000026@gcloud.utah.edu",
+      "originalText": "Rust"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000034@gcloud.utah.edu",
+      "originalText": "$11"
+    },
+    {
+      "questionId": 33,
+      "respondentEmail": "u0000036@gcloud.utah.edu",
+      "originalText": "Teleportation"
+    },
+    {
+      "questionId": 33,
+      "respondentEmail": "u0000014@gcloud.utah.edu",
+      "originalText": "Super speed"
+    },
+    {
+      "questionId": 22,
+      "respondentEmail": "u0000045@gcloud.utah.edu",
+      "originalText": "Cirkul"
+    },
+    {
+      "questionId": 33,
+      "respondentEmail": "u0000040@gcloud.utah.edu",
+      "originalText": "Teleportation"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000049@gcloud.utah.edu",
+      "originalText": "10th"
+    },
+    {
+      "questionId": 33,
+      "respondentEmail": "u0000041@gcloud.utah.edu",
+      "originalText": "Time travel"
+    },
+    {
+      "questionId": 33,
+      "respondentEmail": "u0000013@gcloud.utah.edu",
+      "originalText": "Teleportation"
+    },
+    {
+      "questionId": 33,
+      "respondentEmail": "u0000050@gcloud.utah.edu",
+      "originalText": "Shapeshifting"
+    },
+    {
+      "questionId": 33,
+      "respondentEmail": "u0000023@gcloud.utah.edu",
+      "originalText": "Teleportation"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000040@gcloud.utah.edu",
+      "originalText": "Firefox"
+    },
+    {
+      "questionId": 33,
+      "respondentEmail": "u0000006@gcloud.utah.edu",
+      "originalText": "Telekinesis"
+    },
+    {
+      "questionId": 33,
+      "respondentEmail": "u0000045@gcloud.utah.edu",
+      "originalText": "Time Control"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000050@gcloud.utah.edu",
+      "originalText": "Chrome"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000013@gcloud.utah.edu",
+      "originalText": "Safari"
+    },
+    {
+      "questionId": 33,
+      "respondentEmail": "u0000002@gcloud.utah.edu",
+      "originalText": "shapeshifting"
+    },
+    {
+      "questionId": 33,
+      "respondentEmail": "u0000043@gcloud.utah.edu",
+      "originalText": "Super-Speed"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000006@gcloud.utah.edu",
+      "originalText": "Chrome"
+    },
+    {
+      "questionId": 19,
+      "respondentEmail": "u0000045@gcloud.utah.edu",
+      "originalText": "Typescript"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000002@gcloud.utah.edu",
+      "originalText": "firefox"
+    },
+    {
+      "questionId": 33,
+      "respondentEmail": "u0000026@gcloud.utah.edu",
+      "originalText": "Shapeshifting"
+    },
+    {
+      "questionId": 33,
+      "respondentEmail": "u0000008@gcloud.utah.edu",
+      "originalText": "Teleport"
+    },
+    {
+      "questionId": 19,
+      "respondentEmail": "u0000024@gcloud.utah.edu",
+      "originalText": "C#"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000043@gcloud.utah.edu",
+      "originalText": "Chrome"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000045@gcloud.utah.edu",
+      "originalText": "ChRoMe"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000026@gcloud.utah.edu",
+      "originalText": "Firefox"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000017@gcloud.utah.edu",
+      "originalText": "No"
+    },
+    {
+      "questionId": 33,
+      "respondentEmail": "u0000034@gcloud.utah.edu",
+      "originalText": "Fly"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000023@gcloud.utah.edu",
+      "originalText": "Reggae"
+    },
+    {
+      "questionId": 14,
+      "respondentEmail": "u0000041@gcloud.utah.edu",
+      "originalText": "Responsive design"
+    },
+    {
+      "questionId": 19,
+      "respondentEmail": "u0000034@gcloud.utah.edu",
+      "originalText": "Python"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000001@gcloud.utah.edu",
+      "originalText": "$10"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000041@gcloud.utah.edu",
+      "originalText": "Penguin"
+    },
+    {
+      "questionId": 33,
+      "respondentEmail": "u0000020@gcloud.utah.edu",
+      "originalText": "Teleportation"
+    },
+    {
+      "questionId": 33,
+      "respondentEmail": "u0000033@gcloud.utah.edu",
+      "originalText": "Teleportation"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000029@gcloud.utah.edu",
+      "originalText": "Chrome"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000020@gcloud.utah.edu",
+      "originalText": "Firefox"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000033@gcloud.utah.edu",
+      "originalText": "Chrome"
+    },
+    {
+      "questionId": 33,
+      "respondentEmail": "u0000010@gcloud.utah.edu",
+      "originalText": "super speed"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000010@gcloud.utah.edu",
+      "originalText": "Chrome"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000008@gcloud.utah.edu",
+      "originalText": "Chrome"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000023@gcloud.utah.edu",
+      "originalText": "Chrome"
+    },
+    {
+      "questionId": 33,
+      "respondentEmail": "u0000031@gcloud.utah.edu",
+      "originalText": "Flight"
+    },
+    {
+      "questionId": 33,
+      "respondentEmail": "u0000024@gcloud.utah.edu",
+      "originalText": "Mind reading"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000041@gcloud.utah.edu",
+      "originalText": "Vivaldi"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000031@gcloud.utah.edu",
+      "originalText": "Chrome"
+    },
+    {
+      "questionId": 33,
+      "respondentEmail": "u0000029@gcloud.utah.edu",
+      "originalText": "Stop time"
+    },
+    {
+      "questionId": 51,
+      "respondentEmail": "u0000010@gcloud.utah.edu",
+      "originalText": "Stegosaurus"
+    },
+    {
+      "questionId": 51,
+      "respondentEmail": "u0000023@gcloud.utah.edu",
+      "originalText": "Triceratops"
+    },
+    {
+      "questionId": 51,
+      "respondentEmail": "u0000036@gcloud.utah.edu",
+      "originalText": "Apatosaurus"
+    },
+    {
+      "questionId": 51,
+      "respondentEmail": "u0000045@gcloud.utah.edu",
+      "originalText": "Spinosaurus"
+    },
+    {
+      "questionId": 6,
+      "respondentEmail": "u0000014@gcloud.utah.edu",
+      "originalText": "Hawaii"
+    },
+    {
+      "questionId": 33,
+      "respondentEmail": "u0000005@gcloud.utah.edu",
+      "originalText": "Time control"
+    },
+    {
+      "questionId": 51,
+      "respondentEmail": "u0000031@gcloud.utah.edu",
+      "originalText": "Pterodactyl"
+    },
+    {
+      "questionId": 50,
+      "respondentEmail": "u0000045@gcloud.utah.edu",
+      "originalText": "Apple"
+    },
+    {
+      "questionId": 51,
+      "respondentEmail": "u0000029@gcloud.utah.edu",
+      "originalText": "Brachiosaurus"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000001@gcloud.utah.edu",
+      "originalText": "6 hours"
+    },
+    {
+      "questionId": 51,
+      "respondentEmail": "u0000040@gcloud.utah.edu",
+      "originalText": "Stegosaurus"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000036@gcloud.utah.edu",
+      "originalText": "Chrome"
+    },
+    {
+      "questionId": 51,
+      "respondentEmail": "u0000050@gcloud.utah.edu",
+      "originalText": "Ankylosaurus"
+    },
+    {
+      "questionId": 5,
+      "respondentEmail": "u0000034@gcloud.utah.edu",
+      "originalText": "Pizza"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000005@gcloud.utah.edu",
+      "originalText": "Chrome"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000030@gcloud.utah.edu",
+      "originalText": "DuckDuckGo"
+    },
+    {
+      "questionId": 33,
+      "respondentEmail": "u0000017@gcloud.utah.edu",
+      "originalText": "Teleportation"
+    },
+    {
+      "questionId": 50,
+      "respondentEmail": "u0000014@gcloud.utah.edu",
+      "originalText": "On shoes"
+    },
+    {
+      "questionId": 50,
+      "respondentEmail": "u0000017@gcloud.utah.edu",
+      "originalText": "Apple"
+    },
+    {
+      "questionId": 50,
+      "respondentEmail": "u0000030@gcloud.utah.edu",
+      "originalText": "Apple"
+    },
+    {
+      "questionId": 22,
+      "respondentEmail": "u0000049@gcloud.utah.edu",
+      "originalText": "Hydroflask"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000001@gcloud.utah.edu",
+      "originalText": "no"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000034@gcloud.utah.edu",
+      "originalText": "Rap"
+    },
+    {
+      "questionId": 22,
+      "respondentEmail": "u0000017@gcloud.utah.edu",
+      "originalText": "Stanley"
+    },
+    {
+      "questionId": 19,
+      "respondentEmail": "u0000036@gcloud.utah.edu",
+      "originalText": "C#"
+    },
+    {
+      "questionId": 51,
+      "respondentEmail": "u0000030@gcloud.utah.edu",
+      "originalText": "Spinosaurus"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000049@gcloud.utah.edu",
+      "originalText": "Chrome"
+    },
+    {
+      "questionId": 3,
+      "respondentEmail": "u0000017@gcloud.utah.edu",
+      "originalText": "Read?"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000024@gcloud.utah.edu",
+      "originalText": "Yes"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000001@gcloud.utah.edu",
+      "originalText": "7th"
+    },
+    {
+      "questionId": 50,
+      "respondentEmail": "u0000006@gcloud.utah.edu",
+      "originalText": "Apple"
+    },
+    {
+      "questionId": 50,
+      "respondentEmail": "u0000033@gcloud.utah.edu",
+      "originalText": "Carhartt"
+    },
+    {
+      "questionId": 50,
+      "respondentEmail": "u0000031@gcloud.utah.edu",
+      "originalText": "DPS, skis are way too overpriced"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000034@gcloud.utah.edu",
+      "originalText": "Rap"
+    },
+    {
+      "questionId": 22,
+      "respondentEmail": "u0000024@gcloud.utah.edu",
+      "originalText": "Yeti"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000034@gcloud.utah.edu",
+      "originalText": "Hockey"
+    },
+    {
+      "questionId": 51,
+      "respondentEmail": "u0000006@gcloud.utah.edu",
+      "originalText": "T-Rex"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000014@gcloud.utah.edu",
+      "originalText": "Winter"
+    },
+    {
+      "questionId": 51,
+      "respondentEmail": "u0000043@gcloud.utah.edu",
+      "originalText": "Ankylosaurus"
+    },
+    {
+      "questionId": 50,
+      "respondentEmail": "u0000009@gcloud.utah.edu",
+      "originalText": "BMW, people overpay for cars that are extremely unreliable and expensive to maintain."
+    },
+    {
+      "questionId": 33,
+      "respondentEmail": "u0000028@gcloud.utah.edu",
+      "originalText": "Make any food I want in the blink of an eye. But I don\u0027t gain any weight"
+    },
+    {
+      "questionId": 51,
+      "respondentEmail": "u0000033@gcloud.utah.edu",
+      "originalText": "Velociraptor"
+    },
+    {
+      "questionId": 50,
+      "respondentEmail": "u0000049@gcloud.utah.edu",
+      "originalText": "Under Armor, too expensive"
+    },
+    {
+      "questionId": 33,
+      "respondentEmail": "u0000030@gcloud.utah.edu",
+      "originalText": "Super Intelligence"
+    },
+    {
+      "questionId": 51,
+      "respondentEmail": "u0000034@gcloud.utah.edu",
+      "originalText": "Triceratops"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000014@gcloud.utah.edu",
+      "originalText": "Google Chrome"
+    },
+    {
+      "questionId": 5,
+      "respondentEmail": "u0000017@gcloud.utah.edu",
+      "originalText": "McDouble"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000004@gcloud.utah.edu",
+      "originalText": "Brave"
+    },
+    {
+      "questionId": 51,
+      "respondentEmail": "u0000017@gcloud.utah.edu",
+      "originalText": "Trex"
+    },
+    {
+      "questionId": 50,
+      "respondentEmail": "u0000002@gcloud.utah.edu",
+      "originalText": "apple. the products they make are pretty good but very expensive and they have been coasting off good will for almost a decade now"
+    },
+    {
+      "questionId": 51,
+      "respondentEmail": "u0000004@gcloud.utah.edu",
+      "originalText": "Yur mom"
+    },
+    {
+      "questionId": 2,
+      "respondentEmail": "u0000034@gcloud.utah.edu",
+      "originalText": "Fishing"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000024@gcloud.utah.edu",
+      "originalText": "Google Chrome"
+    },
+    {
+      "questionId": 33,
+      "respondentEmail": "u0000032@gcloud.utah.edu",
+      "originalText": "Teleportation"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000017@gcloud.utah.edu",
+      "originalText": "Safari"
+    },
+    {
+      "questionId": 50,
+      "respondentEmail": "u0000010@gcloud.utah.edu",
+      "originalText": "Nestle because they steal water"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000049@gcloud.utah.edu",
+      "originalText": "Laptop"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000034@gcloud.utah.edu",
+      "originalText": "Fall"
+    },
+    {
+      "questionId": 19,
+      "respondentEmail": "u0000004@gcloud.utah.edu",
+      "originalText": "C#"
+    },
+    {
+      "questionId": 50,
+      "respondentEmail": "u0000028@gcloud.utah.edu",
+      "originalText": "Apple"
+    },
+    {
+      "questionId": 5,
+      "respondentEmail": "u0000041@gcloud.utah.edu",
+      "originalText": "Chips and queso"
+    },
+    {
+      "questionId": 50,
+      "respondentEmail": "u0000040@gcloud.utah.edu",
+      "originalText": "Apple because they don\u0027t innovate and charge insane prices"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000032@gcloud.utah.edu",
+      "originalText": "Chrome"
+    },
+    {
+      "questionId": 51,
+      "respondentEmail": "u0000008@gcloud.utah.edu",
+      "originalText": "Velociraptor"
+    },
+    {
+      "questionId": 51,
+      "respondentEmail": "u0000028@gcloud.utah.edu",
+      "originalText": "Stegosaurus"
+    },
+    {
+      "questionId": 14,
+      "respondentEmail": "u0000049@gcloud.utah.edu",
+      "originalText": "flex/grid"
+    },
+    {
+      "questionId": 50,
+      "respondentEmail": "u0000004@gcloud.utah.edu",
+      "originalText": "Supreme, Posers"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000028@gcloud.utah.edu",
+      "originalText": "Google"
+    },
+    {
+      "questionId": 51,
+      "respondentEmail": "u0000002@gcloud.utah.edu",
+      "originalText": "spinosaurus"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000034@gcloud.utah.edu",
+      "originalText": "Chrome"
+    },
+    {
+      "questionId": 51,
+      "respondentEmail": "u0000032@gcloud.utah.edu",
+      "originalText": "Velociraptor"
+    },
+    {
+      "questionId": 1,
+      "respondentEmail": "u0000014@gcloud.utah.edu",
+      "originalText": "Web Developement"
+    },
+    {
+      "questionId": 50,
+      "respondentEmail": "u0000013@gcloud.utah.edu",
+      "originalText": "Tesla, I think they upcharge a lot for mediocre technology where there are better, more sustainable options."
+    },
+    {
+      "questionId": 33,
+      "respondentEmail": "u0000004@gcloud.utah.edu",
+      "originalText": "Rear-propelled Spaceflight"
+    },
+    {
+      "questionId": 1,
+      "respondentEmail": "u0000034@gcloud.utah.edu",
+      "originalText": "Software development"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000041@gcloud.utah.edu",
+      "originalText": "Prog Rock"
+    },
+    {
+      "questionId": 50,
+      "respondentEmail": "u0000032@gcloud.utah.edu",
+      "originalText": "Gucci is too ugly to be that expensive"
+    },
+    {
+      "questionId": 51,
+      "respondentEmail": "u0000014@gcloud.utah.edu",
+      "originalText": "T-Rex"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000049@gcloud.utah.edu",
+      "originalText": "Monkey"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000001@gcloud.utah.edu",
+      "originalText": "skiing"
+    },
+    {
+      "questionId": 50,
+      "respondentEmail": "u0000034@gcloud.utah.edu",
+      "originalText": "Nike"
+    },
+    {
+      "questionId": 51,
+      "respondentEmail": "u0000013@gcloud.utah.edu",
+      "originalText": "Megalodon"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000001@gcloud.utah.edu",
+      "originalText": "chrome"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000049@gcloud.utah.edu",
+      "originalText": "Country"
+    },
+    {
+      "questionId": 51,
+      "respondentEmail": "u0000005@gcloud.utah.edu",
+      "originalText": "Micropachycephalosaurus"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000001@gcloud.utah.edu",
+      "originalText": "fall"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000041@gcloud.utah.edu",
+      "originalText": "Sci-fi"
+    },
+    {
+      "questionId": 19,
+      "respondentEmail": "u0000049@gcloud.utah.edu",
+      "originalText": "Python"
+    },
+    {
+      "questionId": 5,
+      "respondentEmail": "u0000049@gcloud.utah.edu",
+      "originalText": "Fried chicken"
+    },
+    {
+      "questionId": 14,
+      "respondentEmail": "u0000034@gcloud.utah.edu",
+      "originalText": "Flex grid"
+    },
+    {
+      "questionId": 51,
+      "respondentEmail": "u0000049@gcloud.utah.edu",
+      "originalText": "Stegosaurus"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000049@gcloud.utah.edu",
+      "originalText": "Woodworking"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000001@gcloud.utah.edu",
+      "originalText": "giraffe"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000049@gcloud.utah.edu",
+      "originalText": "Comedy"
+    },
+    {
+      "questionId": 22,
+      "respondentEmail": "u0000001@gcloud.utah.edu",
+      "originalText": "none"
+    },
+    {
+      "questionId": 6,
+      "respondentEmail": "u0000049@gcloud.utah.edu",
+      "originalText": "Hawaii"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000049@gcloud.utah.edu",
+      "originalText": "Winter"
+    },
+    {
+      "questionId": 6,
+      "respondentEmail": "u0000034@gcloud.utah.edu",
+      "originalText": "Norway"
+    },
+    {
+      "questionId": 2,
+      "respondentEmail": "u0000049@gcloud.utah.edu",
+      "originalText": "Biking"
+    },
+    {
+      "questionId": 6,
+      "respondentEmail": "u0000001@gcloud.utah.edu",
+      "originalText": "nyc"
+    },
+    {
+      "questionId": 1,
+      "respondentEmail": "u0000049@gcloud.utah.edu",
+      "originalText": "Cybersecurity"
+    },
+    {
+      "questionId": 50,
+      "respondentEmail": "u0000043@gcloud.utah.edu",
+      "originalText": "Windows, theres so much bloatware and its really expensive to buy a windows key"
+    },
+    {
+      "questionId": 33,
+      "respondentEmail": "u0000049@gcloud.utah.edu",
+      "originalText": "Mind control"
+    },
+    {
+      "questionId": 3,
+      "respondentEmail": "u0000049@gcloud.utah.edu",
+      "originalText": "The Great Gatsby"
+    },
+    {
+      "questionId": 50,
+      "respondentEmail": "u0000050@gcloud.utah.edu",
+      "originalText": "Vans"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000011@gcloud.utah.edu",
+      "originalText": "0"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000011@gcloud.utah.edu",
+      "originalText": "No. It\u0027s too unknown."
+    },
+    {
+      "questionId": 33,
+      "respondentEmail": "u0000011@gcloud.utah.edu",
+      "originalText": "The ability to change probability."
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000011@gcloud.utah.edu",
+      "originalText": "$5"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000011@gcloud.utah.edu",
+      "originalText": "Around 4 to 8 hours."
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000011@gcloud.utah.edu",
+      "originalText": "Tiger"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000011@gcloud.utah.edu",
+      "originalText": "Fall"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000027@gcloud.utah.edu",
+      "originalText": "yes"
+    },
+    {
+      "questionId": 33,
+      "respondentEmail": "u0000027@gcloud.utah.edu",
+      "originalText": "Negation"
+    },
+    {
+      "questionId": 50,
+      "respondentEmail": "u0000027@gcloud.utah.edu",
+      "originalText": "SUPREME"
+    },
+    {
+      "questionId": 22,
+      "respondentEmail": "u0000027@gcloud.utah.edu",
+      "originalText": "Nalgene"
+    },
+    {
+      "questionId": 19,
+      "respondentEmail": "u0000027@gcloud.utah.edu",
+      "originalText": "C#"
+    },
+    {
+      "questionId": 51,
+      "respondentEmail": "u0000027@gcloud.utah.edu",
+      "originalText": "T-Rex"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000027@gcloud.utah.edu",
+      "originalText": "Chrome"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000048@gcloud.utah.edu",
+      "originalText": "around $15"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000048@gcloud.utah.edu",
+      "originalText": "1 Maybe possibly none"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000048@gcloud.utah.edu",
+      "originalText": "Hippo is my favorite zoo animal"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000048@gcloud.utah.edu",
+      "originalText": "I will likely spend 6\u002B hours on assignment six"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000048@gcloud.utah.edu",
+      "originalText": "I would say like 12th grade"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000022@gcloud.utah.edu",
+      "originalText": "Firefox"
+    },
+    {
+      "questionId": 33,
+      "respondentEmail": "u0000022@gcloud.utah.edu",
+      "originalText": "teleportation"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000025@gcloud.utah.edu",
+      "originalText": "1"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000025@gcloud.utah.edu",
+      "originalText": "16"
+    },
+    {
+      "questionId": 50,
+      "respondentEmail": "u0000022@gcloud.utah.edu",
+      "originalText": "Google, purposely made their search engine worse because \u0022ai\u0022"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000025@gcloud.utah.edu",
+      "originalText": "10-14 hours"
+    },
+    {
+      "questionId": 51,
+      "respondentEmail": "u0000022@gcloud.utah.edu",
+      "originalText": "the one that looks like jar jar binks"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000025@gcloud.utah.edu",
+      "originalText": "no"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000025@gcloud.utah.edu",
+      "originalText": "5th"
+    },
+    {
+      "questionId": 33,
+      "respondentEmail": "u0000025@gcloud.utah.edu",
+      "originalText": "Flight"
+    },
+    {
+      "questionId": 50,
+      "respondentEmail": "u0000025@gcloud.utah.edu",
+      "originalText": "Vans, they are ugly"
+    },
+    {
+      "questionId": 22,
+      "respondentEmail": "u0000025@gcloud.utah.edu",
+      "originalText": "Hydroflask"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000025@gcloud.utah.edu",
+      "originalText": "Pencil"
+    },
+    {
+      "questionId": 14,
+      "respondentEmail": "u0000025@gcloud.utah.edu",
+      "originalText": "reslonsive"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000025@gcloud.utah.edu",
+      "originalText": "Tiger"
+    },
+    {
+      "questionId": 3,
+      "respondentEmail": "u0000025@gcloud.utah.edu",
+      "originalText": "Harry Potter and the Goblet of fire"
+    },
+    {
+      "questionId": 19,
+      "respondentEmail": "u0000025@gcloud.utah.edu",
+      "originalText": "C#"
+    },
+    {
+      "questionId": 5,
+      "respondentEmail": "u0000025@gcloud.utah.edu",
+      "originalText": "Mac n Cheese"
+    },
+    {
+      "questionId": 51,
+      "respondentEmail": "u0000025@gcloud.utah.edu",
+      "originalText": "T-rex"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000025@gcloud.utah.edu",
+      "originalText": "Reading"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000025@gcloud.utah.edu",
+      "originalText": "80s"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000025@gcloud.utah.edu",
+      "originalText": "Thriller"
+    },
+    {
+      "questionId": 2,
+      "respondentEmail": "u0000025@gcloud.utah.edu",
+      "originalText": "Hiking"
+    },
+    {
+      "questionId": 6,
+      "respondentEmail": "u0000025@gcloud.utah.edu",
+      "originalText": "Europe"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000025@gcloud.utah.edu",
+      "originalText": "Fall"
+    },
+    {
+      "questionId": 1,
+      "respondentEmail": "u0000025@gcloud.utah.edu",
+      "originalText": "Hardware"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000025@gcloud.utah.edu",
+      "originalText": "Chrome"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000015@gcloud.utah.edu",
+      "originalText": "6"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000015@gcloud.utah.edu",
+      "originalText": "0"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000019@gcloud.utah.edu",
+      "originalText": "0"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000015@gcloud.utah.edu",
+      "originalText": "8"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000019@gcloud.utah.edu",
+      "originalText": "$5"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000019@gcloud.utah.edu",
+      "originalText": "YES"
+    },
+    {
+      "questionId": 33,
+      "respondentEmail": "u0000019@gcloud.utah.edu",
+      "originalText": "Telekenesis"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000015@gcloud.utah.edu",
+      "originalText": "dog"
+    },
+    {
+      "questionId": 19,
+      "respondentEmail": "u0000019@gcloud.utah.edu",
+      "originalText": "Java"
+    },
+    {
+      "questionId": 51,
+      "respondentEmail": "u0000019@gcloud.utah.edu",
+      "originalText": "pterodactyl"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000019@gcloud.utah.edu",
+      "originalText": "Science Fiction"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000044@gcloud.utah.edu",
+      "originalText": "$10"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000044@gcloud.utah.edu",
+      "originalText": "0"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000044@gcloud.utah.edu",
+      "originalText": "lion"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000018@gcloud.utah.edu",
+      "originalText": "$8"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000044@gcloud.utah.edu",
+      "originalText": "8h"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000018@gcloud.utah.edu",
+      "originalText": "50"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000018@gcloud.utah.edu",
+      "originalText": "7th"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000018@gcloud.utah.edu",
+      "originalText": "Elephant"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000018@gcloud.utah.edu",
+      "originalText": "6 hours"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000046@gcloud.utah.edu",
+      "originalText": "1"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000046@gcloud.utah.edu",
+      "originalText": "$0"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000046@gcloud.utah.edu",
+      "originalText": "6hours"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000046@gcloud.utah.edu",
+      "originalText": "12th grade"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000046@gcloud.utah.edu",
+      "originalText": "Tiger"
+    },
+    {
+      "questionId": 19,
+      "respondentEmail": "u0000046@gcloud.utah.edu",
+      "originalText": "Java"
+    },
+    {
+      "questionId": 51,
+      "respondentEmail": "u0000046@gcloud.utah.edu",
+      "originalText": "T-Rex"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000046@gcloud.utah.edu",
+      "originalText": "Fall"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000046@gcloud.utah.edu",
+      "originalText": "Safari"
+    },
+    {
+      "questionId": 22,
+      "respondentEmail": "u0000046@gcloud.utah.edu",
+      "originalText": "Owala"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000035@gcloud.utah.edu",
+      "originalText": "2"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000035@gcloud.utah.edu",
+      "originalText": "sure"
+    },
+    {
+      "questionId": 33,
+      "respondentEmail": "u0000035@gcloud.utah.edu",
+      "originalText": "teleportation"
+    },
+    {
+      "questionId": 50,
+      "respondentEmail": "u0000035@gcloud.utah.edu",
+      "originalText": "Arcteryx"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000037@gcloud.utah.edu",
+      "originalText": "5\u0026"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000037@gcloud.utah.edu",
+      "originalText": "Chrome"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000037@gcloud.utah.edu",
+      "originalText": "Laptop"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000037@gcloud.utah.edu",
+      "originalText": "5 hrs"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000035@gcloud.utah.edu",
+      "originalText": "8th grade"
+    },
+    {
+      "questionId": 22,
+      "respondentEmail": "u0000035@gcloud.utah.edu",
+      "originalText": "owala"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000035@gcloud.utah.edu",
+      "originalText": "laptop"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000035@gcloud.utah.edu",
+      "originalText": "panda"
+    },
+    {
+      "questionId": 3,
+      "respondentEmail": "u0000035@gcloud.utah.edu",
+      "originalText": "Red Rising"
+    },
+    {
+      "questionId": 19,
+      "respondentEmail": "u0000035@gcloud.utah.edu",
+      "originalText": "Python"
+    },
+    {
+      "questionId": 5,
+      "respondentEmail": "u0000035@gcloud.utah.edu",
+      "originalText": "Cookies"
+    },
+    {
+      "questionId": 51,
+      "respondentEmail": "u0000035@gcloud.utah.edu",
+      "originalText": "Stegasaurous"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000035@gcloud.utah.edu",
+      "originalText": "Volleyball"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000035@gcloud.utah.edu",
+      "originalText": "Pop"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000035@gcloud.utah.edu",
+      "originalText": "Action"
+    },
+    {
+      "questionId": 2,
+      "respondentEmail": "u0000035@gcloud.utah.edu",
+      "originalText": "Snowboarding"
+    },
+    {
+      "questionId": 6,
+      "respondentEmail": "u0000035@gcloud.utah.edu",
+      "originalText": "Japan"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000035@gcloud.utah.edu",
+      "originalText": "Spring"
+    },
+    {
+      "questionId": 1,
+      "respondentEmail": "u0000035@gcloud.utah.edu",
+      "originalText": "Machine Learning"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000035@gcloud.utah.edu",
+      "originalText": "Chrome"
+    },
+    {
+      "questionId": 13,
+      "respondentEmail": "u0000047@gcloud.utah.edu",
+      "originalText": "3"
+    },
+    {
+      "questionId": 15,
+      "respondentEmail": "u0000047@gcloud.utah.edu",
+      "originalText": "$8"
+    },
+    {
+      "questionId": 11,
+      "respondentEmail": "u0000047@gcloud.utah.edu",
+      "originalText": "10 hours"
+    },
+    {
+      "questionId": 23,
+      "respondentEmail": "u0000047@gcloud.utah.edu",
+      "originalText": "Yes"
+    },
+    {
+      "questionId": 12,
+      "respondentEmail": "u0000047@gcloud.utah.edu",
+      "originalText": "Highschool senior year is hard cutoff"
+    },
+    {
+      "questionId": 33,
+      "respondentEmail": "u0000047@gcloud.utah.edu",
+      "originalText": "Teleportation"
+    },
+    {
+      "questionId": 50,
+      "respondentEmail": "u0000047@gcloud.utah.edu",
+      "originalText": "Nike"
+    },
+    {
+      "questionId": 22,
+      "respondentEmail": "u0000047@gcloud.utah.edu",
+      "originalText": "Hydroflask"
+    },
+    {
+      "questionId": 16,
+      "respondentEmail": "u0000047@gcloud.utah.edu",
+      "originalText": "Notebook"
+    },
+    {
+      "questionId": 14,
+      "respondentEmail": "u0000047@gcloud.utah.edu",
+      "originalText": "Responsive Web Design"
+    },
+    {
+      "questionId": 10,
+      "respondentEmail": "u0000047@gcloud.utah.edu",
+      "originalText": "Owl"
+    },
+    {
+      "questionId": 3,
+      "respondentEmail": "u0000047@gcloud.utah.edu",
+      "originalText": "Where The Red Fern Grows"
+    },
+    {
+      "questionId": 19,
+      "respondentEmail": "u0000047@gcloud.utah.edu",
+      "originalText": "Java"
+    },
+    {
+      "questionId": 5,
+      "respondentEmail": "u0000047@gcloud.utah.edu",
+      "originalText": "Canes Chicken"
+    },
+    {
+      "questionId": 51,
+      "respondentEmail": "u0000047@gcloud.utah.edu",
+      "originalText": "Velociraptor"
+    },
+    {
+      "questionId": 9,
+      "respondentEmail": "u0000047@gcloud.utah.edu",
+      "originalText": "Water Polo"
+    },
+    {
+      "questionId": 7,
+      "respondentEmail": "u0000047@gcloud.utah.edu",
+      "originalText": "2010\u0027s era of dance music"
+    },
+    {
+      "questionId": 4,
+      "respondentEmail": "u0000047@gcloud.utah.edu",
+      "originalText": "Sci Fi"
+    },
+    {
+      "questionId": 2,
+      "respondentEmail": "u0000047@gcloud.utah.edu",
+      "originalText": "Hunting or Surfing"
+    },
+    {
+      "questionId": 6,
+      "respondentEmail": "u0000047@gcloud.utah.edu",
+      "originalText": "Italy"
+    },
+    {
+      "questionId": 8,
+      "respondentEmail": "u0000047@gcloud.utah.edu",
+      "originalText": "Summer"
+    },
+    {
+      "questionId": 32,
+      "respondentEmail": "u0000047@gcloud.utah.edu",
+      "originalText": "Chrome"
+    },
+    {
+      "questionId": 1,
+      "respondentEmail": "u0000047@gcloud.utah.edu",
+      "originalText": "Cybersecurity"
+    }
+  ]
+}
