@@ -1,0 +1,55 @@
+@model IEnumerable<SurveySays.Models.ViewModels.ResponseIndexViewModel>
+
+@{
+    ViewData["Title"] = "Available Surveys";
+}
+
+<main class="container mb-5" id="main-content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h2 mb-1">Available Surveys</h1>
+            <p class="text-muted mb-0">Select an approved survey question to submit your answer.</p>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info shadow-sm" role="status" aria-live="polite">
+            <h2 class="h5 alert-heading mb-1">All Caught Up!</h2>
+            <p class="mb-0">You have answered all available questions. Check back later for new surveys.</p>
+        </div>
+    }
+    else
+    {
+        <section aria-labelledby="surveys-list-heading">
+            <h2 id="surveys-list-heading" class="visually-hidden">Questions List</h2>
+
+            <div class="row g-3">
+                @foreach (var item in Model)
+                {
+                    var promptId = $"question-prompt-{item.QuestionId}";
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card shadow-sm h-100">
+                            <div class="card-header bg-body-tertiary d-flex justify-content-between align-items-center">
+                                <span class="badge text-bg-primary">Open Survey</span>
+                                <small class="text-muted">Question #@item.QuestionId</small>
+                            </div>
+                            <div class="card-body d-flex flex-column justify-content-between">
+                                <h3 id="@promptId" class="h6 card-title mb-4">
+                                    @item.Prompt
+                                </h3>
+                                
+                                <a asp-action="Create" 
+                                   asp-route-questionId="@item.QuestionId" 
+                                   class="btn btn-outline-primary w-100 mt-auto"
+                                   aria-describedby="@promptId">
+                                    Answer Question
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </section>
+    }
+</main>

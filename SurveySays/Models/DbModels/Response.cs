@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using SurveySays.Data;
 
 namespace SurveySays.Models.DbModels;
 
@@ -21,7 +22,7 @@ public class Response
     public string UserId { get; set; } = string.Empty;
 
     [ForeignKey(nameof(UserId))]
-    public IdentityUser User { get; set; } = null!;
+    public ApplicationUser User { get; set; } = null!;
 
     [Required]
     [StringLength(1000, ErrorMessage = "Answer cannot exceed 1000 characters.")]
