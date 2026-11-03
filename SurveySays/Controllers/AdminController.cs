@@ -2,8 +2,10 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 using SurveySays.Data;
 using SurveySays.Models.ViewModels;
+using SurveySays.Services;
 
 namespace SurveySays.Controllers;
 
@@ -142,6 +144,119 @@ public class AdminController : Controller
         };
 
         return View("Categorization", viewModel);
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Categorize(int questionId)
+    {
+        // Fetch approved question
+        var question = await dbContext.Questions
+            .FirstOrDefaultAsync(q => q.Id == questionId && q.Status == QuestionStatus.Approved);
+
+        if (question == null)
+        {
+            return NotFound();
+        }
+
+        // Fetch existing canonical categories for this question
+        var existingCategories = await dbContext.CanonicalCategories
+            .Where(c => c.QuestionId == questionId)
+            .OrderBy(c => c.Name)
+            .Select(c => c.Name)
+            .ToListAsync();
+
+        // Query responses that do not have an entry in ResponseCategoryAssignments
+        var uncategorized = await dbContext.Responses
+            .Where(r => r.QuestionId == questionId &&
+                        !dbContext.ResponseCategoryAssignments.Any(a => a.ResponseId == r.Id))
+            .OrderBy(r => r.Id)
+            .Select(r => new UncategorizedAnswerDto
+            {
+                ResponseId = r.Id,
+                AnswerText = r.AnswerText
+            })
+            .ToListAsync();
+
+        if (!uncategorized.Any())
+        {
+            TempData["InfoMessage"] = "All responses for this question are already categorized.";
+            return RedirectToAction(nameof(Categorization));
+        }
+
+        var viewModel = new CategorizeQuestionViewModel
+        {
+            QuestionId = question.Id,
+            Prompt = question.Prompt,
+            ExistingCategories = existingCategories,
+            UncategorizedResponses = uncategorized
+        };
+
+        return View("Categorize", viewModel);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ExecuteCategorization(int questionId, string? adminInstructions, 
+        [FromServices] IGroqCategorizationService groqService,
+        [FromServices] IMemoryCache cache)
+    {
+        var question = await dbContext.Questions
+            .FirstOrDefaultAsync(q => q.Id == questionId && q.Status == QuestionStatus.Approved);
+
+        if (question == null)
+        {
+            return NotFound();
+        }
+
+        // Existing categories
+        var existingCategories = await dbContext.CanonicalCategories
+            .Where(c => c.QuestionId == questionId)
+            .Select(c => c.Name)
+            .ToListAsync();
+
+        // Unassigned responses
+        var uncategorizedResponses = await dbContext.Responses
+            .Where(r => r.QuestionId == questionId &&
+                        !dbContext.ResponseCategoryAssignments.Any(a => a.ResponseId == r.Id))
+            .ToDictionaryAsync(r => r.Id, r => r.AnswerText);
+
+        if (uncategorizedResponses.Count == 0)
+        {
+            TempData["InfoMessage"] = "No pending responses to categorize.";
+            return RedirectToAction(nameof(Categorization));
+        }
+
+        try
+        {
+            // 1. Call Groq API
+            var result = await groqService.GenerateCategoriesAsync(
+                question.Prompt,
+                existingCategories,
+                uncategorizedResponses,
+                adminInstructions);
+
+            // 2. Wrap into a proposal
+            var proposalId = Guid.NewGuid();
+            var proposal = new CachedCategorizationProposal
+            {
+                ProposalId = proposalId,
+                QuestionId = question.Id,
+                QuestionPrompt = question.Prompt,
+                Categories = result.Categories
+            };
+
+            // 3. Cache proposal for 20 minutes
+            var cacheKey = $"categorization:{proposalId}";
+            cache.Set(cacheKey, proposal, TimeSpan.FromMinutes(20));
+
+            // 4. Redirect to Review/Approve screen
+            return RedirectToAction(nameof(Approve), new { proposalId });
+        }
+        catch (Exception ex)
+        {
+            TempData["ErrorMessage"] = $"Categorization failed: {ex.Message}";
+            return RedirectToAction(nameof(Categorize), new { questionId });
+        }
     }
 
     /// <summary>
