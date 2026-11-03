@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
 using SurveySays.Data;
+using SurveySays.Models.DbModels;
 using SurveySays.Models.ViewModels;
 using SurveySays.Services;
 
@@ -257,6 +258,145 @@ public class AdminController : Controller
             TempData["ErrorMessage"] = $"Categorization failed: {ex.Message}";
             return RedirectToAction(nameof(Categorize), new { questionId });
         }
+    }
+
+    // Categorization approval workflow: Approve, ConfirmApproval, Reject
+
+    [HttpGet]
+    public async Task<IActionResult> Approve(Guid proposalId, [FromServices] IMemoryCache cache)
+    {
+        var cacheKey = $"categorization:{proposalId}";
+        if (!cache.TryGetValue(cacheKey, out CachedCategorizationProposal? proposal) || proposal == null)
+        {
+            TempData["ErrorMessage"] = "The categorization proposal has expired or does not exist. Please run categorization again.";
+            return RedirectToAction(nameof(Categorization));
+        }
+
+        // Pull all response IDs across categories to look up their original text in one batch query
+        var allResponseIds = proposal.Categories
+            .SelectMany(c => c.AssignedResponseIds)
+            .Distinct()
+            .ToList();
+
+        var responsesDict = await dbContext.Responses
+            .Where(r => allResponseIds.Contains(r.Id))
+            .ToDictionaryAsync(r => r.Id, r => r.AnswerText);
+
+        var viewModel = new ApproveCategorizationViewModel
+        {
+            ProposalId = proposal.ProposalId,
+            QuestionId = proposal.QuestionId,
+            QuestionPrompt = proposal.QuestionPrompt,
+            Categories = proposal.Categories.Select(c => new ProposedCategoryDisplayDto
+            {
+                CategoryName = c.CategoryName,
+                IsNew = c.IsNew,
+                Responses = c.AssignedResponseIds
+                    .Where(id => responsesDict.ContainsKey(id))
+                    .Select(id => new AssignedResponseDisplayDto
+                    {
+                        ResponseId = id,
+                        AnswerText = responsesDict[id]
+                    })
+                    .ToList()
+            }).ToList()
+        };
+
+        return View("Approve", viewModel);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ConfirmApproval(Guid proposalId, [FromServices] IMemoryCache cache)
+    {
+        var cacheKey = $"categorization:{proposalId}";
+        if (!cache.TryGetValue(cacheKey, out CachedCategorizationProposal? proposal) || proposal == null)
+        {
+            TempData["ErrorMessage"] = "Proposal expired before approval. Please run categorization again.";
+            return RedirectToAction(nameof(Categorization));
+        }
+
+        var now = DateTime.UtcNow;
+
+        // 1. Fetch existing canonical categories for this question to avoid duplicate keys
+        var existingCategories = await dbContext.CanonicalCategories
+            .Where(c => c.QuestionId == proposal.QuestionId)
+            .ToDictionaryAsync(c => c.Name.Trim().ToLowerInvariant(), c => c);
+
+        // 2. Insert any newly proposed canonical categories
+        foreach (var catProposal in proposal.Categories)
+        {
+            var normalizedName = catProposal.CategoryName.Trim().ToLowerInvariant();
+            if (!existingCategories.TryGetValue(normalizedName, out _))
+            {
+                var newCategory = new CanonicalCategory
+                {
+                    QuestionId = proposal.QuestionId,
+                    Name = catProposal.CategoryName.Trim(),
+                    CreatedAtUtc = now
+                };
+                dbContext.CanonicalCategories.Add(newCategory);
+                existingCategories[normalizedName] = newCategory;
+            }
+        }
+
+        // Persist new categories so EF Core assigns database IDs
+        await dbContext.SaveChangesAsync();
+
+        // 3. Insert response category assignments (skipping any responses already assigned)
+        var responseIdsToAssign = proposal.Categories
+            .SelectMany(c => c.AssignedResponseIds)
+            .Distinct()
+            .ToList();
+
+        var alreadyAssignedIds = await dbContext.ResponseCategoryAssignments
+            .Where(a => responseIdsToAssign.Contains(a.ResponseId))
+            .Select(a => a.ResponseId)
+            .ToHashSetAsync();
+
+        var newAssignments = new List<ResponseCategoryAssignment>();
+
+        foreach (var catProposal in proposal.Categories)
+        {
+            var categoryRecord = existingCategories[catProposal.CategoryName.Trim().ToLowerInvariant()];
+
+            foreach (var respId in catProposal.AssignedResponseIds)
+            {
+                if (!alreadyAssignedIds.Contains(respId))
+                {
+                    newAssignments.Add(new ResponseCategoryAssignment
+                    {
+                        ResponseId = respId,
+                        CanonicalCategoryId = categoryRecord.Id,
+                        AssignedAtUtc = now
+                    });
+                    alreadyAssignedIds.Add(respId);
+                }
+            }
+        }
+
+        if (newAssignments.Count > 0)
+        {
+            await dbContext.ResponseCategoryAssignments.AddRangeAsync(newAssignments);
+            await dbContext.SaveChangesAsync();
+        }
+
+        // 4. Invalidate cache proposal
+        cache.Remove(cacheKey);
+
+        TempData["SuccessMessage"] = $"Successfully approved and persisted {newAssignments.Count} response category assignments.";
+        return RedirectToAction(nameof(Categorization));
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Reject(Guid proposalId, [FromServices] IMemoryCache cache)
+    {
+        var cacheKey = $"categorization:{proposalId}";
+        cache.Remove(cacheKey);
+
+        TempData["InfoMessage"] = "Categorization proposal discarded without altering the database.";
+        return RedirectToAction(nameof(Categorization));
     }
 
     /// <summary>

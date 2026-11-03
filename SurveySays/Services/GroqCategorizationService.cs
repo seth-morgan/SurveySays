@@ -16,7 +16,7 @@ public interface IGroqCategorizationService
 
 public class GroqCategorizationService : IGroqCategorizationService
 {
-    private const string Model = "llama-3.3-70b-versatile";
+    private const string Model = "openai/gpt-oss-20b";
     private readonly HttpClient _httpClient;
     private readonly string _apiKey;
 
@@ -38,10 +38,15 @@ public class GroqCategorizationService : IGroqCategorizationService
             throw new InvalidOperationException("Groq is not configured. Set Groq:ApiKey in User Secrets or AppSettings.");
         }
 
-        // 1. Build prompt using the professor's layout (with optional admin guidance integrated)
         var instructionsSection = string.IsNullOrWhiteSpace(adminInstructions)
             ? string.Empty
             : $"\nSpecial instructions:\n{adminInstructions}\n";
+
+        var categoriesBlock = existingCategories.Count > 0
+            ? string.Join("\n", existingCategories.Select(c => $"- {c}"))
+            : "- (None yet)";
+
+        var responsesBlock = string.Join("\n", uncategorizedResponses.Select(r => $"{r.Key}: {r.Value}"));
 
         var prompt = $"""
 Categorize these free-form survey responses.
@@ -50,19 +55,18 @@ Question:
 {questionPrompt}
 {instructionsSection}
 Existing categories:
-{string.Join("\n", existingCategories.Select(c => $"- {c}"))}
+{categoriesBlock}
 
 Responses (database ID: response text):
-{string.Join("\n", uncategorizedResponses.Select(r => $"{r.Key}: {r.Value}"))}
+{responsesBlock}
 
 Return one JSON object with newCategories and assignments. Each assignment must have id and category properties.
 """;
 
-        // 2. Build request using the professor's strict json_schema layout
         var requestBody = new
         {
             model = Model,
-            temperature = 0,
+            temperature = 0.2,
             max_completion_tokens = 2048,
             response_format = new
             {
@@ -133,12 +137,11 @@ Return one JSON object with newCategories and assignments. Each assignment must 
                 new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
                 ?? throw new InvalidOperationException("Groq returned an empty proposal.");
 
-            // 3. Convert professor's schema output into your existing CategorizationResultDto
             var existingSet = new HashSet<string>(existingCategories, StringComparer.OrdinalIgnoreCase);
             var newCategorySet = new HashSet<string>(rawProposal.NewCategories, StringComparer.OrdinalIgnoreCase);
 
             var groupedAssignments = rawProposal.Assignments
-                .Where(a => uncategorizedResponses.ContainsKey(a.Id)) // discard hallucinations
+                .Where(a => uncategorizedResponses.ContainsKey(a.Id))
                 .GroupBy(a => a.Category.Trim(), StringComparer.OrdinalIgnoreCase);
 
             var result = new CategorizationResultDto();
