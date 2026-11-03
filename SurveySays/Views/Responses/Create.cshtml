@@ -1,0 +1,47 @@
+@model SurveySays.Models.ViewModels.CreateResponseViewModel
+
+@{
+    ViewData["Title"] = "Submit Answer";
+}
+
+<main class="container mb-5" id="main-content">
+    <a asp-action="Index" class="btn btn-outline-secondary mb-3">Return without saving</a>
+
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="QuestionId" />
+
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-body-tertiary d-flex justify-content-between align-items-center">
+                <h1 class="h5 mb-0">Survey Question</h1>
+                <span class="badge text-bg-primary">Open Survey</span>
+            </div>
+            <div class="card-body">
+                <p class="fs-5 fw-medium mb-3">@Model.Prompt</p>
+
+                <div class="mb-3">
+                    <label asp-for="AnswerText" class="form-label fw-semibold">Your Answer</label>
+                    <textarea asp-for="AnswerText" 
+                              class="form-control" 
+                              rows="4" 
+                              placeholder="Type your answer here..." 
+                              aria-describedby="answerHelp" 
+                              required></textarea>
+                    <div id="answerHelp" class="form-text">Share your honest thoughts. Maximum 1,000 characters.</div>
+                    <span asp-validation-for="AnswerText" class="text-danger small"></span>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2">
+                    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Submit Answer</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</main>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

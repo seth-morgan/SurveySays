@@ -1,0 +1,93 @@
+@model SurveySays.Models.ViewModels.CategorizationDashboardViewModel
+
+@{
+    ViewData["Title"] = "AI Categorization Dashboard";
+}
+
+<main class="container mb-5" id="main-content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h2 mb-1">AI Categorization Dashboard</h1>
+            <p class="text-muted mb-0">Monitor approved questions, category counts, and batch AI categorization runs.</p>
+        </div>
+    </div>
+
+    @if (!Model.Questions.Any())
+    {
+        <div class="alert alert-info shadow-sm" role="status" aria-live="polite">
+            <h2 class="h5 alert-heading mb-1">No Approved Questions</h2>
+            <p class="mb-0">There are currently no approved questions available for categorization.</p>
+        </div>
+    }
+    else
+    {
+        <section aria-labelledby="categorization-table-heading">
+            <h2 id="categorization-table-heading" class="visually-hidden">Approved Questions Metrics</h2>
+
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-body-tertiary d-flex justify-content-between align-items-center">
+                    <span class="badge text-bg-primary">Approved Questions</span>
+                    <small class="text-muted">Total: @Model.Questions.Count</small>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0" aria-describedby="categorization-table-heading">
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col" style="width: 8%;">ID</th>
+                                    <th scope="col" style="width: 47%;">Question Prompt</th>
+                                    <th scope="col" class="text-center" style="width: 15%;">Responses</th>
+                                    <th scope="col" class="text-center" style="width: 15%;">Categories</th>
+                                    <th scope="col" class="text-end" style="width: 15%;">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var q in Model.Questions)
+                                {
+                                    var promptId = $"q-prompt-{q.QuestionId}";
+                                    <tr>
+                                        <td class="text-muted">#@q.QuestionId</td>
+                                        <td>
+                                            <span id="@promptId" class="fw-medium">@q.Prompt</span>
+                                        </td>
+                                        <td class="text-center">
+                                            <span class="badge text-bg-secondary" title="Total Responses">@q.TotalResponsesCount total</span>
+                                            @if (q.UncategorizedResponsesCount > 0)
+                                            {
+                                                <span class="badge text-bg-warning ms-1" title="Uncategorized Responses">@q.UncategorizedResponsesCount pending</span>
+                                            }
+                                            else if (q.TotalResponsesCount > 0)
+                                            {
+                                                <span class="badge text-bg-success ms-1" title="All Responses Categorized">Complete</span>
+                                            }
+                                        </td>
+                                        <td class="text-center">
+                                            <span class="badge text-bg-info">@q.CanonicalCategoriesCount</span>
+                                        </td>
+                                        <td class="text-end">
+                                            @if (q.UncategorizedResponsesCount > 0)
+                                            {
+                                                <a asp-action="Categorize" 
+                                                   asp-route-questionId="@q.QuestionId" 
+                                                   class="btn btn-sm btn-outline-primary"
+                                                   aria-describedby="@promptId">
+                                                    Categorize
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <button class="btn btn-sm btn-outline-secondary" disabled aria-disabled="true">
+                                                    Up to date
+                                                </button>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    }
+</main>

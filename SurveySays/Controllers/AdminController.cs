@@ -113,8 +113,35 @@ public class AdminController : Controller
 
             await dbContext.SaveChangesAsync();
         }
-
         return RedirectToAction(nameof(Questions));
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Categorization()
+    {
+        var questionsData = await dbContext.Questions
+            .Where(q => q.Status == QuestionStatus.Approved)
+            .OrderBy(q => q.Id)
+            .Select(q => new QuestionCategorizationMetricsViewModel
+            {
+                QuestionId = q.Id,
+                Prompt = q.Prompt,
+                TotalResponsesCount = dbContext.Responses
+                    .Count(r => r.QuestionId == q.Id),
+                CanonicalCategoriesCount = dbContext.CanonicalCategories
+                    .Count(c => c.QuestionId == q.Id),
+                CategorizedResponsesCount = dbContext.Responses
+                    .Count(r => r.QuestionId == q.Id && 
+                                dbContext.ResponseCategoryAssignments.Any(a => a.ResponseId == r.Id))
+            })
+            .ToListAsync();
+
+        var viewModel = new CategorizationDashboardViewModel
+        {
+            Questions = questionsData
+        };
+
+        return View("Categorization", viewModel);
     }
 
     /// <summary>
