@@ -28,6 +28,8 @@ Current Features:
 - Users can create questions, Admin can moderate questions. (also stored in database)
 - Style examples in Encyclopedia
 - CSS styled demographics edit page
+- Users can answer approved questions
+- AI powered categorization of responses with admin verification
 
 Work Division:
 Our work was done in pair programming completely, both in person and virtually.
@@ -35,6 +37,7 @@ Our work was done in pair programming completely, both in person and virtually.
 AI usage:
 AI was used as a resource to learn how to properly use html tags to better make use of the language.
 AI was used to generate certain CSS elements
+AI was used to assist in JSON parsing, engineering prompts for AI assisted categorization.
 
 Issues:
 There are no current issues that we know of.
