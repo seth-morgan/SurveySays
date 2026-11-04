@@ -325,12 +325,10 @@ public class AdminController : Controller
 
         var now = DateTime.UtcNow;
 
-        // 1. Fetch existing canonical categories for this question to avoid duplicate keys
         var existingCategories = await dbContext.CanonicalCategories
             .Where(c => c.QuestionId == proposal.QuestionId)
             .ToDictionaryAsync(c => c.Name.Trim().ToLowerInvariant(), c => c);
 
-        // 2. Insert any newly proposed canonical categories
         foreach (var catProposal in proposal.Categories)
         {
             var normalizedName = catProposal.CategoryName.Trim().ToLowerInvariant();
@@ -347,10 +345,8 @@ public class AdminController : Controller
             }
         }
 
-        // Persist new categories so EF Core assigns database IDs
         await dbContext.SaveChangesAsync();
 
-        // 3. Insert response category assignments (skipping any responses already assigned)
         var responseIdsToAssign = proposal.Categories
             .SelectMany(c => c.AssignedResponseIds)
             .Distinct()
@@ -388,7 +384,6 @@ public class AdminController : Controller
             await dbContext.SaveChangesAsync();
         }
 
-        // 4. Invalidate cache proposal
         cache.Remove(cacheKey);
 
         TempData["SuccessMessage"] = $"Successfully approved and persisted {newAssignments.Count} response category assignments.";
