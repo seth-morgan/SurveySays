@@ -150,6 +150,11 @@ public class AdminController : Controller
     [HttpGet]
     public async Task<IActionResult> Categorize(int questionId)
     {
+        // CLEAR OTHER QUESTION'S TEMP DATA MESSAGES TO AVOID CONFUSION
+        TempData.Remove("SuccessMessage");
+        TempData.Remove("ErrorMessage");
+        TempData.Remove("InfoMessage");
+
         // Fetch approved question
         var question = await dbContext.Questions
             .FirstOrDefaultAsync(q => q.Id == questionId && q.Status == QuestionStatus.Approved);
@@ -209,13 +214,11 @@ public class AdminController : Controller
             return NotFound();
         }
 
-        // Existing categories
         var existingCategories = await dbContext.CanonicalCategories
             .Where(c => c.QuestionId == questionId)
             .Select(c => c.Name)
             .ToListAsync();
 
-        // Unassigned responses
         var uncategorizedResponses = await dbContext.Responses
             .Where(r => r.QuestionId == questionId &&
                         !dbContext.ResponseCategoryAssignments.Any(a => a.ResponseId == r.Id))
@@ -229,29 +232,32 @@ public class AdminController : Controller
 
         try
         {
-            // 1. Call Groq API
             var result = await groqService.GenerateCategoriesAsync(
                 question.Prompt,
                 existingCategories,
                 uncategorizedResponses,
                 adminInstructions);
 
-            // 2. Wrap into a proposal
             var proposalId = Guid.NewGuid();
             var proposal = new CachedCategorizationProposal
             {
                 ProposalId = proposalId,
                 QuestionId = question.Id,
                 QuestionPrompt = question.Prompt,
-                Categories = result.Categories
+                Categories = result.Categories,
+                RawJsonResponse = result.RawJson
             };
 
-            // 3. Cache proposal for 20 minutes
             var cacheKey = $"categorization:{proposalId}";
             cache.Set(cacheKey, proposal, TimeSpan.FromMinutes(20));
 
-            // 4. Redirect to Review/Approve screen
             return RedirectToAction(nameof(Approve), new { proposalId });
+        }
+        catch (GroqApiException ex)
+        {
+            TempData["ErrorMessage"] = ex.Message;
+            TempData["GroqErrorRawOutput"] = ex.RawResponse;
+            return RedirectToAction(nameof(Categorize), new { questionId });
         }
         catch (Exception ex)
         {
@@ -287,6 +293,7 @@ public class AdminController : Controller
             ProposalId = proposal.ProposalId,
             QuestionId = proposal.QuestionId,
             QuestionPrompt = proposal.QuestionPrompt,
+            RawJsonResponse = proposal.RawJsonResponse,
             Categories = proposal.Categories.Select(c => new ProposedCategoryDisplayDto
             {
                 CategoryName = c.CategoryName,
@@ -397,6 +404,77 @@ public class AdminController : Controller
 
         TempData["InfoMessage"] = "Categorization proposal discarded without altering the database.";
         return RedirectToAction(nameof(Categorization));
+    }
+
+    // Manual reset and add category endpoints
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> AddManualCategory(int questionId, string categoryName)
+    {
+        if (string.IsNullOrWhiteSpace(categoryName))
+        {
+            TempData["ErrorMessage"] = "Category name cannot be blank.";
+            return RedirectToAction(nameof(Categorize), new { questionId });
+        }
+
+        var cleanName = categoryName.Trim();
+
+        bool exists = await dbContext.CanonicalCategories
+            .AnyAsync(c => c.QuestionId == questionId && 
+                        c.Name.ToLower() == cleanName.ToLower());
+
+        if (exists)
+        {
+            TempData["ErrorMessage"] = $"Category '{cleanName}' already exists for this question.";
+            return RedirectToAction(nameof(Categorize), new { questionId });
+        }
+
+        var newCategory = new CanonicalCategory
+        {
+            QuestionId = questionId,
+            Name = cleanName,
+            CreatedAtUtc = DateTime.UtcNow
+        };
+
+        dbContext.CanonicalCategories.Add(newCategory);
+        await dbContext.SaveChangesAsync();
+
+        TempData["SuccessMessage"] = $"Added category '{cleanName}'.";
+        return RedirectToAction(nameof(Categorize), new { questionId });
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ResetQuestionCategories(int questionId)
+    {
+        var questionResponseIds = await dbContext.Responses
+            .Where(r => r.QuestionId == questionId)
+            .Select(r => r.Id)
+            .ToListAsync();
+
+        var assignmentsToRemove = await dbContext.ResponseCategoryAssignments
+            .Where(a => questionResponseIds.Contains(a.ResponseId))
+            .ToListAsync();
+
+        if (assignmentsToRemove.Count > 0)
+        {
+            dbContext.ResponseCategoryAssignments.RemoveRange(assignmentsToRemove);
+        }
+
+        var categoriesToRemove = await dbContext.CanonicalCategories
+            .Where(c => c.QuestionId == questionId)
+            .ToListAsync();
+
+        if (categoriesToRemove.Count > 0)
+        {
+            dbContext.CanonicalCategories.RemoveRange(categoriesToRemove);
+        }
+
+        await dbContext.SaveChangesAsync();
+
+        TempData["InfoMessage"] = $"Reset complete: cleared {assignmentsToRemove.Count} response assignments and {categoriesToRemove.Count} canonical categories.";
+        return RedirectToAction(nameof(Categorize), new { questionId });
     }
 
     /// <summary>

@@ -79,6 +79,16 @@
                                                 <button class="btn btn-sm btn-outline-secondary" disabled aria-disabled="true">
                                                     Up to date
                                                 </button>
+                                                <form asp-action="ResetQuestionCategories" 
+                                                    asp-route-questionId="@q.QuestionId" 
+                                                    method="post" 
+                                                    class="d-inline"
+                                                    onsubmit="return confirm('Reset all categories and response assignments for Question #@q.QuestionId?');">
+                                                    @Html.AntiForgeryToken()
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                        Reset
+                                                    </button>
+                                                </form>
                                             }
                                         </td>
                                     </tr>

@@ -3,6 +3,7 @@ namespace SurveySays.Services;
 public class CategorizationResultDto
 {
     public List<ProposedCategoryDto> Categories { get; set; } = new();
+    public string RawJson { get; set; } = string.Empty;
 }
 
 public class ProposedCategoryDto
@@ -19,6 +20,7 @@ public class CachedCategorizationProposal
     public string QuestionPrompt { get; set; } = string.Empty;
     public List<ProposedCategoryDto> Categories { get; set; } = new();
     public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
+    public string RawJsonResponse { get; set; } = string.Empty;
 }
 
 internal sealed class GroqSchemaProposal

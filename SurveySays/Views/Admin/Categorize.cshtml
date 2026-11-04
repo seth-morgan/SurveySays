@@ -13,10 +13,32 @@
             <strong>Error:</strong> @TempData["ErrorMessage"]
         </div>
     }
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success shadow-sm mb-4" role="alert">
+            @TempData["SuccessMessage"]
+        </div>
+    }
     @if (TempData["InfoMessage"] != null)
     {
         <div class="alert alert-info shadow-sm mb-4" role="alert">
             @TempData["InfoMessage"]
+        </div>
+    }
+    @if (TempData["GroqErrorRawOutput"] is string rawOutput && !string.IsNullOrWhiteSpace(rawOutput))
+    {
+        <div class="card border-danger shadow-sm mb-4">
+            <div class="card-header bg-danger text-white d-flex justify-content-between align-items-center">
+                <span class="fw-bold">Groq Error Diagnostics (Raw LLM Output)</span>
+                <button type="button" 
+                        class="btn btn-sm btn-light" 
+                        onclick="navigator.clipboard.writeText(document.getElementById('rawGroqErrorBlock').innerText)">
+                    Copy Output
+                </button>
+            </div>
+            <div class="card-body p-0">
+                <pre class="m-0 p-3 bg-dark text-light rounded-bottom" style="max-height: 350px; overflow-y: auto;"><code id="rawGroqErrorBlock">@rawOutput</code></pre>
+            </div>
         </div>
     }
 
@@ -33,11 +55,11 @@
         <div class="card-body">
             <h2 class="h5 card-title mb-3">@Model.Prompt</h2>
 
-            <div class="mb-3">
+            <div class="mb-4">
                 <span class="fw-semibold d-block mb-2">Existing Canonical Categories (@Model.ExistingCategories.Count):</span>
                 @if (Model.ExistingCategories.Any())
                 {
-                    <div class="d-flex flex-wrap gap-2">
+                    <div class="d-flex flex-wrap gap-2 mb-3">
                         @foreach (var cat in Model.ExistingCategories)
                         {
                             <span class="badge text-bg-secondary fs-6">@cat</span>
@@ -46,36 +68,40 @@
                 }
                 else
                 {
-                    <p class="text-muted fst-italic mb-0">None created yet. The AI will generate an initial set of canonical categories.</p>
+                    <p class="text-muted fst-italic mb-3">No categories created yet.</p>
                 }
-            </div>
-        </div>
-    </div>
 
-    <div class="card shadow-sm mb-4">
-        <div class="card-header bg-body-tertiary d-flex justify-content-between align-items-center">
-            <h2 class="h5 mb-0">Pending Responses</h2>
-            <span class="badge text-bg-warning">@Model.UncategorizedResponses.Count Uncategorized</span>
-        </div>
-        <div class="card-body p-0">
-            <div class="table-responsive" style="max-height: 320px; overflow-y: auto;">
-                <table class="table table-hover table-striped mb-0" aria-label="Uncategorized student responses">
-                    <thead class="table-light sticky-top">
-                        <tr>
-                            <th scope="col" style="width: 15%;">Response ID</th>
-                            <th scope="col" style="width: 85%;">Original Text</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var resp in Model.UncategorizedResponses)
-                        {
-                            <tr>
-                                <td class="text-muted">#@resp.ResponseId</td>
-                                <td>@resp.AnswerText</td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
+                <!-- Manual Add Category Inline Form -->
+                <form asp-action="AddManualCategory" method="post" class="row g-2 align-items-center mb-3">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="questionId" value="@Model.QuestionId" />
+                    <div class="col-auto">
+                        <label for="manualCategoryInput" class="visually-hidden">New Category Name</label>
+                        <input type="text" 
+                               id="manualCategoryInput" 
+                               name="categoryName" 
+                               class="form-control form-control-sm" 
+                               placeholder="New category name..." 
+                               maxlength="50" 
+                               required />
+                    </div>
+                    <div class="col-auto">
+                        <button type="submit" class="btn btn-sm btn-outline-primary">
+                            + Add Category
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Reset Categories Option -->
+                <form asp-action="ResetQuestionCategories" 
+                      method="post" 
+                      onsubmit="return confirm('Are you sure you want to reset? This will delete all canonical categories and response links for this question.');">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="questionId" value="@Model.QuestionId" />
+                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                        Reset Question Categories
+                    </button>
+                </form>
             </div>
         </div>
     </div>
@@ -113,4 +139,32 @@
             </div>
         </div>
     </form>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-body-tertiary d-flex justify-content-between align-items-center">
+            <h2 class="h5 mb-0">Pending Responses</h2>
+            <span class="badge text-bg-warning">@Model.UncategorizedResponses.Count Uncategorized</span>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive" style="max-height: 320px; overflow-y: auto;">
+                <table class="table table-hover table-striped mb-0" aria-label="Uncategorized student responses">
+                    <thead class="table-light sticky-top">
+                        <tr>
+                            <th scope="col" style="width: 15%;">Response ID</th>
+                            <th scope="col" style="width: 85%;">Original Text</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var resp in Model.UncategorizedResponses)
+                        {
+                            <tr>
+                                <td class="text-muted">#@resp.ResponseId</td>
+                                <td>@resp.AnswerText</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
 </main>

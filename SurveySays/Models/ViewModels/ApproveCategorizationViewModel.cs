@@ -6,6 +6,7 @@ public class ApproveCategorizationViewModel
     public int QuestionId { get; set; }
     public string QuestionPrompt { get; set; } = string.Empty;
     public List<ProposedCategoryDisplayDto> Categories { get; set; } = new();
+    public string RawJsonResponse { get; set; } = string.Empty;
 }
 
 public class ProposedCategoryDisplayDto

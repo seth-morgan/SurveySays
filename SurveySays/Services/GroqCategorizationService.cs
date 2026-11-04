@@ -4,6 +4,16 @@ using System.Text.Json;
 
 namespace SurveySays.Services;
 
+public class GroqApiException : Exception
+{
+    public string RawResponse { get; }
+    public GroqApiException(string message, string rawResponse, Exception? inner = null) 
+        : base(message, inner)
+    {
+        RawResponse = rawResponse;
+    }
+}
+
 public interface IGroqCategorizationService
 {
     Task<CategorizationResultDto> GenerateCategoriesAsync(
@@ -38,36 +48,47 @@ public class GroqCategorizationService : IGroqCategorizationService
             throw new InvalidOperationException("Groq is not configured. Set Groq:ApiKey in User Secrets or AppSettings.");
         }
 
+        var cleanCategories = existingCategories
+        .Where(c => !string.IsNullOrWhiteSpace(c))
+        .Select(c => c.Trim())
+        .Distinct()
+        .ToList();
+
+        var categoriesBlock = existingCategories != null && existingCategories.Count > 0
+            ? string.Join("\n", existingCategories.Select(c => $"- {c.Trim()}"))
+            : "None (propose new categories)";
+
+        var cleanResponses = uncategorizedResponses
+            .Select(r => $"{r.Key}: {r.Value.Trim()}")
+            .ToList();
+
+        var responsesBlock = string.Join("\n", uncategorizedResponses.Select(r => $"{r.Key}: {r.Value.Trim()}"));
+
         var instructionsSection = string.IsNullOrWhiteSpace(adminInstructions)
             ? string.Empty
-            : $"\nSpecial instructions:\n{adminInstructions}\n";
-
-        var categoriesBlock = existingCategories.Count > 0
-            ? string.Join("\n", existingCategories.Select(c => $"- {c}"))
-            : "- (None yet)";
-
-        var responsesBlock = string.Join("\n", uncategorizedResponses.Select(r => $"{r.Key}: {r.Value}"));
+            : $"\nAdmin Guidance: {adminInstructions.Trim()}\n";
 
         var prompt = $"""
-Categorize these free-form survey responses.
+        You are a survey categorization assistant. Group the following responses into concise categories.
+        Reuse existing categories if appropriate. Assign every response ID.
 
-Question:
-{questionPrompt}
-{instructionsSection}
-Existing categories:
-{categoriesBlock}
+        Survey Question:
+        {questionPrompt.Trim()}
+        {instructionsSection}
+        Existing Categories:
+        {categoriesBlock}
 
-Responses (database ID: response text):
-{responsesBlock}
+        Responses to Categorize:
+        {responsesBlock}
 
-Return one JSON object with newCategories and assignments. Each assignment must have id and category properties.
-""";
+        Respond strictly with valid JSON.
+        """;
 
         var requestBody = new
         {
             model = Model,
             temperature = 0.2,
-            max_completion_tokens = 2048,
+            max_completion_tokens = 4096,
             response_format = new
             {
                 type = "json_schema",
@@ -137,14 +158,15 @@ Return one JSON object with newCategories and assignments. Each assignment must 
                 new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
                 ?? throw new InvalidOperationException("Groq returned an empty proposal.");
 
-            var existingSet = new HashSet<string>(existingCategories, StringComparer.OrdinalIgnoreCase);
-            var newCategorySet = new HashSet<string>(rawProposal.NewCategories, StringComparer.OrdinalIgnoreCase);
-
+            var existingSet = new HashSet<string>(cleanCategories, StringComparer.OrdinalIgnoreCase);
             var groupedAssignments = rawProposal.Assignments
                 .Where(a => uncategorizedResponses.ContainsKey(a.Id))
                 .GroupBy(a => a.Category.Trim(), StringComparer.OrdinalIgnoreCase);
 
-            var result = new CategorizationResultDto();
+            var result = new CategorizationResultDto
+            {
+                RawJson = content ?? string.Empty
+            };
 
             foreach (var group in groupedAssignments)
             {
@@ -161,9 +183,17 @@ Return one JSON object with newCategories and assignments. Each assignment must 
 
             return result;
         }
-        catch (Exception exception)
+        catch (HttpRequestException ex)
         {
-            throw new InvalidOperationException($"Groq categorization failed. Response data:\n{responseText}", exception);
+            throw new GroqApiException($"HTTP error: {ex.Message}", responseText, ex);
+        }
+        catch (JsonException ex)
+        {
+            throw new GroqApiException($"JSON parse error: {ex.Message}", responseText, ex);
+        }
+        catch (Exception ex)
+        {
+            throw new GroqApiException($"Categorization error: {ex.Message}", responseText, ex);
         }
     }
 }
