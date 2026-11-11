@@ -338,7 +338,6 @@ public class AdminController : Controller
                 {
                     QuestionId = proposal.QuestionId,
                     Name = catProposal.CategoryName.Trim(),
-                    CreatedAtUtc = now
                 };
                 dbContext.CanonicalCategories.Add(newCategory);
                 existingCategories[normalizedName] = newCategory;
@@ -371,7 +370,6 @@ public class AdminController : Controller
                     {
                         ResponseId = respId,
                         CanonicalCategoryId = categoryRecord.Id,
-                        AssignedAtUtc = now
                     });
                     alreadyAssignedIds.Add(respId);
                 }
@@ -429,7 +427,6 @@ public class AdminController : Controller
         {
             QuestionId = questionId,
             Name = cleanName,
-            CreatedAtUtc = DateTime.UtcNow
         };
 
         dbContext.CanonicalCategories.Add(newCategory);

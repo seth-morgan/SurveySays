@@ -19,4 +19,21 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<Response> Responses => Set<Response>();
     public DbSet<CanonicalCategory> CanonicalCategories => Set<CanonicalCategory>();
     public DbSet<ResponseCategoryAssignment> ResponseCategoryAssignments => Set<ResponseCategoryAssignment>();
+
+    protected override void OnModelCreating(ModelBuilder builder)
+    {
+        base.OnModelCreating(builder);
+
+        builder.Entity<Response>()
+            .HasIndex(r => new { r.QuestionId, r.UserId })
+            .IsUnique();
+
+        builder.Entity<CanonicalCategory>()
+            .HasIndex(c => new { c.QuestionId, c.Name })
+            .IsUnique();
+
+        builder.Entity<ResponseCategoryAssignment>()
+            .HasIndex(a => a.ResponseId)
+            .IsUnique();
+    }
 }
