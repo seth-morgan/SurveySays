@@ -135,7 +135,6 @@ public static class DbInitializerAndSeeder
         // Seed Responses
         if (!await context.Responses.AnyAsync() && seedData.Responses.Count > 0)
         {
-            var now = DateTime.UtcNow;
             var responsesToInsert = new List<Response>();
 
             foreach (var rDto in seedData.Responses)
@@ -151,7 +150,6 @@ public static class DbInitializerAndSeeder
                     QuestionId = rDto.QuestionId,
                     UserId = respondent.Id,
                     AnswerText = rDto.OriginalText,
-                    CreatedAtUtc = now.AddHours(-1)
                 });
             }
 

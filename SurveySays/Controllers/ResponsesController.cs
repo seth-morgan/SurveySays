@@ -122,7 +122,6 @@ public class ResponsesController : Controller
             QuestionId = model.QuestionId,
             UserId = currentUserId,
             AnswerText = model.AnswerText.Trim(),
-            CreatedAtUtc = DateTime.UtcNow
         };
 
         dbContext.Responses.Add(response);

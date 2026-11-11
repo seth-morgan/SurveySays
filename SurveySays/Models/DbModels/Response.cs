@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Identity;
+using SurveySays.Data;
 
 namespace SurveySays.Models.DbModels;
 
@@ -10,7 +11,8 @@ public class Response
     public Question Question { get; set; } = null!;
 
     public string UserId { get; set; } = string.Empty;
-    public IdentityUser User { get; set; } = null!;
+    public ApplicationUser User { get; set; } = null!;
 
     public string AnswerText { get; set; } = string.Empty;
+
 }
