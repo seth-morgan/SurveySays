@@ -1,0 +1,228 @@
+@{
+    ViewData["Title"] = "JavaScript and the DOM";
+}
+
+<article class="container mt-4 mb-5">
+    <header>
+        <h1 class="mb-4">JavaScript and the DOM</h1>
+        <p class="lead">
+            JavaScript allows websites to respond to users and change what appears
+            on a page. The Document Object Model (DOM) is what allows JavaScript
+            to interact with HTML elements. This article covers the basics of
+            selecting, changing, creating, removing, and organizing elements.
+        </p>
+    </header>
+
+    <section class="mb-4">
+        <h2>What Is the DOM?</h2>
+        <p>
+            DOM stands for Document Object Model. It is a representation of an
+            HTML document that JavaScript can interact with. When a browser loads
+            a webpage, it creates a DOM tree from the HTML.
+        </p>
+        <p>
+            Each HTML element becomes an object in that tree. For example, a
+            heading, paragraph, button, or image can be selected and changed
+            using JavaScript.
+        </p>
+        <p>
+            Think of the HTML as the structure of a webpage and the DOM as the
+            browser's representation of that structure. JavaScript uses the DOM
+            to interact with the page after it has loaded.
+        </p>
+    </section>
+
+    <section class="mb-4">
+        <h2>Selecting Elements</h2>
+        <p>
+            Before JavaScript can change an element, it usually needs to select
+            it. There are several common methods for finding elements in the DOM.
+        </p>
+
+        <h3>getElementById()</h3>
+        <p>
+            Selects one element using its HTML id.
+        </p>
+        <pre><code>const heading = document.getElementById("page-title");</code></pre>
+
+        <h3>querySelector()</h3>
+        <p>
+            Selects the first element that matches a CSS selector. This means
+            you can select elements by id, class, or tag name.
+        </p>
+        <pre><code>const heading = document.querySelector(".main-heading");</code></pre>
+
+        <h3>querySelectorAll()</h3>
+        <p>
+            Selects all elements that match a CSS selector. It returns a
+            collection called a NodeList.
+        </p>
+        <pre><code>const paragraphs = document.querySelectorAll("p");</code></pre>
+    </section>
+
+    <section class="mb-4">
+        <h2>Responding to Events</h2>
+        <p>
+            An event is something that happens on a webpage, such as a user
+            clicking a button, typing into a field, or submitting a form.
+            JavaScript can listen for these events and run code when they happen.
+        </p>
+        <p>
+            The <code>addEventListener()</code> method attaches a function
+            to an event.
+        </p>
+        <pre><code>const button = document.getElementById("my-button");
+
+button.addEventListener("click", function() {
+    alert("Button clicked!");
+});</code></pre>
+        <p>
+            In this example, the alert appears when the user clicks the button.
+            The event name is <code>"click"</code>, and the function runs in
+            response to that event.
+        </p>
+    </section>
+
+    <section class="mb-4">
+        <h2>Changing Elements</h2>
+        <p>
+            JavaScript can change the content, appearance, and attributes of
+            existing HTML elements.
+        </p>
+
+        <h3>Changing Text</h3>
+        <p>
+            The <code>textContent</code> property changes the text inside an element.
+        </p>
+        <pre><code>const message = document.getElementById("message");
+message.textContent = "Your answer was submitted!";</code></pre>
+
+        <h3>Changing HTML</h3>
+        <p>
+            The <code>innerHTML</code> property changes the HTML inside an element.
+            It can add HTML tags as well as text.
+        </p>
+        <pre><code>message.innerHTML = "&lt;strong&gt;Thank you!&lt;/strong&gt;";</code></pre>
+
+        <h3>Changing Styles and Classes</h3>
+        <p>
+            JavaScript can also change an element's CSS styles or add and remove
+            CSS classes.
+        </p>
+        <pre><code>message.style.color = "blue";
+message.classList.add("highlight");
+message.classList.remove("highlight");</code></pre>
+    </section>
+
+    <section class="mb-4">
+        <h2>Creating and Removing Elements</h2>
+        <p>
+            JavaScript can create new HTML elements and add them to the page.
+            This is useful when content needs to appear based on user actions.
+        </p>
+
+        <h3>Creating an Element</h3>
+        <p>
+            The <code>createElement()</code> method creates a new element.
+            The <code>appendChild()</code> method adds it inside another element.
+        </p>
+        <pre><code>const newParagraph = document.createElement("p");
+newParagraph.textContent = "This is a new paragraph.";
+
+document.body.appendChild(newParagraph);</code></pre>
+
+        <h3>Removing an Element</h3>
+        <p>
+            The <code>remove()</code> method removes an element from the page.
+        </p>
+        <pre><code>const oldParagraph = document.getElementById("old-message");
+oldParagraph.remove();</code></pre>
+    </section>
+
+    <section class="mb-4">
+        <h2>Reordering and Filtering Elements</h2>
+        <p>
+            JavaScript can also organize collections of elements. This is useful
+            when a page displays lists of information that users need to sort
+            or filter.
+        </p>
+
+        <h3>Reordering with sort()</h3>
+        <p>
+            The <code>sort()</code> method rearranges the items in an array.
+            For example, a list of names can be sorted alphabetically.
+        </p>
+        <pre><code>const names = ["Charlie", "Alice", "Bob"];
+
+names.sort();
+
+console.log(names);
+// ["Alice", "Bob", "Charlie"]</code></pre>
+
+        <h3>Filtering with filter()</h3>
+        <p>
+            The <code>filter()</code> method creates a new array containing
+            only the items that meet a condition.
+        </p>
+        <pre><code>const scores = [90, 45, 82, 60, 30];
+
+const passingScores = scores.filter(score => score >= 60);
+
+console.log(passingScores);
+// [90, 82, 60]</code></pre>
+        <p>
+            These methods work with JavaScript arrays. A developer can use
+            the results to update what is displayed on the webpage.
+        </p>
+    </section>
+
+    <section class="mb-4">
+        <h2>How This Relates to SurveySays</h2>
+        <p>
+            JavaScript and the DOM are useful for making SurveySays more interactive.
+            For example, JavaScript can respond when a user clicks a button,
+            update a message after an answer is submitted, or change which
+            questions and responses are displayed.
+        </p>
+        <p>
+            Instead of reloading the entire page for every small change,
+            JavaScript can update individual elements in the DOM.
+        </p>
+    </section>
+
+    <section class="mb-4">
+        <h2>Common Methods to Remember</h2>
+        <ul>
+            <li><code>getElementById()</code>: Selects an element by its id.</li>
+            <li><code>querySelector()</code>: Selects the first matching element.</li>
+            <li><code>querySelectorAll()</code>: Selects all matching elements.</li>
+            <li><code>addEventListener()</code>: Responds to an event.</li>
+            <li><code>textContent</code>: Changes an element's text.</li>
+            <li><code>innerHTML</code>: Changes the HTML inside an element.</li>
+            <li><code>classList.add()</code> and <code>classList.remove()</code>: Add or remove CSS classes.</li>
+            <li><code>createElement()</code>: Creates a new HTML element.</li>
+            <li><code>appendChild()</code>: Adds an element inside another element.</li>
+            <li><code>remove()</code>: Removes an element.</li>
+            <li><code>sort()</code>: Reorders an array.</li>
+            <li><code>filter()</code>: Creates an array containing items that meet a condition.</li>
+        </ul>
+    </section>
+
+    <section class="mb-4">
+        <h2>Further Reading</h2>
+        <ul>
+            <li>
+                <a href="https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model"
+                   target="_blank" rel="noopener noreferrer">
+                    MDN: Introduction to the DOM
+                </a>
+            </li>
+            <li>
+                <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+                   target="_blank" rel="noopener noreferrer">
+                    MDN: JavaScript Guide
+                </a>
+            </li>
+        </ul>
+    </section>
+</article>

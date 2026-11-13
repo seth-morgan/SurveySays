@@ -1,0 +1,160 @@
+@{
+    ViewData["Title"] = "Database Migrations";
+}
+
+<article class="container mt-4 mb-5">
+    <header>
+        <h1 class="mb-4">Database Migrations in ASP.NET Core</h1>
+        <p class="lead">
+            Database migrations help keep a database up to date when the structure
+            of an application's data changes. This article explains what migrations
+            are, why they are useful, and how they are used in an ASP.NET Core project.
+        </p>
+    </header>
+
+    <section class="mb-4">
+        <h2>What Are Database Migrations?</h2>
+        <p>
+            A database migration is a set of instructions that changes the structure
+            of a database. For example, if an application needs a new table or a new
+            column, a migration can make that change to the database.
+        </p>
+        <p>
+            In ASP.NET Core, Entity Framework Core (EF Core) can create migrations
+            based on changes made to the application's data models. Instead of
+            manually changing the database every time the code changes, EF Core
+            keeps track of those changes through migration files.
+        </p>
+    </section>
+
+    <section class="mb-4">
+        <h2>Why Are Migrations Useful?</h2>
+        <p>
+            Applications change as they are developed. A developer might add a new
+            property to a model, create a new model, or change how information is
+            stored. The database needs to match those changes.
+        </p>
+        <p>Migrations are useful because they:</p>
+        <ul>
+            <li>Keep the database structure consistent with the application's models.</li>
+            <li>Record changes made to the database over time.</li>
+            <li>Allow developers to share database changes with teammates.</li>
+            <li>Make it easier to update databases in development and production environments.</li>
+        </ul>
+    </section>
+
+    <section class="mb-4">
+        <h2>How Migrations Work</h2>
+        <p>
+            EF Core uses the application's models and database context to determine
+            what changes need to be made. When a developer creates a migration,
+            EF Core generates a file describing those changes.
+        </p>
+        <p>The general process looks like this:</p>
+        <ol>
+            <li>Make a change to a model or database context.</li>
+            <li>Create a migration using the EF Core command line tools.</li>
+            <li>Review the generated migration file.</li>
+            <li>Apply the migration to update the database.</li>
+        </ol>
+    </section>
+
+    <section class="mb-4">
+        <h2>Common Migration Commands</h2>
+        <p>
+            These commands are commonly used when working with EF Core migrations.
+            They are run from the project directory in a terminal.
+        </p>
+
+        <h3>Creating a Migration</h3>
+        <p>
+            This command creates a new migration based on changes to the models:
+        </p>
+        <pre><code>dotnet ef migrations add MigrationName</code></pre>
+
+        <h3>Applying Migrations</h3>
+        <p>
+            This command applies any migrations that have not yet been applied
+            to the database:
+        </p>
+        <pre><code>dotnet ef database update</code></pre>
+
+        <h3>Listing Migrations</h3>
+        <p>
+            This command displays the migrations in the project:
+        </p>
+        <pre><code>dotnet ef migrations list</code></pre>
+    </section>
+
+    <section class="mb-4">
+        <h2>What Files Are Generated?</h2>
+        <p>
+            When a migration is created, EF Core normally adds files to a
+            <code>Migrations</code> folder.
+        </p>
+        <ul>
+            <li>
+                <strong>Migration file:</strong>
+                Contains the instructions for changing the database, such as
+                creating a table or adding a column.
+            </li>
+            <li>
+                <strong>Designer file:</strong>
+                Contains metadata about the migration and the model.
+            </li>
+            <li>
+                <strong>Model snapshot:</strong>
+                Represents the current model structure. EF Core uses it to
+                compare future model changes when creating new migrations.
+            </li>
+        </ul>
+    </section>
+
+    <section class="mb-4">
+        <h2>Safe Migration Habits</h2>
+        <p>
+            Migrations can change important application data, so developers should
+            be careful when creating and applying them.
+        </p>
+        <ul>
+            <li>Review generated migration files before applying them.</li>
+            <li>Commit migration files to version control so teammates have them.</li>
+            <li>Back up important databases before making major changes.</li>
+            <li>Be careful when removing or changing migrations that have already been applied.</li>
+            <li>Test database changes in development before using them in production.</li>
+        </ul>
+    </section>
+
+    <section class="mb-4">
+        <h2>How This Relates to SurveySays</h2>
+        <p>
+            SurveySays stores information in a database, such as application data
+            used by its features. If the project needs to store new information or
+            change how existing information is organized, the database structure
+            may need to change as well.
+        </p>
+        <p>
+            In a project using EF Core migrations, developers can update the models,
+            create a migration, and apply it so the database matches the updated
+            application.
+        </p>
+    </section>
+
+    <section class="mb-4">
+        <h2>Further Reading</h2>
+        <ul>
+            <li>
+                <a href="https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/"
+                   target="_blank" rel="noopener noreferrer">
+                    Microsoft: Overview of EF Core Migrations
+                </a>
+            </li>
+            <li>
+                <a href="https://learn.microsoft.com/en-us/ef/core/cli/dotnet"
+                   target="_blank" rel="noopener noreferrer">
+                    Microsoft: EF Core Command-Line Tools
+                </a>
+            </li>
+        </ul>
+    </section>
+</article>

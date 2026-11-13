@@ -38,6 +38,16 @@ public class EncyclopediaController : Controller
         return View();
     }
 
+    public IActionResult DatabaseMigrations()
+    {
+        return View();
+    }
+
+    public IActionResult JavaScriptDom()
+    {
+        return View();
+    }
+
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {

@@ -1,10 +1,10 @@
 Project: Survey Says
 
-Authors: Seth Morgan (Solo for this assignment)
+Authors: Seth Morgan and Kenzie Smith
 
-GitHub Usernames: seth-morgan
+GitHub Usernames: seth-morgan and kenzieS1127
 
-Domains: seth-orion.org (Seth Morgan)
+Domains: seth-orion.org (Seth Morgan) and kenzies.org (Kenzie Smith)
 
 Description:
 Survey Says is a web game where the user is prompted to answer a series of questions. The answers from all users are pooled and the game will then have the user guess what the majority of players answered. 
