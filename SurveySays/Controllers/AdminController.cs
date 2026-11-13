@@ -469,6 +469,147 @@ public class AdminController : Controller
         return RedirectToAction(nameof(Categorize), new { questionId });
     }
 
+    // Ordering Game Methods
+
+    // GET: /Admin/OrderingGame
+    public async Task<IActionResult> OrderingGame()
+    {
+        // Load currently active question + its live stats (if one exists)
+        var activeQuestion = await dbContext.Questions
+            .AsNoTracking()
+            .FirstOrDefaultAsync(q => q.IsOrderingGameActive);
+
+        ActiveGameStatsViewModel? activeStats = null;
+        if (activeQuestion != null)
+        {
+            var attempts = await dbContext.OrderingGameAttempts
+                .AsNoTracking()
+                .Where(a => a.QuestionId == activeQuestion.Id)
+                .ToListAsync();
+
+            activeStats = new ActiveGameStatsViewModel
+            {
+                QuestionId = activeQuestion.Id,
+                QuestionText = activeQuestion.Prompt,
+                AttemptCount = attempts.Count,
+                AverageScore = attempts.Count > 0 ? attempts.Average(a => a.Score) : 0.0,
+                TopFiveCategories = await GetTopFiveCategoriesAsync(activeQuestion.Id)
+            };
+        }
+
+        // Find IDs of questions already used in past Ordering Game attempts
+        var usedQuestionIds = await dbContext.OrderingGameAttempts
+            .Select(a => a.QuestionId)
+            .Distinct()
+            .ToListAsync();
+
+        // Load approved, unused, non-active questions (adjust q.IsApproved to match your Question model)
+        var candidateQuestions = await dbContext.Questions
+            .AsNoTracking()
+            .Where(q => q.Status == QuestionStatus.Approved && !q.IsOrderingGameActive && !usedQuestionIds.Contains(q.Id))
+            .OrderBy(q => q.Prompt)
+            .ToListAsync();
+
+        var eligibleOptions = new List<EligibleQuestionOptionViewModel>();
+        foreach (var q in candidateQuestions)
+        {
+            var topFive = await GetTopFiveCategoriesAsync(q.Id);
+            if (topFive.Count >= 5)
+            {
+                eligibleOptions.Add(new EligibleQuestionOptionViewModel
+                {
+                    QuestionId = q.Id,
+                    QuestionText = q.Prompt,
+                    DistinctCategoryCount = topFive.Count,
+                    TopFivePreview = topFive
+                });
+            }
+        }
+
+        return View(new AdminOrderingGameViewModel
+        {
+            ActiveGame = activeStats,
+            EligibleQuestions = eligibleOptions
+        });
+    }
+
+    // POST: /Admin/ActivateOrderingGame
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ActivateOrderingGame(int questionId)
+    {
+        var target = await dbContext.Questions.FirstOrDefaultAsync(q => q.Id == questionId);
+        if (target == null || target.Status != QuestionStatus.Approved)
+        {
+            TempData["Error"] = "Selected question is invalid or not approved.";
+            return RedirectToAction(nameof(OrderingGame));
+        }
+
+        bool alreadyUsed = await dbContext.OrderingGameAttempts.AnyAsync(a => a.QuestionId == questionId);
+        if (alreadyUsed)
+        {
+            TempData["Error"] = "That question has already been used in a previous Ordering Game.";
+            return RedirectToAction(nameof(OrderingGame));
+        }
+
+        var topFive = await GetTopFiveCategoriesAsync(questionId);
+        if (topFive.Count < 5)
+        {
+            TempData["Error"] = "Question must have at least 5 distinct categorized responses.";
+            return RedirectToAction(nameof(OrderingGame));
+        }
+
+        // Ensure no other question remains active
+        var currentlyActive = await dbContext.Questions.Where(q => q.IsOrderingGameActive).ToListAsync();
+        foreach (var q in currentlyActive)
+        {
+            q.IsOrderingGameActive = false;
+        }
+
+        target.IsOrderingGameActive = true;
+        await dbContext.SaveChangesAsync();
+
+        TempData["Success"] = "Ordering Game activated!";
+        return RedirectToAction(nameof(OrderingGame));
+    }
+
+    // POST: /Admin/DeactivateOrderingGame
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeactivateOrderingGame(int questionId)
+    {
+        var target = await dbContext.Questions.FirstOrDefaultAsync(q => q.Id == questionId);
+        if (target != null)
+        {
+            target.IsOrderingGameActive = false;
+            await dbContext.SaveChangesAsync();
+            TempData["Success"] = "Ordering Game deactivated.";
+        }
+
+        return RedirectToAction(nameof(OrderingGame));
+    }
+
+    private async Task<List<CategoryCountDto>> GetTopFiveCategoriesAsync(int questionId)
+    {
+        return await dbContext.ResponseCategoryAssignments
+            .Where(rca => rca.Response.QuestionId == questionId)
+            .GroupBy(rca => new
+            {
+                rca.CanonicalCategoryId,
+                rca.CanonicalCategory.Name
+            })
+            .Select(g => new CategoryCountDto
+            {
+                CategoryId = g.Key.CanonicalCategoryId,
+                CategoryName = g.Key.Name,
+                ResponseCount = g.Count()
+            })
+            .OrderByDescending(c => c.ResponseCount)
+            .ThenBy(c => c.CategoryId)
+            .Take(5)
+            .ToListAsync();
+    }
+
     /// <summary>
     /// Permanently deletes the current database, recreates its schema, and runs
     /// the standard seed routine to restore the application's initial data.
