@@ -21,8 +21,8 @@ public static class DbInitializerAndSeeder
         var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
         var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
 
-        await context.Database.EnsureCreatedAsync();
-
+        await context.Database.MigrateAsync();
+        
         string[] roles = { "Admin", "User" };
         foreach (string role in roles)
         {
