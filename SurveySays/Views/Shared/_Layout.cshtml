@@ -37,6 +37,10 @@
                             <li class="nav-item">
                                 <a class="nav-link " asp-area="" asp-controller="Responses" asp-action="Index">Responses</a>
                             </li>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" asp-area="" asp-controller="OrderingGame" asp-action="Index">Play Game</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="OrderingGame" asp-action="Leaderboard">Leaderboard</a></li>
+                            </ul>
                         }
                         @if (User.Identity?.IsAuthenticated == true)
                             {   
