@@ -20,6 +20,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<CanonicalCategory> CanonicalCategories => Set<CanonicalCategory>();
     public DbSet<ResponseCategoryAssignment> ResponseCategoryAssignments => Set<ResponseCategoryAssignment>();
 
+    public DbSet<OrderingGameAttempt> OrderingGameAttempts => Set<OrderingGameAttempt>();
+
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
@@ -35,5 +37,11 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
         builder.Entity<ResponseCategoryAssignment>()
             .HasIndex(a => a.ResponseId)
             .IsUnique();
+
+        builder.Entity<OrderingGameAttempt>()
+        .HasOne<ApplicationUser>()
+        .WithMany()
+        .HasForeignKey(a => a.PlayerId)
+        .OnDelete(DeleteBehavior.Cascade);
     }
 }

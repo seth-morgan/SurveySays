@@ -65,4 +65,6 @@ public class Question
     public DateTime UpdatedAtUtc { get; set; } = DateTime.UtcNow;
 
     public DateTime? ReviewedAtUtc { get; set; }
+
+    public bool IsOrderingGameActive { get; set; }
 }
