@@ -11,41 +11,46 @@
 </head>
 <body>
     <header>
-            <nav class="navbar navbar-expand-sm navbar-toggleable-sm border-bottom box-shadow mb-3">
-                <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">SurveySays</a>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <div class="nav-item dropdown">
+                    <button class="navbar-brand dropdown-toggle btn btn-link text-decoration-none"
+                            type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        SurveySays
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" asp-area="" asp-controller="Home" asp-action="Index">Home</a></li>
+                        <li><a class="dropdown-item" asp-area="" asp-controller="Home" asp-action="About">About</a></li>
+                        <li><a class="dropdown-item" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a></li>
+                    </ul>
+                </div>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link " asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link " asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link " asp-area="" asp-controller="Home" asp-action="About">About</a>
-                        </li>
                         @if(User.IsInRole("Admin") || User.IsInRole("User"))
                         {
-                            <li class="nav-item">
-                                <a class="nav-link " asp-area="" asp-controller="Questions" asp-action="Index">Questions</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link " asp-area="" asp-controller="Responses" asp-action="Index">Responses</a>
+                            <li class="nav-item dropdown">
+                                <button class="nav-link dropdown-toggle " 
+                                        type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Questions & Responses
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-area="" asp-controller="Questions" asp-action="Index">Questions</a></li>
+                                    <li><a class="dropdown-item" asp-area="" asp-controller="Responses" asp-action="Index">Responses</a></li>
+                                </ul>
                             </li>
                             <li class="nav-item dropdown">
                                 <button class="nav-link dropdown-toggle " 
                                         type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                     Ordering Game
                                 </button>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" asp-area="" asp-controller="OrderingGame" asp-action="Index">Play Game</a></li>
-                                <li><a class="dropdown-item" asp-area="" asp-controller="OrderingGame" asp-action="Leaderboard">Leaderboard</a></li>
-                            </ul>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-area="" asp-controller="OrderingGame" asp-action="Index">Play Game</a></li>
+                                    <li><a class="dropdown-item" asp-area="" asp-controller="OrderingGame" asp-action="Leaderboard">Leaderboard</a></li>
+                                </ul>
                             </li>
                         }
                         @if (User.Identity?.IsAuthenticated == true)
@@ -59,19 +64,19 @@
                                     <li><a class="dropdown-item" asp-area="" 
                                             asp-controller="Encyclopedia" asp-action="FormProcessing">Form Processing</a></li>
                                     <li><a class="dropdown-item" asp-area="" 
-                                        asp-controller="Encyclopedia" asp-action="RequestFlow">Request Flow</a></li>
+                                            asp-controller="Encyclopedia" asp-action="RequestFlow">Request Flow</a></li>
                                     <li><a class="dropdown-item" asp-area="" 
-                                        asp-controller="Encyclopedia" asp-action="WebRequest">Web Request</a></li>
+                                            asp-controller="Encyclopedia" asp-action="WebRequest">Web Request</a></li>
                                     <li><a class="dropdown-item" asp-area="" 
-                                        asp-controller="Encyclopedia" asp-action="DevToDeployment">Dev to Deployment</a></li>
+                                            asp-controller="Encyclopedia" asp-action="DevToDeployment">Dev to Deployment</a></li>
                                     <li><a class="dropdown-item" asp-area="" 
-                                        asp-controller="Encyclopedia" asp-action="AuthorizationAuthentication">Authorization and Authentication</a></li>
+                                            asp-controller="Encyclopedia" asp-action="AuthorizationAuthentication">Authorization and Authentication</a></li>
                                     <li><a class="dropdown-item" asp-area="" 
-                                        asp-controller="Encyclopedia" asp-action="CssAndLayout">CSS and Layout</a></li>
+                                            asp-controller="Encyclopedia" asp-action="CssAndLayout">CSS and Layout</a></li>
                                     <li><a class="dropdown-item" asp-area=""
-                                        asp-controller="Encyclopedia" asp-action="DatabaseMigrations">Database Migrations</a></li>
+                                            asp-controller="Encyclopedia" asp-action="DatabaseMigrations">Database Migrations</a></li>
                                     <li><a class="dropdown-item" asp-area=""
-                                        asp-controller="Encyclopedia" asp-action="JavaScriptDom">JavaScript DOM Manipulation</a></li>
+                                            asp-controller="Encyclopedia" asp-action="JavaScriptDom">JavaScript DOM Manipulation</a></li>
                                 </ul>
                                 </li>
                             }
