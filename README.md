@@ -9,6 +9,7 @@ Domains: seth-orion.org (Seth Morgan) and kenzies.org (Kenzie Smith)
 Description:
 Survey Says is a web game where the user is prompted to answer a series of questions. The answers from all users are pooled and the game will then have the user guess what the majority of players answered. 
 Users can create questions for the game, and update their own information.
+Users can respond to questions, and play a sorting game to guess the top 5 answers' order for an activated questions.
 The game is structured in a ASP.NET Core Model-View-Controller (MVC) application.
 
 Building and Running:
@@ -30,6 +31,7 @@ Current Features:
 - CSS styled demographics edit page
 - Users can answer approved questions
 - AI powered categorization of responses with admin verification
+- JS powered ordering game for top five categories of a question (Admin activates 1 question at a time)
 
 Work Division:
 Our work was done in pair programming completely, both in person and virtually.
