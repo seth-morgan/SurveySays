@@ -92,21 +92,14 @@
                 <div class="mb-3">
                     <label for="eligible-question-select" class="form-label fw-semibold">Select Question</label>
                     <select id="eligible-question-select" name="questionId" class="form-select" size="6" required>
-                        @if (!Model.EligibleQuestions.Any())
+                        @for (int i = 0; i < Model.EligibleQuestions.Count; i++)
                         {
-                            <option disabled selected>No approved questions match your filter.</option>
-                        }
-                        else
-                        {
-                            @for (int i = 0; i < Model.EligibleQuestions.Count; i++)
-                            {
-                                var q = Model.EligibleQuestions[i];
-                                <option value="@q.QuestionId"
-                                        data-preview='@Json.Serialize(q.TopFivePreview)'
-                                        selected="@(i == 0)">
-                                    @q.QuestionText
-                                </option>
-                            }
+                            var q = Model.EligibleQuestions[i];
+                            <option value="@q.QuestionId"
+                                    data-preview='@Json.Serialize(q.TopFivePreview)'
+                                    selected="@(i == 0)">
+                                @q.QuestionText
+                            </option>
                         }
                     </select>
                 </div>

@@ -497,16 +497,10 @@ public class AdminController : Controller
             };
         }
 
-        // Find IDs of questions already used in past Ordering Game attempts
-        var usedQuestionIds = await dbContext.OrderingGameAttempts
-            .Select(a => a.QuestionId)
-            .Distinct()
-            .ToListAsync();
-
         // Load approved, unused, non-active questions (adjust q.IsApproved to match your Question model)
         var candidateQuestions = await dbContext.Questions
             .AsNoTracking()
-            .Where(q => q.Status == QuestionStatus.Approved && !q.IsOrderingGameActive && !usedQuestionIds.Contains(q.Id))
+            .Where(q => q.Status == QuestionStatus.Approved && !q.IsOrderingGameActive)
             .OrderBy(q => q.Prompt)
             .ToListAsync();
 
@@ -542,13 +536,6 @@ public class AdminController : Controller
         if (target == null || target.Status != QuestionStatus.Approved)
         {
             TempData["Error"] = "Selected question is invalid or not approved.";
-            return RedirectToAction(nameof(OrderingGame));
-        }
-
-        bool alreadyUsed = await dbContext.OrderingGameAttempts.AnyAsync(a => a.QuestionId == questionId);
-        if (alreadyUsed)
-        {
-            TempData["Error"] = "That question has already been used in a previous Ordering Game.";
             return RedirectToAction(nameof(OrderingGame));
         }
 
