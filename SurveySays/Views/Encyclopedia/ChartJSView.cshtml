@@ -1,0 +1,82 @@
+@{
+    ViewData["Title"] = "Client-Side Rendering with fetch and Chart.js";
+}
+
+<article class="container mt-4 mb-5">
+    <header>
+        <h1 class="mb-4">Client-Side Rendering with <code>fetch</code> and Chart.js</h1>
+        <p class="lead">
+            Instead of reloading the whole page on every click, JavaScript can request JSON from
+            an API in the background and update interactive charts directly in the browser.
+        </p>
+    </header>
+
+    <section class="mb-4">
+        <h2>Why Avoid Full-Page Reloads?</h2>
+        <p>
+            Traditional form submissions force the server to rebuild and resend the entire HTML
+            page for every filter change. With <strong>client-side rendering</strong>, the browser
+            loads an empty HTML shell once, tracks the user's selections in JavaScript variables,
+            and updates only the charts that changed.
+        </p>
+    </section>
+
+    <section class="mb-4">
+        <h2>Asynchronous Requests with <code>fetch</code>, <code>async</code>, and <code>await</code></h2>
+        <p>
+            Because JavaScript runs on a single UI thread, network calls use <code>fetch()</code>
+            with <code>async</code>/<code>await</code> so the browser stays responsive while waiting
+            for data. Always check <code>response.ok</code> to catch HTTP errors and use
+            <code>try / catch / finally</code> to toggle loading spinners cleanly.
+        </p>
+    </section>
+
+    <section class="mb-4">
+        <h2>Updating Chart.js from API Data</h2>
+        <p>
+            <strong>Chart.js</strong> draws inside an HTML <code>&lt;canvas&gt;</code> element using
+            <code>labels</code> and numeric <code>datasets</code>. Calling <code>chart.update()</code>
+            animates new values smoothly without recreating the canvas.
+        </p>
+        <pre><code>const state = { groupBy: "country", country: "France" };
+
+async function loadChart() {
+    const params = new URLSearchParams(state);
+    const response = await fetch(`/api/v1/demographic-explorer/demographics?${params}`);
+
+    if (!response.ok) throw new Error("Failed to load data");
+
+    const data = await response.json();
+    myChart.data.labels = data.buckets.map(b =&gt; b.label);
+    myChart.data.datasets[0].data = data.buckets.map(b =&gt; b.count ?? 0);
+    myChart.update();
+}</code></pre>
+    </section>
+
+    <section class="mb-4">
+        <h2>How This Relates to SurveySays</h2>
+        <p>
+            On the Demographic Insights page, an isolated JavaScript file fetches the initial
+            demographic breakdown on load, tracks drill-down filters in browser state, and updates
+            the survey-answer chart whenever the admin clicks a demographic group.
+        </p>
+    </section>
+
+    <section class="mb-4">
+        <h2>Further Reading</h2>
+        <ul>
+            <li>
+                <a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+                   target="_blank" rel="noopener noreferrer">
+                    MDN: Using the Fetch API
+                </a>
+            </li>
+            <li>
+                <a href="https://www.chartjs.org/docs/latest/"
+                   target="_blank" rel="noopener noreferrer">
+                    Chart.js Official Documentation
+                </a>
+            </li>
+        </ul>
+    </section>
+</article>

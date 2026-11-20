@@ -1,0 +1,105 @@
+@{
+    ViewData["Title"] = "Creating a JSON API Server in ASP.NET Core";
+}
+
+<article class="container mt-4 mb-5">
+    <header>
+        <h1 class="mb-4">Creating a JSON API Server in ASP.NET Core</h1>
+        <p class="lead">
+            Unlike standard MVC controllers that return full HTML views, Web API controllers
+            return lightweight JSON data so the browser can update parts of a page without
+            reloading.
+        </p>
+    </header>
+
+    <section class="mb-4">
+        <h2>MVC Controllers vs. API Controllers</h2>
+        <ul>
+            <li>
+                <strong>MVC Controllers (<code>Controller</code>):</strong> Return rendered Razor
+                HTML pages (<code>return View();</code>).
+            </li>
+            <li>
+                <strong>API Controllers (<code>ControllerBase</code>):</strong> Return HTTP status
+                codes and JSON payloads (<code>return Ok(dto);</code>) with no HTML.
+            </li>
+        </ul>
+        <p>
+            Separating the view from the data endpoint keeps the backend focused on querying and
+            protecting data while JavaScript handles how it is displayed.
+        </p>
+    </section>
+
+    <section class="mb-4">
+        <h2>Routing, Versioning, and DTOs</h2>
+        <p>
+            API endpoints use attribute routing (<code>[Route("api/v1/...")]</code>), enabled by
+            <code>app.MapControllers();</code> in <code>Program.cs</code>. Including <code>v1</code>
+            in the URL lets future breaking changes ship under <code>v2</code> without breaking
+            existing clients.
+        </p>
+        <p>
+            Instead of returning raw EF Core entities, APIs map results into read-only
+            <strong>Data Transfer Objects (DTOs)</strong> so sensitive database columns are never
+            exposed. ASP.NET Core automatically serializes C# properties into camelCase JSON.
+        </p>
+        <pre><code>public record ChartBucketDto(string Label, int? Count, bool IsSuppressed);
+
+[ApiController]
+[Route("api/v1/demographic-explorer")]
+[Authorize(Roles = "Admin")]
+public class DemographicExplorerController : ControllerBase
+{
+    [HttpGet("demographics")]
+    public async Task&lt;ActionResult&lt;List&lt;ChartBucketDto&gt;&gt;&gt; GetDemographics([FromQuery] string groupBy)
+    {
+        if (string.IsNullOrWhiteSpace(groupBy))
+            return BadRequest(new { error = "groupBy is required." });
+
+        // Query database, enforce small-group privacy on the server, and return JSON
+        return Ok(buckets);
+    }
+}</code></pre>
+    </section>
+
+    <section class="mb-4">
+        <h2>Security and HTTP Status Codes</h2>
+        <p>
+            Authorization and privacy rules must be enforced in the C# API controller—not just in
+            JavaScript—because anyone can inspect raw API responses in browser DevTools.
+        </p>
+        <ul>
+            <li><code>200 OK</code>: Valid JSON payload returned.</li>
+            <li><code>400 Bad Request</code>: Invalid query parameter or filter value.</li>
+            <li><code>401 / 403</code>: Caller is not logged in or is not an Admin.</li>
+            <li><code>404 Not Found</code>: Requested question ID does not exist or is not approved.</li>
+        </ul>
+    </section>
+
+    <section class="mb-4">
+        <h2>How This Relates to SurveySays</h2>
+        <p>
+            In SurveySays, the Demographic Insights API aggregates user counts and survey responses
+            in PostgreSQL, hides groups smaller than a minimum threshold for privacy, and serves
+            clean JSON to the admin dashboard.
+        </p>
+    </section>
+
+    <section class="mb-4">
+        <h2>Further Reading</h2>
+        <ul>
+            <li>
+                <a href="https://learn.microsoft.com/en-us/aspnet/core/web-api/"
+                   target="_blank" rel="noopener noreferrer">
+                    Microsoft Learn: Create web APIs with ASP.NET Core
+                </a>
+            </li>
+            <li>
+                <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Status"
+                   target="_blank" rel="noopener noreferrer">
+                    MDN: HTTP Response Status Codes
+                </a>
+            </li>
+        </ul>
+    </section>
+</article>

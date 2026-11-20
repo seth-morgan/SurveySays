@@ -48,6 +48,16 @@ public class EncyclopediaController : Controller
         return View();
     }
 
+    public IActionResult CreatingAPI()
+    {
+        return View();
+    }
+
+    public IActionResult ChartJSView()
+    {
+        return View();
+    }
+
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {
