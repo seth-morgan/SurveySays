@@ -1,0 +1,167 @@
+@using SurveySays.Models.ViewModels
+@{
+    ViewData["Title"] = "Demographic Insights";
+}
+
+<div class="container">
+    <h1>Demographic Insights</h1>
+
+    <p>Explore survey demographics and responses using filters and charts.</p>
+
+    <hr />
+
+    <h2>Demographic Filters</h2>
+
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3">
+            <label for="countryFilter" class="form-label">Country</label>
+            <select id="countryFilter" class="form-select">
+                <option value="">All Countries</option>
+            </select>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label for="ageFilter" class="form-label">Age Range</label>
+            <select id="ageFilter" class="form-select">
+                <option value="">All Ages</option>
+                <option value="Under18">Under 18</option>
+                <option value="Age18To24">18–24</option>
+                <option value="Age25To34">25–34</option>
+                <option value="Age35To44">35–44</option>
+                <option value="Age45Plus">45+</option>
+            </select>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label for="educationFilter" class="form-label">Education</label>
+            <select id="educationFilter" class="form-select">
+                <option value="">All Education Levels</option>
+                @foreach (var item in Html.GetEnumSelectList<EducationLevel>())
+                {
+                    <option value="@item.Value">@item.Text</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label for="genderFilter" class="form-label">Gender</label>
+            <select id="genderFilter" class="form-select">
+                <option value="">All Genders</option>
+                @foreach (var item in Html.GetEnumSelectList<Gender>())
+                {
+                    <option value="@item.Value">@item.Text</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label for="hairColorFilter" class="form-label">Hair Color</label>
+            <select id="hairColorFilter" class="form-select">
+                <option value="">All Hair Colors</option>
+                @foreach (var item in Html.GetEnumSelectList<HairColor>())
+                {
+                    <option value="@item.Value">@item.Text</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label for="communityFilter" class="form-label">Community Type</label>
+            <select id="communityFilter" class="form-select">
+                 <option value="">All Community Types</option>
+                @foreach (var item in Html.GetEnumSelectList<CommunityType>())
+                {
+                    <option value="@item.Value">@item.Text</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label for="studentFilter" class="form-label">Student Status</label>
+            <select id="studentFilter" class="form-select">
+                <option value="">All</option>
+                <option value="true">Student</option>
+                <option value="false">Non-Student</option>
+            </select>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label for="osFilter" class="form-label">Operating System</label>
+            <select id="osFilter" class="form-select">
+                <option value="">All Operating Systems</option>
+                @foreach (var item in Html.GetEnumSelectList<OpSystem>())
+                {
+                    <option value="@item.Value">@item.Text</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label for="gamerFilter" class="form-label">Gamer Status</label>
+            <select id="gamerFilter" class="form-select">
+                <option value="">All</option>
+                <option value="true">Gamer</option>
+                <option value="false">Non-Gamer</option>
+            </select>
+        </div>
+    </div>
+
+    <button id="applyFilters" class="btn btn-primary mb-4">
+        Apply Filters
+    </button>
+
+    <hr />
+
+    <h2>Demographic Breakdown</h2>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <label for="groupByFilter" class="form-label">Group demographics by:</label>
+            <select id="groupByFilter" class="form-select">
+                <option value="country">Country</option>
+                <option value="ageRange">Age Range</option>
+                <option value="education">Education</option>
+                <option value="hairColor">Hair Color</option>
+                <option value="gender">Gender</option>
+                <option value="communityType">Community Type</option>
+                <option value="currentStudent">Student Status</option>
+                <option value="userOS">Operating System</option>
+                <option value="gamer">Gamer Status</option>
+            </select>
+        </div>
+    </div>
+
+    <div id="demographicStatus" class="mb-3" role="status">
+        Charts will appear here once data loads.
+    </div>
+
+    <div class="card p-3 mb-4">
+        <canvas id="demographicChart"></canvas>
+    </div>
+
+    <hr />
+
+    <h2>Survey Answers</h2>
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <label for="questionFilter" class="form-label">Select a survey question:</label>
+            <select id="questionFilter" class="form-select">
+                <option value="">Choose a question</option>
+            </select>
+        </div>
+    </div>
+
+    <div id="questionStatus" class="mb-3" role="status">
+        Select a question to view its answers.
+    </div>
+
+    <div class="card p-3 mb-4">
+        <canvas id="questionChart"></canvas>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="~/js/demographic-insights.js"></script>
+}
