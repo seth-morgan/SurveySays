@@ -1,0 +1,109 @@
+@model ImportPageViewModel
+
+@{
+    ViewData["Title"] = "Read demographic JSON";
+}
+
+<div class="import-page">
+    <h1>Read demographic JSON</h1>
+    <p class="lead">Choose the supplied JSON file. Each record is matched to an Identity user by email before its demographic answers are saved.</p>
+
+    @if (TempData["StatusMessage"] is string statusMessage)
+    {
+        <div class="alert alert-success" role="status">@statusMessage</div>
+    }
+
+    <form asp-action="Import" enctype="multipart/form-data" id="importForm" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+        <div class="mb-3">
+            <label class="form-label" for="demographicFile">Demographic JSON file</label>
+            <input accept="application/json,.json" class="form-control" id="demographicFile" name="demographicFile" required type="file" />
+        </div>
+        <button class="btn btn-primary" disabled id="importButton" type="submit">
+            <span aria-hidden="true" class="spinner-border spinner-border-sm me-2" hidden id="importSpinner"></span>
+            <span id="importButtonText">Read and save data</span>
+        </button>
+        <p aria-live="polite" class="form-text mt-2" hidden id="importProgress">Reading the file and saving matched demographic records…</p>
+    </form>
+
+    @if (Model.ImportResult is not null)
+    {
+        <section aria-labelledby="import-results" class="import-results">
+            <h2 id="import-results">Import results</h2>
+            <p><strong>@Model.ImportResult.ProfilesSaved</strong> demographic profile(s) saved from <strong>@Model.ImportResult.RecordsRead</strong> record(s) read.</p>
+
+            @if (Model.ImportResult.MissedRecords.Count == 0)
+            {
+                <div class="alert alert-success" role="status">Every record was matched to an Identity user.</div>
+            }
+            else
+            {
+                <div class="alert alert-warning" role="status">
+                    <p class="mb-2"><strong>@Model.ImportResult.MissedRecords.Count record(s) could not be matched</strong> and were not saved:</p>
+                    <ul class="mb-0">
+                        @foreach (var email in Model.ImportResult.MissedRecords)
+                        {
+                            <li>@email</li>
+                        }
+                    </ul>
+                </div>
+            }
+        </section>
+    }
+
+    <section aria-labelledby="demographic-records" class="demographic-records">
+        <div class="demographic-records-heading">
+            <div>
+                <h2 id="demographic-records">Demographic records by user</h2>
+                <p class="text-body-secondary">A user can have one demographic record after their JSON entry is imported.</p>
+            </div>
+            <button class="btn btn-outline-danger" data-bs-target="#clearDemographicsModal"
+                    data-bs-toggle="modal" type="button">Clean demographic data</button>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th scope="col">User email</th>
+                        <th scope="col">Demographic records supplied</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var user in Model.Users)
+                    {
+                        <tr>
+                            <td>@user.Email</td>
+                            <td>@user.DemographicRecordsSupplied</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<div aria-describedby="clear-demographics-warning" aria-labelledby="clearDemographicsModalLabel" aria-modal="true" class="modal fade" id="clearDemographicsModal" role="dialog" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="clearDemographicsModalLabel">Clean demographic data</h2>
+                <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+            </div>
+            <div class="modal-body">
+                <p id="clear-demographics-warning">This deletes every imported demographic record. The Identity user accounts remain so you can import the demonstration file again.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline-secondary" data-bs-dismiss="modal" type="button">Cancel</button>
+                <form asp-action="ClearDemographics" method="post">
+                    <button class="btn btn-danger" type="submit">Delete demographic records</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/demographic-import.js"></script>
+}

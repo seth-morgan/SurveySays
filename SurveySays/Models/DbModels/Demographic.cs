@@ -74,4 +74,32 @@ public class Demographic
     public FamilyFinancialSituation? FamilyFinancialsGrowingUp { get; set; }
 
     public RelationshipStatus? RelationshipOrMarriageStatus { get; set; }
+
+    public void CopyValuesFrom(Demographic source)
+    {
+        BirthYear = source.BirthYear;
+        Country = source.Country;
+        HighestEducation = source.HighestEducation;
+        YourHairColor = source.YourHairColor;
+        Gender = source.Gender;
+        StateOrProvince = source.StateOrProvince;
+        CommunityType = source.CommunityType;
+        NumOfCountriesLivedIn = source.NumOfCountriesLivedIn;
+        PetPerson = source.PetPerson;
+        NumOfSiblings = source.NumOfSiblings;
+        BirthOrder = source.BirthOrder;
+        MethodOfTransport = source.MethodOfTransport;
+        CurrentStudent = source.CurrentStudent;
+        FieldOfStudy = source.FieldOfStudy;
+        HadPartTimeJob = source.HadPartTimeJob;
+        HadFullTimeJob = source.HadFullTimeJob;
+        NumberOfYearsWorked = source.NumberOfYearsWorked;
+        Retired = source.Retired;
+        UserOS = source.UserOS;
+        PrimaryPhoneType = source.PrimaryPhoneType;
+        Gamer = source.Gamer;
+        Handedness = source.Handedness;
+        FamilyFinancialsGrowingUp = source.FamilyFinancialsGrowingUp;
+        RelationshipOrMarriageStatus = source.RelationshipOrMarriageStatus;
+    }
 }
