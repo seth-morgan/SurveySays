@@ -35,10 +35,10 @@
                 <h2 class="h4 mb-3">@Model.QuestionText</h2>
                 <p class="text-muted">Use the Up and Down buttons to arrange the five categories into the order you think the class picked them. You only get one submission!</p>
 
-                <form asp-action="Submit" method="post" id="ordering-game-form">
+                <form asp-action="Submit" method="post" id="orderingGameForm">
                     <input type="hidden" name="questionId" value="@Model.QuestionId" />
 
-                    <ul id="sortable-categories" class="list-group mb-4" aria-label="Sortable answer categories">
+                    <ul id="sortableCategories" class="list-group mb-4" aria-label="Sortable answer categories">
                         @for (int i = 0; i < Model.ShuffledCategories.Count; i++)
                         {
                             var cat = Model.ShuffledCategories[i];

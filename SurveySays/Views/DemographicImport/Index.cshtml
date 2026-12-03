@@ -28,8 +28,8 @@
 
     @if (Model.ImportResult is not null)
     {
-        <section aria-labelledby="import-results" class="import-results">
-            <h2 id="import-results">Import results</h2>
+        <section aria-labelledby="importResults" class="import-results">
+            <h2 id="importResults">Import results</h2>
             <p><strong>@Model.ImportResult.ProfilesSaved</strong> demographic profile(s) saved from <strong>@Model.ImportResult.RecordsRead</strong> record(s) read.</p>
 
             @if (Model.ImportResult.MissedRecords.Count == 0)
@@ -51,10 +51,10 @@
         </section>
     }
 
-    <section aria-labelledby="demographic-records" class="demographic-records">
+    <section aria-labelledby="demographicRecords" class="demographic-records">
         <div class="demographic-records-heading">
             <div>
-                <h2 id="demographic-records">Demographic records by user</h2>
+                <h2 id="demographicRecords">Demographic records by user</h2>
                 <p class="text-body-secondary">A user can have one demographic record after their JSON entry is imported.</p>
             </div>
             <button class="btn btn-outline-danger" data-bs-target="#clearDemographicsModal"
@@ -83,7 +83,7 @@
     </section>
 </div>
 
-<div aria-describedby="clear-demographics-warning" aria-labelledby="clearDemographicsModalLabel" aria-modal="true" class="modal fade" id="clearDemographicsModal" role="dialog" tabindex="-1">
+<div aria-describedby="clearDemographicsWarning" aria-labelledby="clearDemographicsModalLabel" aria-modal="true" class="modal fade" id="clearDemographicsModal" role="dialog" tabindex="-1">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
@@ -91,7 +91,7 @@
                 <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
             </div>
             <div class="modal-body">
-                <p id="clear-demographics-warning">This deletes every imported demographic record. The Identity user accounts remain so you can import the demonstration file again.</p>
+                <p id="clearDemographicsWarning">This deletes every imported demographic record. The Identity user accounts remain so you can import the demonstration file again.</p>
             </div>
             <div class="modal-footer">
                 <button class="btn btn-outline-secondary" data-bs-dismiss="modal" type="button">Cancel</button>

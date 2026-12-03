@@ -26,24 +26,24 @@
     <ul class="nav nav-tabs mb-4" id="reviewTabs" role="tablist">
         <li class="nav-item" role="presentation">
             <button class="nav-link active" 
-                    id="categories-tab" 
+                    id="categoriesTab" 
                     data-bs-toggle="tab" 
-                    data-bs-target="#categories-pane" 
+                    data-bs-target="#categoriesPane" 
                     type="button" 
                     role="tab" 
-                    aria-controls="categories-pane" 
+                    aria-controls="categoriesPane" 
                     aria-selected="true">
                 Proposed Categories (@Model.Categories.Count)
             </button>
         </li>
         <li class="nav-item" role="presentation">
             <button class="nav-link" 
-                    id="raw-json-tab" 
+                    id="rawJsonTab" 
                     data-bs-toggle="tab" 
-                    data-bs-target="#raw-json-pane" 
+                    data-bs-target="#rawJsonPane" 
                     type="button" 
                     role="tab" 
-                    aria-controls="raw-json-pane" 
+                    aria-controls="rawJsonPane" 
                     aria-selected="false">
                 Groq Raw JSON Response
             </button>
@@ -53,7 +53,7 @@
     <!-- Tab Content -->
     <div class="tab-content mb-4" id="reviewTabsContent">
         <!-- Visual Cards Pane -->
-        <div class="tab-pane fade show active" id="categories-pane" role="tabpanel" aria-labelledby="categories-tab" tabindex="0">
+        <div class="tab-pane fade show active" id="categoriesPane" role="tabpanel" aria-labelledby="categoriesTab" tabindex="0">
             <div class="row g-3">
                 @foreach (var cat in Model.Categories)
                 {
@@ -98,7 +98,7 @@
         </div>
 
         <!-- Raw Debug JSON Pane -->
-        <div class="tab-pane fade" id="raw-json-pane" role="tabpanel" aria-labelledby="raw-json-tab" tabindex="0">
+        <div class="tab-pane fade" id="rawJsonPane" role="tabpanel" aria-labelledby="rawJsonTab" tabindex="0">
             <div class="card shadow-sm">
                 <div class="card-header bg-body-tertiary d-flex justify-content-between align-items-center">
                     <span class="fw-semibold">Raw LLM Output</span>

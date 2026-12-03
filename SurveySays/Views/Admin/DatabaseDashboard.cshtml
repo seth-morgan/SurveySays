@@ -11,8 +11,8 @@
     <div class="alert alert-success" role="status">@statusMessage</div>
 }
 
-<section aria-labelledby="users-heading">
-    <h2 id="users-heading">Current users</h2>
+<section aria-labelledby="usersHeading">
+    <h2 id="usersHeading">Current users</h2>
 
     @if (Model.Users.Count == 0)
     {
@@ -41,8 +41,8 @@
     }
 </section>
 
-<section class="mt-4" aria-labelledby="database-actions-heading">
-    <h2 id="database-actions-heading">Database actions</h2>
+<section class="mt-4" aria-labelledby="databaseActionsHeading">
+    <h2 id="databaseActionsHeading">Database actions</h2>
     <p>
         Recreating the database permanently deletes all current data and restores
         only the application roles and administrator account.

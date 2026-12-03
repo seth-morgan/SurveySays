@@ -80,18 +80,18 @@
         </div>
         <div class="card-body">
             <div class="mb-3">
-                <label for="question-filter-input" class="form-label fw-semibold">Filter Approved Questions</label>
+                <label for="questionFilterInput" class="form-label fw-semibold">Filter Approved Questions</label>
                 <input type="text"
-                       id="question-filter-input"
+                       id="questionFilterInput"
                        class="form-control"
                        placeholder="Type keywords to filter unused approved questions..."
                        autocomplete="off" />
             </div>
 
-            <form asp-action="ActivateOrderingGame" method="post" id="activate-question-form">
+            <form asp-action="ActivateOrderingGame" method="post" id="activateQuestionForm">
                 <div class="mb-3">
-                    <label for="eligible-question-select" class="form-label fw-semibold">Select Question</label>
-                    <select id="eligible-question-select" name="questionId" class="form-select" size="6" required>
+                    <label for="eligibleQuestionSelect" class="form-label fw-semibold">Select Question</label>
+                    <select id="eligibleQuestionSelect" name="questionId" class="form-select" size="6" required>
                         @for (int i = 0; i < Model.EligibleQuestions.Count; i++)
                         {
                             var q = Model.EligibleQuestions[i];
@@ -105,13 +105,13 @@
                 </div>
 
                 @* Question Review / Top 5 Preview Panel *@
-                <div id="question-preview-box" class="border rounded p-3 mb-3 bg-light d-none">
+                <div id="questionPreviewBox" class="border rounded p-3 mb-3 bg-light d-none">
                     <h3 class="h6 text-uppercase text-muted mb-2">Question Review — Top 5 Categories Preview</h3>
-                    <p id="preview-question-title" class="fw-semibold mb-2"></p>
-                    <ol id="preview-category-list" class="list-group list-group-numbered"></ol>
+                    <p id="previewQuestionTitle" class="fw-semibold mb-2"></p>
+                    <ol id="previewCategoryList" class="list-group list-group-numbered"></ol>
                 </div>
 
-                <button type="submit" id="activate-question-btn" class="btn btn-success">
+                <button type="submit" id="activateQuestionBtn" class="btn btn-success">
                     Activate Selected Question
                 </button>
             </form>

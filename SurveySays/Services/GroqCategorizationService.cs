@@ -1,6 +1,7 @@
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace SurveySays.Services;
 
@@ -84,15 +85,15 @@ public class GroqCategorizationService : IGroqCategorizationService
         Respond strictly with valid JSON.
         """;
 
-        var requestBody = new
+        var requestBody = new GroqChatRequest
         {
             model = Model,
             temperature = 0.2,
-            max_completion_tokens = 4096,
-            response_format = new
+            maxCompletionTokens = 4096,
+            responseFormat = new GroqResponseFormat
             {
                 type = "json_schema",
-                json_schema = new
+                jsonSchema = new
                 {
                     name = "categorization_proposal",
                     schema = new
@@ -195,5 +196,27 @@ public class GroqCategorizationService : IGroqCategorizationService
         {
             throw new GroqApiException($"Categorization error: {ex.Message}", responseText, ex);
         }
+    }
+
+    private sealed class GroqChatRequest
+    {
+        public string model { get; init; } = "";
+        public double temperature { get; init; }
+
+        [JsonPropertyName("max_completion_tokens")]
+        public int maxCompletionTokens { get; init; }
+
+        [JsonPropertyName("response_format")]
+        public GroqResponseFormat responseFormat { get; init; } = null!;
+
+        public object messages { get; init; } = null!;
+    }
+
+    private sealed class GroqResponseFormat
+    {
+        public string type { get; init; } = "";
+
+        [JsonPropertyName("json_schema")]
+        public object jsonSchema { get; init; } = null!;
     }
 }
