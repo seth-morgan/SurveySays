@@ -1,9 +1,9 @@
-const filterInput = document.getElementById("question-filter-input");
-const select = document.getElementById("eligible-question-select");
-const activateBtn = document.getElementById("activate-question-btn");
-const previewBox = document.getElementById("question-preview-box");
-const previewTitle = document.getElementById("preview-question-title");
-const previewList = document.getElementById("preview-category-list");
+const filterInput = document.getElementById("questionFilterInput");
+const select = document.getElementById("eligibleQuestionSelect");
+const activateBtn = document.getElementById("activateQuestionBtn");
+const previewBox = document.getElementById("questionPreviewBox");
+const previewTitle = document.getElementById("previewQuestionTitle");
+const previewList = document.getElementById("previewCategoryList");
 
 if (filterInput && select) {
     const allOptions = Array.from(select.querySelectorAll("option[value]"));

@@ -1,4 +1,4 @@
-const list = document.getElementById("sortable-categories");
+const list = document.getElementById("sortableCategories");
 
 if (list) {
     function updateRanks() {

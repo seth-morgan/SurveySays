@@ -1,4 +1,4 @@
-const API_BASE = "/api/v1/demographic-explorer";
+const apiBase = "/api/v1/demographic-explorer";
 
 let demographicChart = null;
 let questionChart = null;
@@ -79,7 +79,7 @@ async function testApi() {
     try {
         status.textContent = "Connecting to the server...";
 
-        const response = await fetch(`${API_BASE}/ping`);
+        const response = await fetch(`${apiBase}/ping`);
 
         if (!response.ok) {
             throw new Error(`Server returned status ${response.status}`);
@@ -110,7 +110,7 @@ async function loadDemographicChart() {
         addFiltersToParams(params);
 
         const response = await fetch(
-            `${API_BASE}/demographics?${params.toString()}`
+            `${apiBase}/demographics?${params.toString()}`
         );
 
         if (!response.ok) {
@@ -157,7 +157,7 @@ async function loadCountryOptions() {
     const countryFilter = document.getElementById("countryFilter");
 
     try {
-        const response = await fetch(`${API_BASE}/demographics?groupBy=country`);
+        const response = await fetch(`${apiBase}/demographics?groupBy=country`);
 
         if (!response.ok) {
             throw new Error(`Server returned status ${response.status}`);
@@ -185,7 +185,7 @@ async function loadApprovedQuestions() {
     const questionFilter = document.getElementById("questionFilter");
 
     try {
-        const response = await fetch(`${API_BASE}/approved-questions`);
+        const response = await fetch(`${apiBase}/approved-questions`);
 
         if (!response.ok) {
             throw new Error(`Server returned status ${response.status}`);
@@ -225,7 +225,7 @@ async function loadQuestionAnswers() {
         addFiltersToParams(params);
 
         const response = await fetch(
-            `${API_BASE}/question-answers?${params.toString()}`
+            `${apiBase}/question-answers?${params.toString()}`
         );
 
         if (!response.ok) {
