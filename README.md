@@ -1,64 +1,92 @@
-Project: Survey Says
+# SurveySays
 
-Authors: Seth Morgan and Kenzie Smith
+SurveySays is an ASP.NET Core MVC web app. Signed-in users write survey questions and answer approved questions. Administrators moderate questions, categorize free-form answers with Groq, and activate one question for an ordering game where players rank the top categories. The app also stores demographics, has an admin demographic explorer API, and includes a signed-in encyclopedia of short web-development pages.
 
-GitHub Usernames: seth-morgan and kenzieS1127
+Authors: Seth Morgan and Kenzie Smith.
 
-Domains: seth-orion.org (Seth Morgan) and kenzies.org (Kenzie Smith)
+## Requirements
 
-Description:
-Survey Says is a web game where the user is prompted to answer a series of questions. The answers from all users are pooled and the game will then have the user guess what the majority of players answered. 
-Users can create questions for the game, and update their own information.
-Users can respond to questions, and play a sorting game to guess the top 5 answers' order for an activated questions.
-The game is structured in a ASP.NET Core Model-View-Controller (MVC) application.
+- .NET 10 SDK. The web project targets `net10.0` (`SurveySays/SurveySays.csproj`).
+- PostgreSQL. The app uses `Npgsql.EntityFrameworkCore.PostgreSQL` and `UseNpgsql`.
+- A Google OAuth client. `Program.cs` reads `Authentication:Google:ClientId` and `Authentication:Google:ClientSecret` and throws on startup if either is missing.
 
-Building and Running:
-Clone the repository.
-Open the project in VS Code, and make sure .NET 10 SDK is installed. 
-Build and run the application using `dotnet run` in the terminal.
-Open the localhost URL provided by the application in the terminal in a web browser.
+There is one project and no solution file. There is no test project.
 
-Current Features:
-- Home Page with a brief introduction
-- About Page featuring our team's goals and each member's profile
-- Encyclopedia dropdown with informative pages about web development
-- Login features with Google autherntication
-- Admin, User roles integrated into login
-- Application is walled off for certain sections for user types
-- Database stores user data and demographics
-- Users can create questions, Admin can moderate questions. (also stored in database)
-- Style examples in Encyclopedia
-- CSS styled demographics edit page
-- Users can answer approved questions
-- AI powered categorization of responses with admin verification
-- JS powered ordering game for top five categories of a question (Admin activates 1 question at a time)
+## Configuration
 
-Work Division:
-Our work was done in pair programming completely, both in person and virtually.
+Committed `SurveySays/appsettings.json` contains logging levels and `AllowedHosts` only. Secrets are not stored there.
 
-AI usage:
-AI was used as a resource to learn how to properly use html tags to better make use of the language.
-AI was used to generate certain CSS elements
-AI was used to assist in JSON parsing, engineering prompts for AI assisted categorization.
+`Program.cs` does not load a `.env` file. Set the keys with environment variables or with `dotnet user-secrets` from this repository. `.env.example` lists the environment-variable names and placeholder values.
 
-Issues:
-There are no current issues that we know of.
+| Configuration key | Environment variable | When it is required |
+| --- | --- | --- |
+| `ConnectionStrings:DefaultConnection` | `ConnectionStrings__DefaultConnection` | Startup. The Npgsql connection string. |
+| `Authentication:Google:ClientId` | `Authentication__Google__ClientId` | Startup. |
+| `Authentication:Google:ClientSecret` | `Authentication__Google__ClientSecret` | Startup. |
+| `Groq:ApiKey` | `Groq__ApiKey` | Only when an admin runs AI categorization. |
 
-Explanations
-Program.cs:
-    The function of Program.cs is to configure and start our dotnet application. It configures the HTTP request pipeline, routing, and starts the application.
+User-secret examples (values are placeholders):
 
-The Controllers directory:
-    The Controllers directory holds all the controller files for the project. Ours only holds the HomeController right now, which handles switching between pages.
+```bash
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=surveysays;Username=postgres;Password=YOUR_PASSWORD" --project SurveySays/SurveySays.csproj
+dotnet user-secrets set "Authentication:Google:ClientId" "YOUR_GOOGLE_CLIENT_ID" --project SurveySays/SurveySays.csproj
+dotnet user-secrets set "Authentication:Google:ClientSecret" "YOUR_GOOGLE_CLIENT_SECRET" --project SurveySays/SurveySays.csproj
+dotnet user-secrets set "Groq:ApiKey" "YOUR_GROQ_API_KEY" --project SurveySays/SurveySays.csproj
+```
 
-The Views directory:
-    The Views directory is where each page's html is stored. The Views directory only holds view involved files. These files directly create what the user sees when they launch the website.
+The `https` launch profile in `SurveySays/Properties/launchSettings.json` listens on `https://localhost:7070`. For that URL, the Google client's authorized redirect URI is `https://localhost:7070/signin-google`.
 
-Views/Shared content:
-    Our view files are mainly split up among each page. Each page has a cshtml file which holds the main section of the page's display. They also declare a Title which _Layout.cshtml uses for the browser tab. This file covers what is shared between each page. This ensures all pages have the same navbar, footer, and the `<main>` region.
+Do not commit `.env` or `appsettings.*.json` files that hold secrets. `appsettings.json` and an optional `appsettings.Example.json` are the exceptions in `.gitignore`.
 
-The Models directory:
-    The Models directory is where all model files are held. There is currently only a file which holds information which the error page can use.
+## Run
 
-wwwroot:
-    The wwwroot folder is where all local files which the browser can access are held. Images, Javascript, CSS, and favicons are stored here. This allows images or style components to be used directly by pages and sent to the browser.
+PostgreSQL has to be running. The login in the connection string needs permission to create the application database. On startup, `DbInitializerAndSeeder.SeedAsync` calls `Database.MigrateAsync()`, so existing migrations in `SurveySays/Migrations` are applied before the process listens. Those migrations are `InitialSchema` and `AddOrderingGame`.
+
+```bash
+dotnet run --project SurveySays/SurveySays.csproj --launch-profile https
+```
+
+Then open `https://localhost:7070`.
+
+Startup also creates the `Admin` and `User` roles if they are missing, and seeds accounts from `SurveySays/Data/StartupSeeding.json` when those emails are not already present. The seeder password in `DbInitializerAndSeeder` is `xyzzy123`. The seeded administrator email is `admin@surveysays.org`. Questions and responses from that file are inserted only when the corresponding tables are empty.
+
+Password rules set in `Program.cs`: at least 8 characters, at least one digit, and no requirement for uppercase, lowercase, or a non-alphanumeric character.
+
+Identity provides email/password accounts and Google sign-in. In Development, OpenAPI is at `/openapi/v1.json` and Swagger UI is enabled for that document (`Charting API v1`).
+
+## Verify
+
+Build the project:
+
+```bash
+dotnet build SurveySays/SurveySays.csproj --configuration Release
+```
+
+That is the check in `.github/workflows/ci.yml`. `dotnet test` is not part of CI because the repository has no test project. The build does not need PostgreSQL or the secret values above. Running the app does.
+
+## Layout
+
+- `SurveySays/Controllers` — MVC controllers. Conventional route `{controller=Home}/{action=Index}/{id?}`.
+- `SurveySays/Api` — `DemographicExplorerController`, route `api/v1/demographic-explorer`, admin only.
+- `SurveySays/Views` — Razor views. `Views/Shared/_Layout.cshtml` is the shared navbar, footer, and main region.
+- `SurveySays/Models/DbModels` — EF entities. `SurveySays/Models/ViewModels` — page models.
+- `SurveySays/Data` — `ApplicationDbContext`, `ApplicationUser`, `DbInitializerAndSeeder`, and `StartupSeeding.json`.
+- `SurveySays/Services` — `IGroqCategorizationService` / `GroqCategorizationService`.
+- `SurveySays/Mappings` — demographic and question mapping helpers.
+- `SurveySays/Areas/Identity` — scaffolded ASP.NET Core Identity UI.
+- `SurveySays/Migrations` — EF Core migrations. Edit schema by adding a migration, not by changing these files in place.
+- `SurveySays/wwwroot` — static CSS, JavaScript, and vendored Bootstrap and jQuery.
+
+## What the running app includes
+
+- Home, About, and Privacy are anonymous. Other app pages require a signed-in user.
+- Users in the `User` or `Admin` role can create and edit their questions and submit responses to approved questions.
+- Admins moderate questions, run Groq categorization and confirm the proposed categories, choose the single active ordering-game question, open the database dashboard (including a database recreate action), import demographics, and view demographic insights.
+- The ordering game and its leaderboard are available to `User` and `Admin`.
+- Signed-in users can edit their own demographic record. Admins can open another user's record.
+- The encyclopedia is a set of signed-in teaching pages (forms, request flow, auth, CSS, migrations, JavaScript, APIs, and Chart.js). The CSS page links to the Spin and Spell unstyled, styled, and responsive examples.
+- The admin demographic explorer API returns grouped demographic and answer data and omits groups smaller than 5.
+
+## License
+
+MIT. See `LICENSE`. Copyright (c) 2026 Seth Morgan.

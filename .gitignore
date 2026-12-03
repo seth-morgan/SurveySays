@@ -5,6 +5,17 @@
 
 # dotenv files
 .env
+.env.*
+!.env.example
+
+# Local ASP.NET Core configuration. appsettings.json (logging and AllowedHosts only)
+# stays tracked. appsettings.Example.json may be committed as a placeholder template.
+# Other appsettings.*.json files are local and may hold connection strings or keys.
+# A file that is already tracked, such as SurveySays/appsettings.Development.json,
+# stays tracked until it is removed from the index.
+appsettings.*.json
+!appsettings.json
+!appsettings.Example.json
 
 # User-specific files
 *.rsuser

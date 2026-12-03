@@ -1,0 +1,37 @@
+---
+description: SurveySays layout, naming, and existing behavior to leave in place
+alwaysApply: true
+---
+
+# SurveySays polish
+
+Single ASP.NET Core MVC project: `SurveySays/SurveySays.csproj`, `TargetFramework` `net10.0`, nullable enabled, implicit usings enabled. There is no solution file and no test project. Do not add either unless the task asks for it.
+
+## Where code goes
+
+- MVC controllers live in `SurveySays/Controllers` (`SurveySays.Controllers`). Views live in `SurveySays/Views/{ControllerName}/`. Shared chrome is `Views/Shared/_Layout.cshtml`. `_ViewStart.cshtml` sets that layout. Scoped CSS stays beside its view as `*.cshtml.css`. Site CSS is `wwwroot/css/site.css`.
+- `wwwroot/lib` is the vendored Bootstrap, jQuery, and validation scripts referenced by the layout. Do not swap that set.
+- JSON API controllers live in `SurveySays/Api` (`SurveySays.Api`) with attribute routes. The only API is `DemographicExplorerController` at `api/v1/demographic-explorer`. Its DTOs stay in that folder.
+- Persistence types live in `SurveySays/Models/DbModels` (`SurveySays.Models.DbModels`). Page models live in `SurveySays/Models/ViewModels` and use a `ViewModel` suffix. Mapping helpers live in `SurveySays/Mappings`.
+- `SurveySays/Models/DbModels/Question.cs` (including `QuestionType`, `QuestionStatus`, and `RejectionReason`) and `SurveySays/Models/ViewModels/DemographicViewModel.cs` (including its enums) are in the global namespace. `ErrorViewModel` is `SurveySays.Models`, not `SurveySays.Models.ViewModels`. Leave those namespaces as they are unless the task is to move them.
+- Identity UI is the scaffold under `SurveySays/Areas/Identity`. Those pages use block-scoped namespaces. App code added later uses file-scoped namespaces. Match the file you are editing. Do not reformat the Identity scaffold.
+- Field names differ by controller (`_context`, `context`, `dbContext`). `DemographicImportController` is the one that uses a primary constructor. Match the file. Do not rename fields across the project.
+- Indentation is mixed, including tabs in `SpinAndSpellController`. Match the surrounding file.
+
+## Behavior that is already decided
+
+- `Program.cs` registers MVC, Razor Pages, OpenAPI, a memory cache, `IGroqCategorizationService` via `AddHttpClient`, and Npgsql through `GetConnectionString("DefaultConnection")`.
+- Google authentication is required at startup. Missing `Authentication:Google:ClientId` or `Authentication:Google:ClientSecret` throws. Do not make Google optional unless asked.
+- `Groq:ApiKey` is read only when categorization runs. The model id is the private const on `GroqCategorizationService`. Do not add a second AI client.
+- OpenAPI and Swagger UI are mapped only when the environment is Development. The Swagger document title is `Charting API v1` and the endpoint is `/openapi/v1.json`.
+- Password rules in `Program.cs`: length 8, one unique character, a digit required, and uppercase, lowercase, and non-alphanumeric not required.
+- Role names are the strings `Admin` and `User`, created by `DbInitializerAndSeeder`. Questions require `User` or `Admin`. Admin pages and the demographic explorer API require `Admin`. Home `Index`, `About`, and `Privacy` are `[AllowAnonymous]`. Encyclopedia, demographics, responses, ordering game, and Spin and Spell require an authenticated user.
+- `ApplicationDbContext` extends `IdentityDbContext<ApplicationUser>`. `ApplicationUser` adds no properties. Timestamps on questions are UTC (`CreatedAtUtc`, `UpdatedAtUtc`, `ReviewedAtUtc`).
+- Startup always calls `DbInitializerAndSeeder.SeedAsync`, which runs `Database.MigrateAsync()`, ensures the two roles, and seeds from `SurveySays/Data/StartupSeeding.json` (users, and questions or responses only when those tables are empty). The csproj copies that file to the output. Do not rename it. `RecreateAndSeedAsync` deletes the database and is only invoked from the admin recreate action.
+- Schema changes belong in a new EF Core migration. Do not hand-edit `SurveySays/Migrations` or `ApplicationDbContextModelSnapshot.cs`.
+- `DemographicExplorerController` keeps groups smaller than `MinGroupSize` (5) out of results. Leave that threshold unless the task changes it.
+- One approved question is active for the ordering game at a time (`Question.IsOrderingGameActive`).
+
+## Configuration and secrets
+
+Committed `SurveySays/appsettings.json` has logging levels and `AllowedHosts` only. Connection strings, the Google client, and the Groq key belong in user secrets or environment variables, not in source. Do not copy machine-specific paths into the repo.
