@@ -15,19 +15,19 @@ a.navbar-brand:focus {
 }
 
 a {
-  color: #0077cc;
+  color: light-dark(#2563eb, #93c5fd);
 }
 
 .btn-primary {
   color: #fff;
-  background-color: #1b6ec2;
-  border-color: #1861ac;
+  background-color: #2563eb;
+  border-color: #1d4ed8;
 }
 
 .nav-pills .nav-link.active, .nav-pills .show > .nav-link {
   color: #fff;
-  background-color: #1b6ec2;
-  border-color: #1861ac;
+  background-color: #2563eb;
+  border-color: #1d4ed8;
 }
 
 .border-top {

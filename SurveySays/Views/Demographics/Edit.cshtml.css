@@ -1,27 +1,3 @@
-.container::before {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: -1;
-  pointer-events: none;
-
-  /* Dynamically toggle between the dark and light arch vector graphics */
-  background-image: light-dark(
-    url('/images/bg-curved-light.svg'),
-    url('/images/bg-curved-dark.svg')
-  );
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center bottom;
-  background-attachment: fixed;
-
-  /* Keep contrast balanced so cards and text remain easy to scan */
-  opacity: light-dark(0.7, 0.9);
-}
-
 h1 {
   color: light-dark(#0f172a, #f1f5f9);
   font-weight: 700;
