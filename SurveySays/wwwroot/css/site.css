@@ -1,64 +1,15 @@
 :root {
+  /* Enables browser light-dark support */
   color-scheme: light dark;
 
+  /* Basic high-contrast tokens */
   --bg-color: light-dark(#ffffff, #1e1e1e);
   --text-color: light-dark(#111111, #f5f5f5);
-  --muted-text: light-dark(#5c6570, #b7bdc7);
-  --faint-text: light-dark(#6c757d, #9aa3af);
-  --border-color: light-dark(#d5dbe3, #3d4450);
-  --surface: light-dark(#ffffff, #262b33);
-  --surface-muted: light-dark(#f4f7fb, #313844);
-  --accent: #1b6ec2;
-  --accent-hover: #165a9e;
-  --accent-border: #1861ac;
-  --accent-ring: rgba(27, 110, 194, 0.35);
-  --link-color: light-dark(#1b6ec2, #9ec5fe);
-  --link-hover: light-dark(#145293, #cfe2ff);
-  --hover-bg: light-dark(rgba(27, 110, 194, 0.08), rgba(255, 255, 255, 0.08));
-  --shadow: light-dark(0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(0, 0, 0, 0.45));
-
-  --bs-primary: var(--accent);
-  --bs-primary-rgb: 27, 110, 194;
-  --bs-body-color: var(--text-color);
-  --bs-body-bg: var(--bg-color);
-  --bs-emphasis-color: var(--text-color);
-  --bs-secondary-color: var(--muted-text);
-  --bs-tertiary-color: var(--faint-text);
-  --bs-secondary-bg: var(--surface-muted);
-  --bs-tertiary-bg: var(--surface-muted);
-  --bs-link-color: var(--link-color);
-  --bs-link-hover-color: var(--link-hover);
-  --bs-border-color: var(--border-color);
-  --bs-border-color-translucent: var(--border-color);
-  --bs-border-radius: 0.5rem;
-  --bs-focus-ring-color: var(--accent-ring);
-  --bs-nav-pills-link-active-bg: var(--accent);
-  --bs-nav-pills-link-active-color: #fff;
-
-  --bs-primary-text-emphasis: light-dark(#052c65, #9ec5fe);
-  --bs-secondary-text-emphasis: light-dark(#2b2f32, #c5cad0);
-  --bs-success-text-emphasis: light-dark(#0a3622, #75b798);
-  --bs-info-text-emphasis: light-dark(#055160, #6edff6);
-  --bs-warning-text-emphasis: light-dark(#664d03, #ffda6a);
-  --bs-danger-text-emphasis: light-dark(#58151c, #ea868f);
-  --bs-primary-bg-subtle: light-dark(#e7f1fb, #0d2744);
-  --bs-secondary-bg-subtle: light-dark(#e2e3e5, #161719);
-  --bs-success-bg-subtle: light-dark(#d1e7dd, #051b11);
-  --bs-info-bg-subtle: light-dark(#cff4fc, #032830);
-  --bs-warning-bg-subtle: light-dark(#fff3cd, #332701);
-  --bs-danger-bg-subtle: light-dark(#f8d7da, #2c0b0e);
-  --bs-primary-border-subtle: light-dark(#9ec5fe, #084298);
-  --bs-secondary-border-subtle: light-dark(#c4c8cb, #41464b);
-  --bs-success-border-subtle: light-dark(#a3cfbb, #0f5132);
-  --bs-info-border-subtle: light-dark(#9eeaf9, #087990);
-  --bs-warning-border-subtle: light-dark(#ffe69c, #997404);
-  --bs-danger-border-subtle: light-dark(#f1aeb5, #842029);
+  --border-color: light-dark(#cccccc, #444444);
 }
 
 html {
   font-size: 14px;
-  position: relative;
-  min-height: 100%;
 }
 
 @media (min-width: 768px) {
@@ -67,272 +18,33 @@ html {
   }
 }
 
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
 body {
   margin-bottom: 60px;
   background-color: var(--bg-color);
   color: var(--text-color);
 }
 
-a {
-  color: var(--link-color);
-}
-
-a:hover {
-  color: var(--link-hover);
-}
-
-#game-shell a {
-  color: inherit;
-}
-
-.btn:focus,
-.btn:active:focus,
-.btn-link.nav-link:focus,
-.form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem var(--bg-color), 0 0 0 0.25rem var(--accent);
-}
-
-.form-floating > .form-control-plaintext::placeholder,
-.form-floating > .form-control::placeholder {
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
   color: var(--bs-secondary-color);
   text-align: end;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder,
-.form-floating > .form-control:focus::placeholder {
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
 
-/* Header, menus, and footer */
+/* Demographics edit look, shared by every page except Spin and Spell. */
 
-.navbar {
-  --bs-navbar-color: var(--text-color);
-  --bs-navbar-hover-color: var(--text-color);
-  --bs-navbar-active-color: var(--text-color);
-  --bs-navbar-brand-color: var(--text-color);
-  --bs-navbar-brand-hover-color: var(--text-color);
-  --bs-navbar-toggler-border-color: var(--border-color);
-  background-color: var(--bg-color);
-}
-
-.navbar-toggler-icon {
-  filter: light-dark(none, invert(1));
-}
-
-.navbar-brand {
-  white-space: normal;
-  text-align: center;
-  word-break: break-all;
-  --bs-btn-color: var(--text-color);
-  --bs-btn-hover-color: var(--text-color);
-  --bs-btn-active-color: var(--text-color);
-  color: var(--text-color);
-}
-
-.navbar .nav-link,
-.navbar .nav-link.text-dark,
-.navbar .btn-link.text-dark {
-  color: var(--text-color) !important;
-}
-
-.navbar .nav-link:hover,
-.navbar .nav-link:focus,
-.navbar-brand:hover,
-.navbar-brand:focus {
-  color: var(--text-color) !important;
-  opacity: 0.8;
-}
-
-.box-shadow {
-  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.05);
-}
-
-.dropdown-menu {
-  --bs-dropdown-bg: var(--surface);
-  --bs-dropdown-color: var(--text-color);
-  --bs-dropdown-border-color: var(--border-color);
-  --bs-dropdown-link-color: var(--text-color);
-  --bs-dropdown-link-hover-color: var(--text-color);
-  --bs-dropdown-link-hover-bg: var(--hover-bg);
-  --bs-dropdown-link-active-color: #fff;
-  --bs-dropdown-link-active-bg: var(--accent);
-}
-
-.dropdown-menu .dropdown-item,
-.dropdown-menu .nav-link {
-  color: var(--text-color);
-}
-
-.dropdown-menu .nav-link {
-  padding: 0.25rem 1rem;
-  border-radius: var(--bs-dropdown-item-border-radius, 0);
-}
-
-.dropdown-menu .dropdown-item:hover,
-.dropdown-menu .dropdown-item:focus,
-.dropdown-menu .nav-link:hover,
-.dropdown-menu .nav-link:focus {
-  color: var(--text-color) !important;
-  background-color: var(--hover-bg);
-  opacity: 1;
-}
-
-.footer {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  white-space: nowrap;
-  line-height: 60px;
-  background-color: var(--bg-color);
-}
-
-button.accept-policy {
-  font-size: 1rem;
-  line-height: inherit;
-}
-
-/* Controls */
-
-.btn-primary {
-  --bs-btn-color: #fff;
-  --bs-btn-bg: var(--accent);
-  --bs-btn-border-color: var(--accent-border);
-  --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: var(--accent-hover);
-  --bs-btn-hover-border-color: var(--accent-hover);
-  --bs-btn-focus-shadow-rgb: 27, 110, 194;
-  --bs-btn-active-color: #fff;
-  --bs-btn-active-bg: var(--accent-hover);
-  --bs-btn-active-border-color: var(--accent-hover);
-  --bs-btn-disabled-color: #fff;
-  --bs-btn-disabled-bg: var(--accent);
-  --bs-btn-disabled-border-color: var(--accent-border);
-  font-weight: 600;
-}
-
-.btn-outline-primary {
-  --bs-btn-color: var(--link-color);
-  --bs-btn-border-color: var(--accent);
-  --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: var(--accent);
-  --bs-btn-hover-border-color: var(--accent-border);
-  --bs-btn-active-color: #fff;
-  --bs-btn-active-bg: var(--accent-hover);
-  --bs-btn-active-border-color: var(--accent-hover);
-  --bs-btn-disabled-color: var(--link-color);
-  --bs-btn-disabled-border-color: var(--accent);
-  --bs-btn-focus-shadow-rgb: 27, 110, 194;
-}
-
-.btn-outline-secondary {
-  --bs-btn-color: var(--text-color);
-  --bs-btn-border-color: var(--border-color);
-  --bs-btn-hover-color: var(--text-color);
-  --bs-btn-hover-bg: var(--hover-bg);
-  --bs-btn-hover-border-color: var(--border-color);
-  --bs-btn-active-color: var(--text-color);
-  --bs-btn-active-bg: var(--hover-bg);
-  --bs-btn-active-border-color: var(--border-color);
-  --bs-btn-disabled-color: var(--muted-text);
-  --bs-btn-disabled-border-color: var(--border-color);
-  --bs-btn-focus-shadow-rgb: 92, 101, 112;
-}
-
-.nav-pills .nav-link.active,
-.nav-pills .show > .nav-link {
-  color: #fff;
-  background-color: var(--accent);
-  border-color: var(--accent-border);
-}
-
-.form-label {
-  font-weight: 600;
-}
-
-.form-control,
-.form-select {
-  background-color: var(--surface);
-  color: var(--text-color);
-  border-color: var(--border-color);
-}
-
-.form-control:focus,
-.form-select:focus {
-  background-color: var(--surface);
-  border-color: var(--accent);
-  color: var(--text-color);
-  box-shadow: 0 0 0 0.1rem var(--bg-color), 0 0 0 0.25rem var(--accent);
-}
-
-.form-select option {
-  background-color: var(--surface);
-  color: var(--text-color);
-}
-
-.btn-close {
-  filter: light-dark(none, invert(1));
-}
-
-/* Surfaces */
-
-.card {
-  --bs-card-bg: var(--surface);
-  --bs-card-color: var(--text-color);
-  --bs-card-border-color: var(--border-color);
-  --bs-card-cap-bg: var(--surface-muted);
-  --bs-card-cap-color: var(--text-color);
-  --bs-card-border-radius: 0.75rem;
-  --bs-card-inner-border-radius: calc(0.75rem - var(--bs-border-width));
-  box-shadow: var(--shadow);
-}
-
-.table {
-  --bs-table-color: var(--text-color);
-  --bs-table-bg: var(--bg-color);
-  --bs-table-border-color: var(--border-color);
-  --bs-table-striped-color: var(--text-color);
-  --bs-table-striped-bg: var(--surface-muted);
-  --bs-table-hover-color: var(--text-color);
-  --bs-table-hover-bg: var(--hover-bg);
-}
-
-.modal-content {
-  background-color: var(--surface);
-  color: var(--text-color);
-  border-color: var(--border-color);
-}
-
-/* Demographic import */
-
-.import-page {
-  margin: 2rem auto;
-  max-width: 46rem;
-}
-
-.import-results,
-.demographic-records {
-  border-top: 1px solid var(--border-color);
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-}
-
-.demographic-records-heading {
-  align-items: start;
-  display: flex;
-  gap: 1rem;
-  justify-content: space-between;
-}
-
-@media (max-width: 575.98px) {
-  .demographic-records-heading {
-    align-items: stretch;
-    flex-direction: column;
-  }
-}
-
-/* Demographics edit keeps its page background. Shared controls cover the rest. */
-
-.demographics-edit::before {
+body:not(:has(#game-shell)) .site-canvas::before {
   content: "";
   position: fixed;
   top: 0;
@@ -350,4 +62,148 @@ button.accept-policy {
   background-position: center bottom;
   background-attachment: fixed;
   opacity: light-dark(0.7, 0.9);
+}
+
+body:not(:has(#game-shell)) h1 {
+  color: light-dark(#0f172a, #f1f5f9);
+  font-weight: 700;
+}
+
+body:not(:has(#game-shell)) .alert-info {
+  background-color: light-dark(#e0f2fe, #1e293b) !important;
+  border: 1px solid light-dark(#bae6fd, #334155) !important;
+  color: light-dark(#0369a1, #93c5fd) !important;
+  border-radius: 0.75rem;
+}
+
+body:not(:has(#game-shell)) .alert-info a.alert-link {
+  color: light-dark(#0284c7, #bfdbfe) !important;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+body:not(:has(#game-shell)) .card {
+  background-color: light-dark(#f0f7ff, #0f172a);
+  border-color: light-dark(#bfdbfe, #334155);
+  border-radius: 0.85rem;
+  box-shadow: light-dark(0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 8px 16px -2px rgba(0, 0, 0, 0.4));
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+body:not(:has(#game-shell)) .card:hover {
+  transform: translateY(-2px);
+  box-shadow: light-dark(0 8px 14px -2px rgba(0, 0, 0, 0.08), 0 16px 24px -4px rgba(0, 0, 0, 0.5));
+}
+
+body:not(:has(#game-shell)) .card-header {
+  border-top-left-radius: 0.85rem;
+  border-top-right-radius: 0.85rem;
+  padding: 0.85rem 1.25rem;
+}
+
+body:not(:has(#game-shell)) .card-header:not([class*="bg-"]) {
+  background-color: light-dark(#dbeafe, #1e293b);
+  border-bottom: 1px solid light-dark(#bfdbfe, #334155);
+  border-left: 5px solid #3b82f6;
+}
+
+body:not(:has(#game-shell)) .card-header h2 {
+  color: light-dark(#1e3a8a, #f8fafc);
+  font-weight: 600;
+}
+
+body:not(:has(#game-shell)) .card-text {
+  color: light-dark(#475569, #cbd5e1);
+  font-size: 0.95rem;
+}
+
+body:not(:has(#game-shell)) .form-label {
+  color: light-dark(#1e293b, #f8fafc);
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 0.35rem;
+}
+
+body:not(:has(#game-shell)) .form-floating .form-label {
+  display: block;
+  margin-bottom: 0;
+  font-weight: 400;
+}
+
+body:not(:has(#game-shell)) .form-control,
+body:not(:has(#game-shell)) .form-select {
+  background-color: light-dark(#ffffff, #1e293b) !important;
+  color: light-dark(#0f172a, #f8fafc) !important;
+  border: 1px solid light-dark(#93c5fd, #475569) !important;
+  border-radius: 0.5rem;
+}
+
+body:not(:has(#game-shell)) :not(.form-floating) > .form-control,
+body:not(:has(#game-shell)) :not(.form-floating) > .form-select {
+  padding: 0.6rem 0.85rem;
+}
+
+body:not(:has(#game-shell)) .form-select option {
+  background-color: light-dark(#ffffff, #0f172a);
+  color: light-dark(#0f172a, #f8fafc);
+}
+
+body:not(:has(#game-shell)) .form-control:focus,
+body:not(:has(#game-shell)) .form-select:focus {
+  background-color: light-dark(#ffffff, #1e293b) !important;
+  color: light-dark(#0f172a, #ffffff) !important;
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 0.25rem rgba(59, 130, 246, 0.35) !important;
+}
+
+body:not(:has(#game-shell)) .badge {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.72rem;
+}
+
+body:not(:has(#game-shell)) .btn-primary {
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: #2563eb;
+  --bs-btn-border-color: #1d4ed8;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #1d4ed8;
+  --bs-btn-hover-border-color: #1e40af;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #1e40af;
+  --bs-btn-active-border-color: #1e40af;
+  --bs-btn-disabled-color: #ffffff;
+  --bs-btn-disabled-bg: #2563eb;
+  --bs-btn-disabled-border-color: #1d4ed8;
+  color: #ffffff;
+  background-color: #2563eb;
+  border-color: #1d4ed8;
+  font-weight: 600;
+  border-radius: 0.5rem;
+}
+
+body:not(:has(#game-shell)) .btn-primary:not(.btn-sm) {
+  padding: 0.75rem;
+}
+
+body:not(:has(#game-shell)) .btn-outline-secondary {
+  --bs-btn-color: light-dark(#475569, #cbd5e1);
+  --bs-btn-border-color: light-dark(#cbd5e1, #475569);
+  --bs-btn-bg: transparent;
+  --bs-btn-hover-color: light-dark(#0f172a, #f8fafc);
+  --bs-btn-hover-bg: light-dark(#f1f5f9, #1e293b);
+  --bs-btn-hover-border-color: light-dark(#cbd5e1, #475569);
+  --bs-btn-active-color: light-dark(#0f172a, #f8fafc);
+  --bs-btn-active-bg: light-dark(#f1f5f9, #1e293b);
+  --bs-btn-active-border-color: light-dark(#cbd5e1, #475569);
+  color: light-dark(#475569, #cbd5e1);
+  border-color: light-dark(#cbd5e1, #475569);
+  background-color: transparent;
+}
+
+body:not(:has(#game-shell)) .nav-pills .nav-link.active,
+body:not(:has(#game-shell)) .nav-pills .show > .nav-link {
+  color: #fff;
+  background-color: #2563eb;
+  border-color: #1d4ed8;
 }
