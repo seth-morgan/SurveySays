@@ -22,6 +22,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 
     public DbSet<OrderingGameAttempt> OrderingGameAttempts => Set<OrderingGameAttempt>();
 
+    public DbSet<FamilyFeudRound> FamilyFeudRounds => Set<FamilyFeudRound>();
+
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
@@ -42,6 +44,13 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
         .HasOne<ApplicationUser>()
         .WithMany()
         .HasForeignKey(a => a.PlayerId)
+        .OnDelete(DeleteBehavior.Cascade);
+
+        // Deleting a player removes their rounds. Question deletion cascades through the required Question relationship.
+        builder.Entity<FamilyFeudRound>()
+        .HasOne<ApplicationUser>()
+        .WithMany()
+        .HasForeignKey(round => round.PlayerId)
         .OnDelete(DeleteBehavior.Cascade);
     }
 }
