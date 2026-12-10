@@ -176,6 +176,18 @@
     background-color: color-mix(in srgb, var(--ff-accent-deep) 55%, var(--ff-board-bg));
 }
 
+.family-feud-result-banner.is-won {
+    border-color: #86efac;
+    background-color: color-mix(in srgb, #166534 70%, var(--ff-board-bg));
+    color: #dcfce7;
+}
+
+.family-feud-result-banner.is-lost {
+    border-color: #fca5a5;
+    background-color: color-mix(in srgb, #991b1b 70%, var(--ff-board-bg));
+    color: #fee2e2;
+}
+
 .family-feud-board {
     list-style: none;
     margin: 0 0 1.25rem;

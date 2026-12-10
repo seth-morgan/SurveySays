@@ -68,7 +68,7 @@
 
             @if (Model.State == FamilyFeudPlayState.Completed)
             {
-                <div class="family-feud-result-banner">
+                <div class="family-feud-result-banner @(Model.RoundStatus == FamilyFeudRoundStatus.Won ? "is-won" : "is-lost")">
                     @if (Model.RoundStatus == FamilyFeudRoundStatus.Won)
                     {
                         <p class="mb-1">You won this round.</p>
