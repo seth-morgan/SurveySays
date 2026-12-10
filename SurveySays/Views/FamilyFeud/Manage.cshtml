@@ -1,0 +1,120 @@
+@model AdminOrderingGameViewModel
+
+@{
+    ViewData["Title"] = "Manage Family Feud";
+}
+
+<div class="container py-4">
+    <h1 class="h2 mb-4">Manage Family Feud</h1>
+
+    @if (TempData["Success"] is string successMessage)
+    {
+        <div class="alert alert-success" role="alert">@successMessage</div>
+    }
+    @if (TempData["Error"] is string errorMessage)
+    {
+        <div class="alert alert-danger" role="alert">@errorMessage</div>
+    }
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+            <span class="fw-semibold">Currently Active Round</span>
+            @if (Model.ActiveGame != null)
+            {
+                <span class="badge bg-success">LIVE</span>
+            }
+            else
+            {
+                <span class="badge bg-secondary">INACTIVE</span>
+            }
+        </div>
+        <div class="card-body">
+            @if (Model.ActiveGame == null)
+            {
+                <p class="text-muted mb-0">No Family Feud question is currently active. Activate an approved question below to start a round.</p>
+            }
+            else
+            {
+                <h2 class="h4 mb-3">@Model.ActiveGame.QuestionText</h2>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-sm-6">
+                        <div class="border rounded p-3 bg-light">
+                            <div class="text-muted small">Total Plays</div>
+                            <div class="fs-3 fw-bold">@Model.ActiveGame.AttemptCount</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="border rounded p-3 bg-light">
+                            <div class="text-muted small">Average Score</div>
+                            <div class="fs-3 fw-bold">@Model.ActiveGame.AverageScore.ToString("0.00")</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="h6 text-uppercase text-muted">Current Canonical Top 5 Ranking</h3>
+                <ol class="list-group list-group-numbered mb-4">
+                    @foreach (var category in Model.ActiveGame.TopFiveCategories)
+                    {
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span>@category.CategoryName</span>
+                            <span class="badge bg-primary rounded-pill">@category.ResponseCount responses</span>
+                        </li>
+                    }
+                </ol>
+
+                <form asp-action="Deactivate" method="post">
+                    <input type="hidden" name="questionId" value="@Model.ActiveGame.QuestionId" />
+                    <button type="submit" class="btn btn-outline-danger">End &amp; Inactivate Current Round</button>
+                </form>
+            }
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <span class="fw-semibold">Activate a New Question</span>
+        </div>
+        <div class="card-body">
+            <div class="mb-3">
+                <label for="question-filter-input" class="form-label fw-semibold">Filter Approved Questions</label>
+                <input type="text"
+                       id="question-filter-input"
+                       class="form-control"
+                       placeholder="Type keywords to filter unused approved questions..."
+                       autocomplete="off" />
+            </div>
+
+            <form asp-action="Activate" method="post" id="activate-question-form">
+                <div class="mb-3">
+                    <label for="eligible-question-select" class="form-label fw-semibold">Select Question</label>
+                    <select id="eligible-question-select" name="questionId" class="form-select" size="6" required>
+                        @for (var i = 0; i < Model.EligibleQuestions.Count; i++)
+                        {
+                            var question = Model.EligibleQuestions[i];
+                            <option value="@question.QuestionId"
+                                    data-preview='@Json.Serialize(question.TopFivePreview)'
+                                    selected="@(i == 0)">
+                                @question.QuestionText
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <div id="question-preview-box" class="border rounded p-3 mb-3 bg-light d-none">
+                    <h3 class="h6 text-uppercase text-muted mb-2">Question Review — Top 5 Categories Preview</h3>
+                    <p id="preview-question-title" class="fw-semibold mb-2"></p>
+                    <ol id="preview-category-list" class="list-group list-group-numbered"></ol>
+                </div>
+
+                <button type="submit" id="activate-question-btn" class="btn btn-success">
+                    Activate Selected Question
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/admin-family-feud.js" asp-append-version="true"></script>
+}

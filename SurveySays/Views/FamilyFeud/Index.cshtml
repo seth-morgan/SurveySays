@@ -5,57 +5,66 @@
 }
 
 <div class="container py-4 family-feud-page">
-    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2 family-feud-header">
-        <h1 class="h2 mb-0">Family Feud</h1>
-        <a asp-action="Leaderboard" class="btn btn-outline-primary">View Leaderboard</a>
-    </div>
+    <header class="family-feud-marquee family-feud-header">
+        <div>
+            <p class="family-feud-eyebrow">Survey Says</p>
+            <h1 class="family-feud-title">Family Feud</h1>
+        </div>
+        <a asp-action="Leaderboard" class="family-feud-link-btn">View Leaderboard</a>
+    </header>
 
     @if (TempData["Error"] is string errorMessage)
     {
-        <div class="alert alert-danger" role="alert">@errorMessage</div>
+        <div class="alert alert-danger family-feud-alert" role="alert">@errorMessage</div>
     }
 
     @if (TempData["Success"] is string successMessage)
     {
-        <div class="alert alert-success" role="alert">@successMessage</div>
+        <div class="alert alert-success family-feud-alert" role="alert">@successMessage</div>
     }
 
     @if (Model.State == FamilyFeudPlayState.Unavailable)
     {
-        <div class="card shadow-sm">
-            <div class="card-body text-center py-5">
-                <h2 class="h4">No Active Game Right Now</h2>
-                <p class="text-muted mb-0">Check back soon. An administrator has not activated a survey question for this round yet.</p>
-            </div>
-        </div>
+        <section class="family-feud-panel family-feud-empty text-center">
+            <h2 class="family-feud-panel-title">No Active Game Right Now</h2>
+            <p class="family-feud-copy mb-0">Check back soon. An administrator has not activated a survey question for this round yet.</p>
+        </section>
     }
     else if (Model.State == FamilyFeudPlayState.Ready)
     {
-        <div class="card shadow-sm">
-            <div class="card-body">
-                <h2 class="h4 mb-3">@Model.QuestionText</h2>
-                <p class="mb-4">Start a round to guess the top five answers. You get one round for this question.</p>
-                <form id="family-feud-start-form" asp-action="Start" method="post">
-                    <input type="hidden" name="questionId" value="@Model.QuestionId" />
-                    <button type="submit" class="btn btn-primary">Start round</button>
-                </form>
-            </div>
-        </div>
+        <section class="family-feud-panel">
+            <h2 class="family-feud-prompt">@Model.QuestionText</h2>
+            <p class="family-feud-copy">Start a round to guess the top five answers. You get one round for this question.</p>
+            <form id="family-feud-start-form" asp-action="Start" method="post">
+                <input type="hidden" name="questionId" value="@Model.QuestionId" />
+                <button type="submit" class="family-feud-action-btn">Start round</button>
+            </form>
+        </section>
     }
     else
     {
-        <div class="card shadow-sm">
-            <div class="card-body">
-                <h2 class="h4 mb-3">@Model.QuestionText</h2>
-                <p class="mb-1">Score: <span id="family-feud-score">@Model.Score</span></p>
-                <p id="family-feud-strikes" class="family-feud-strikes" aria-live="polite">Strikes: @Model.StrikeCount of @Model.MaxStrikes</p>
-                @if (TempData["Announcement"] is string announcement)
-                {
-                    <p id="family-feud-announcement" aria-live="polite">@announcement</p>
-                }
+        <section class="family-feud-panel">
+            <h2 class="family-feud-prompt">@Model.QuestionText</h2>
 
-                @if (Model.State == FamilyFeudPlayState.Completed)
-                {
+            <div class="family-feud-status-row" aria-label="Round status">
+                <div class="family-feud-score-card">
+                    <span class="family-feud-stat-label">Score</span>
+                    <span id="family-feud-score" class="family-feud-stat-value">@Model.Score</span>
+                </div>
+                <div class="family-feud-score-card family-feud-strikes-card">
+                    <span class="family-feud-stat-label">Strikes</span>
+                    <p id="family-feud-strikes" class="family-feud-strikes" aria-live="polite">Strikes: @Model.StrikeCount of @Model.MaxStrikes</p>
+                </div>
+            </div>
+
+            @if (TempData["Announcement"] is string announcement)
+            {
+                <p id="family-feud-announcement" class="family-feud-announcement" aria-live="polite">@announcement</p>
+            }
+
+            @if (Model.State == FamilyFeudPlayState.Completed)
+            {
+                <div class="family-feud-result-banner">
                     @if (Model.RoundStatus == FamilyFeudRoundStatus.Won)
                     {
                         <p class="mb-1">You won this round.</p>
@@ -67,36 +76,38 @@
 
                     @if (Model.CompletedAtUtc is DateTime completedAtUtc)
                     {
-                        <p class="text-muted small">Completed on @completedAtUtc.ToString("MMM d, yyyy 'at' h:mm tt") UTC</p>
+                        <p class="family-feud-meta mb-0">Completed on @completedAtUtc.ToString("MMM d, yyyy 'at' h:mm tt") UTC</p>
                     }
-                }
+                </div>
+            }
 
-                <ol id="family-feud-board" class="list-group mb-4 family-feud-board" aria-label="Top five answers">
-                    @foreach (var slot in Model.Slots)
-                    {
-                        <li id="family-feud-slot-@slot.Rank" class="list-group-item d-flex justify-content-between align-items-center family-feud-slot" data-rank="@slot.Rank">
-                            <span class="family-feud-rank">#@slot.Rank</span>
-                            @if (slot.IsRevealed)
-                            {
-                                <span class="family-feud-name">@slot.CategoryName</span>
-                                <span class="family-feud-points">@slot.Points</span>
-                            }
-                        </li>
-                    }
-                </ol>
-
-                @if (Model.State == FamilyFeudPlayState.InProgress)
+            <ol id="family-feud-board" class="family-feud-board" aria-label="Top five answers">
+                @foreach (var slot in Model.Slots)
                 {
-                    <form id="family-feud-guess-form" asp-action="Guess" method="post">
-                        <input type="hidden" id="family-feud-round-id" name="RoundId" value="@Model.RoundId" />
-                        <div class="mb-3">
-                            <label class="form-label" for="family-feud-guess">Your guess</label>
-                            <input id="family-feud-guess" name="Guess" class="form-control" type="text" maxlength="200" autocomplete="off" required />
-                        </div>
-                        <button type="submit" class="btn btn-primary">Submit guess</button>
-                    </form>
+                    <li id="family-feud-slot-@slot.Rank"
+                        class="family-feud-slot @(slot.IsRevealed ? "is-revealed" : "is-hidden")"
+                        data-rank="@slot.Rank">
+                        <span class="family-feud-rank">#@slot.Rank</span>
+                        @if (slot.IsRevealed)
+                        {
+                            <span class="family-feud-name">@slot.CategoryName</span>
+                            <span class="family-feud-points">@slot.Points</span>
+                        }
+                    </li>
                 }
-            </div>
-        </div>
+            </ol>
+
+            @if (Model.State == FamilyFeudPlayState.InProgress)
+            {
+                <form id="family-feud-guess-form" class="family-feud-guess-form" asp-action="Guess" method="post">
+                    <input type="hidden" id="family-feud-round-id" name="RoundId" value="@Model.RoundId" />
+                    <div class="family-feud-guess-field">
+                        <label class="family-feud-label" for="family-feud-guess">Your guess</label>
+                        <input id="family-feud-guess" name="Guess" class="family-feud-input" type="text" maxlength="200" autocomplete="off" required />
+                    </div>
+                    <button type="submit" class="family-feud-action-btn">Submit guess</button>
+                </form>
+            }
+        </section>
     }
 </div>

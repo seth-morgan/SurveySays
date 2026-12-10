@@ -1,29 +1,309 @@
 .family-feud-page {
-    background-color: var(--bg-color);
-    color: var(--text-color);
+    --ff-panel-bg: #14532d;
+    --ff-panel-border: #166534;
+    --ff-board-bg: #052e16;
+    --ff-accent-amber: #d97706;
+    --ff-accent-brown: #78350f;
+    --ff-accent-gold: #fef08a;
+    --ff-ink-light: #f0fdf4;
+    --ff-ink-dark: #14532d;
+    --ff-tile-bg: #f0fdf4;
+    --ff-hidden-tile: #15803d;
+    --ff-table-hover: rgba(217, 119, 6, 0.25);
+    --bg-color: var(--ff-board-bg);
+    --text-color: var(--ff-ink-light);
+    --border-color: var(--ff-panel-border);
+
+    color: var(--ff-ink-light);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
-.family-feud-slot {
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    border-color: var(--border-color);
+.family-feud-marquee {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 0.5rem;
+    background: linear-gradient(135deg, rgba(217, 119, 6, 0.88), rgba(120, 53, 15, 0.92));
+    border: 2px solid var(--ff-accent-brown);
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.35);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.family-feud-eyebrow {
+    margin: 0;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ff-accent-gold);
+}
+
+.family-feud-title {
+    margin: 0.15rem 0 0;
+    font-size: clamp(1.6rem, 4vw, 2.1rem);
+    font-weight: 700;
+    color: var(--ff-ink-light);
+}
+
+.family-feud-link-btn,
+.family-feud-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.55rem 1.15rem;
+    border-radius: 999px;
+    border: 2px solid var(--ff-ink-dark);
+    background: radial-gradient(
+        circle at 50% 35%,
+        color-mix(in srgb, var(--ff-accent-gold) 85%, #ffffff) 0%,
+        var(--ff-accent-gold) 60%,
+        color-mix(in srgb, var(--ff-accent-gold) 70%, #000000) 100%);
+    color: var(--ff-ink-dark);
+    font-family: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.4),
+        0 4px 8px rgba(0, 0, 0, 0.28);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.family-feud-link-btn:hover,
+.family-feud-action-btn:hover {
+    transform: translateY(-2px);
+    color: var(--ff-ink-dark);
+    border-color: var(--ff-accent-amber);
+}
+
+.family-feud-link-btn:active,
+.family-feud-action-btn:active {
+    transform: translateY(1px);
+}
+
+.family-feud-panel {
+    background-color: var(--ff-panel-bg);
+    border: 1px solid var(--ff-panel-border);
+    border-radius: 0.5rem;
+    padding: 1.1rem 1.15rem 1.25rem;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.family-feud-panel-title,
+.family-feud-prompt {
+    margin: 0 0 0.75rem;
+    color: var(--ff-accent-gold);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.family-feud-copy,
+.family-feud-meta {
+    color: color-mix(in srgb, var(--ff-ink-light) 88%, transparent);
+}
+
+.family-feud-alert {
+    border-width: 2px;
+    font-family: inherit;
+}
+
+.family-feud-status-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 1rem 0;
+}
+
+.family-feud-score-card {
+    background-color: var(--ff-accent-amber);
+    border: 2px solid var(--ff-accent-brown);
+    border-radius: 0.5rem;
+    padding: 0.75rem 0.9rem;
+    text-align: center;
+    color: var(--ff-ink-light);
+}
+
+.family-feud-stat-label {
+    display: block;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.9;
+}
+
+.family-feud-stat-value {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--ff-accent-gold);
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.35);
 }
 
 .family-feud-strikes {
-    color: var(--text-color);
+    margin: 0.35rem 0 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ff-ink-light);
 }
 
+.family-feud-announcement {
+    margin: 0 0 1rem;
+    padding: 0.65rem 0.8rem;
+    border-radius: 0.35rem;
+    border: 1px dashed var(--ff-accent-gold);
+    background-color: color-mix(in srgb, var(--ff-board-bg) 70%, #000000);
+    color: var(--ff-accent-gold);
+}
+
+.family-feud-result-banner {
+    margin-bottom: 1rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 0.35rem;
+    border: 2px solid var(--ff-accent-gold);
+    background-color: color-mix(in srgb, var(--ff-accent-amber) 35%, var(--ff-board-bg));
+}
+
+.family-feud-board {
+    list-style: none;
+    margin: 0 0 1.25rem;
+    padding: 0.85rem;
+    display: grid;
+    gap: 0.55rem;
+    background-color: var(--ff-board-bg);
+    border: 2px solid var(--ff-accent-amber);
+    border-radius: 0.5rem;
+}
+
+.family-feud-slot {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.1rem;
+    padding: 0.55rem 0.8rem;
+    border-radius: 0.3rem;
+    border: 2px solid var(--ff-accent-amber);
+    background-color: var(--ff-tile-bg);
+    color: var(--ff-accent-brown);
+    font-weight: 700;
+}
+
+.family-feud-slot.is-hidden {
+    background-color: var(--ff-hidden-tile);
+    color: var(--ff-ink-light);
+    border-bottom-width: 4px;
+    border-bottom-color: var(--ff-accent-brown);
+}
+
+.family-feud-rank {
+    min-width: 2.2rem;
+    font-size: 1.05rem;
+}
+
+.family-feud-name {
+    justify-self: start;
+    text-align: left;
+}
+
+.family-feud-points,
+.family-feud-points-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.5rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background-color: var(--ff-accent-amber);
+    border: 1px solid var(--ff-accent-brown);
+    color: var(--ff-ink-light);
+    font-weight: 700;
+}
+
+.family-feud-guess-form {
+    margin-top: 0.25rem;
+}
+
+.family-feud-guess-field {
+    margin-bottom: 0.9rem;
+}
+
+.family-feud-label {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--ff-accent-gold);
+    font-weight: 700;
+}
+
+.family-feud-input {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 0.35rem;
+    border: 2px solid var(--ff-panel-border);
+    background-color: var(--ff-tile-bg);
+    color: var(--ff-ink-dark);
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.family-feud-input:focus-visible,
+.family-feud-action-btn:focus-visible,
+.family-feud-link-btn:focus-visible,
 #family-feud-guess:focus-visible,
 #family-feud-guess-form button:focus-visible,
 #family-feud-start-form button:focus-visible {
-    outline: 3px solid var(--text-color);
+    outline: 3px solid var(--ff-accent-gold);
     outline-offset: 2px;
 }
 
 @media (max-width: 767.98px) {
     .family-feud-header,
-    .family-feud-slot {
+    .family-feud-status-row {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
+        grid-template-columns: 1fr;
+    }
+
+    .family-feud-slot {
+        grid-template-columns: auto 1fr;
+        grid-template-areas:
+            "rank points"
+            "name name";
+    }
+
+    .family-feud-slot.is-hidden {
+        grid-template-columns: auto;
+        grid-template-areas: "rank";
+    }
+
+    .family-feud-rank {
+        grid-area: rank;
+    }
+
+    .family-feud-name {
+        grid-area: name;
+    }
+
+    .family-feud-points {
+        grid-area: points;
+        justify-self: end;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .family-feud-link-btn,
+    .family-feud-action-btn {
+        transition: none;
+    }
+
+    .family-feud-link-btn:hover,
+    .family-feud-action-btn:hover,
+    .family-feud-link-btn:active,
+    .family-feud-action-btn:active {
+        transform: none;
     }
 }

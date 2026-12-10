@@ -140,7 +140,15 @@ An in-progress round stays in the database when the question is deactivated. `In
 
 Add `public partial class Program { }` at the bottom of `SurveySays/Program.cs` so `WebApplicationFactory<Program>` can host the app.
 
-Add `Microsoft.AspNetCore.Mvc.Testing` and `Microsoft.EntityFrameworkCore.Sqlite` to the test project. Replace the database with SQLite and seed an `Admin` user and a `User` user. `FamilyFeudAuthorizationTests` covers:
+Add `Microsoft.AspNetCore.Mvc.Testing` and `Microsoft.EntityFrameworkCore.Sqlite` to the test project. The host factory must not use the production PostgreSQL database:
+
+- Set `SURVEYSAYS_TESTING=1` only inside the test host process, and clear it when the factory is disposed.
+- Remove the Npgsql `ApplicationDbContext` registration and replace it with an in-memory SQLite connection owned by the factory.
+- Override `ConnectionStrings:DefaultConnection` in the test host so leftover configuration cannot point at PostgreSQL.
+- When `SURVEYSAYS_TESTING=1`, `DbInitializerAndSeeder.SeedAsync` uses `EnsureCreated` on that SQLite database, creates the `Admin` and `User` roles, and skips `StartupSeeding.json`. If that flag is set while the provider is still PostgreSQL, the seeder throws instead of migrating or seeding.
+- Normal `dotnet run` never sets the flag, so production still runs `MigrateAsync` and the JSON seed against PostgreSQL only.
+
+The factory then seeds an `Admin` user and a `User` user in SQLite. `FamilyFeudAuthorizationTests` covers:
 
 - Anonymous `POST` to `FamilyFeud/Guess` is rejected.
 - The round owner receives a match or miss and the saved score or strike count changes.
@@ -149,7 +157,7 @@ Add `Microsoft.AspNetCore.Mvc.Testing` and `Microsoft.EntityFrameworkCore.Sqlite
 - A non-admin `GET` of `FamilyFeud/Manage` is forbidden.
 - An admin can activate an eligible question, and that action clears the previous `IsFamilyFeudActive` flag.
 
-Run `dotnet test SurveySays.Tests/SurveySays.Tests.csproj` after this slice.
+Run `dotnet test SurveySays.Tests/SurveySays.Tests.csproj` after this slice. The main PostgreSQL database must remain unchanged.
 
 ## Review boundaries
 

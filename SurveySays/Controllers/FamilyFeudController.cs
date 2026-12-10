@@ -269,6 +269,125 @@ public class FamilyFeudController : Controller
         return View(entries);
     }
 
+    /// <summary>
+    /// Lists the active Family Feud question and eligible questions for activation.
+    /// </summary>
+    [HttpGet]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> Manage(CancellationToken cancellationToken)
+    {
+        var activeQuestion = await dbContext.Questions
+            .AsNoTracking()
+            .FirstOrDefaultAsync(question => question.IsFamilyFeudActive, cancellationToken);
+
+        ActiveGameStatsViewModel? activeStats = null;
+        if (activeQuestion != null)
+        {
+            var rounds = await dbContext.FamilyFeudRounds
+                .AsNoTracking()
+                .Where(round => round.QuestionId == activeQuestion.Id)
+                .ToListAsync(cancellationToken);
+
+            activeStats = new ActiveGameStatsViewModel
+            {
+                QuestionId = activeQuestion.Id,
+                QuestionText = activeQuestion.Prompt,
+                AttemptCount = rounds.Count,
+                AverageScore = rounds.Count > 0 ? rounds.Average(round => round.Score) : 0.0,
+                TopFiveCategories = await GetTopFiveCategoriesAsync(activeQuestion.Id, cancellationToken)
+            };
+        }
+
+        var candidateQuestions = await dbContext.Questions
+            .AsNoTracking()
+            .Where(question => question.Status == QuestionStatus.Approved && !question.IsFamilyFeudActive)
+            .OrderBy(question => question.Prompt)
+            .ToListAsync(cancellationToken);
+
+        var eligibleOptions = new List<EligibleQuestionOptionViewModel>();
+        foreach (var question in candidateQuestions)
+        {
+            var topFive = await GetTopFiveCategoriesAsync(question.Id, cancellationToken);
+            if (topFive.Count >= FamilyFeudRules.BoardSize)
+            {
+                eligibleOptions.Add(new EligibleQuestionOptionViewModel
+                {
+                    QuestionId = question.Id,
+                    QuestionText = question.Prompt,
+                    DistinctCategoryCount = topFive.Count,
+                    TopFivePreview = topFive
+                });
+            }
+        }
+
+        return View(new AdminOrderingGameViewModel
+        {
+            ActiveGame = activeStats,
+            EligibleQuestions = eligibleOptions
+        });
+    }
+
+    /// <summary>
+    /// Makes one approved question the active Family Feud round and clears every other active flag.
+    /// </summary>
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> Activate(int questionId, CancellationToken cancellationToken)
+    {
+        var target = await dbContext.Questions
+            .FirstOrDefaultAsync(question => question.Id == questionId, cancellationToken);
+
+        if (target == null || target.Status != QuestionStatus.Approved)
+        {
+            TempData["Error"] = "Selected question is invalid or not approved.";
+            return RedirectToAction(nameof(Manage));
+        }
+
+        var topFive = await GetTopFiveCategoriesAsync(questionId, cancellationToken);
+        if (topFive.Count < FamilyFeudRules.BoardSize)
+        {
+            TempData["Error"] = "Question must have at least 5 distinct categorized responses.";
+            return RedirectToAction(nameof(Manage));
+        }
+
+        var currentlyActive = await dbContext.Questions
+            .Where(question => question.IsFamilyFeudActive)
+            .ToListAsync(cancellationToken);
+
+        foreach (var question in currentlyActive)
+        {
+            question.IsFamilyFeudActive = false;
+        }
+
+        target.IsFamilyFeudActive = true;
+        await dbContext.SaveChangesAsync(cancellationToken);
+
+        TempData["Success"] = "Family Feud activated.";
+        return RedirectToAction(nameof(Manage));
+    }
+
+    /// <summary>
+    /// Clears the Family Feud active flag on one question. Stored rounds are left in place.
+    /// </summary>
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> Deactivate(int questionId, CancellationToken cancellationToken)
+    {
+        var target = await dbContext.Questions
+            .FirstOrDefaultAsync(question => question.Id == questionId, cancellationToken);
+
+        if (target != null)
+        {
+            target.IsFamilyFeudActive = false;
+            await dbContext.SaveChangesAsync(cancellationToken);
+            TempData["Success"] = "Family Feud deactivated.";
+        }
+
+        return RedirectToAction(nameof(Manage));
+    }
+
     private async Task<FamilyFeudViewModel> BuildRoundViewModelAsync(
         string questionText,
         FamilyFeudRound round,
