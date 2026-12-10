@@ -12,7 +12,7 @@ Add a Family Feud round that reuses the Ordering Game's flow: one admin-activate
 
 Admin curation copies `AdminController.OrderingGame`, `ActivateOrderingGame`, and `DeactivateOrderingGame`: list the active round, list eligible questions, clear every other active flag, then set the chosen question. `Views/Admin/OrderingGame.cshtml` and `wwwroot/js/admin-ordering-game.js` are the markup and filter/preview behavior to copy. `Views/OrderingGame/Leaderboard.cshtml` and `LeaderboardEntryViewModel` are the leaderboard. Reuse that view model; do not add another.
 
-`Api/DemographicExplorerController` is the JSON shape to copy: `[ApiController]`, route `api/v1/...`, constructor-injected `ApplicationDbContext` stored as `_context`, and explicit `[Authorize]`. Family Feud guesses are for any signed-in player, so this endpoint does not use `[Authorize(Roles = "Admin")]`. `MapControllers()` is already called.
+`OrderingGameController.Submit` is the guess flow to copy: `[HttpPost]`, `[ValidateAntiForgeryToken]`, `TempData`, and `RedirectToAction(nameof(Index))`. A Family Feud guess is the same kind of action as locking in a ranking. Do not add a Family Feud JSON endpoint or a page script that posts guesses. `fetch` stays on the demographic chart page, where it reads JSON and does not save gameplay.
 
 `Views/OrderingGame/Index.cshtml` is the page structure: `ViewData["Title"]`, Bootstrap cards, `TempData["Error"]` / `TempData["Success"]` alerts, and a `Scripts` section that loads one page file from `wwwroot/js/` with `asp-append-version`. `wwwroot/js/ordering-game.js` binds only when its root element exists. Scoped rules go in a sibling `.cshtml.css` file and use `--bg-color`, `--text-color`, and `--border-color` from `wwwroot/css/site.css`. The navbar in `Views/Shared/_Layout.cshtml` shows Ordering Game to `Admin` or `User`, and admin links only to `Admin`.
 
@@ -25,14 +25,11 @@ Do not extract a shared service from the two existing top-five queries, add a gu
 | `SurveySays/Models/FamilyFeudRules.cs` | Pure match, duplicate, strike, and score rules. Not registered in DI. Keeps the controller to load, call, and save, and gives unit tests a seam with no database. Related result types live in this file, as `OrderingGameViewModel.cs` groups its related types. |
 | `SurveySays/Models/DbModels/FamilyFeudRound.cs` | The one new table. Holds the snapshotted board and the mutable round. `FamilyFeudRoundStatus` lives here, as `QuestionType` lives with `Question`. |
 | `SurveySays/Models/ViewModels/FamilyFeudViewModel.cs` | Play-page model. The Ordering Game view model has no strikes, hidden slots, or round id. |
-| `SurveySays/Controllers/FamilyFeudController.cs` | Player and admin MVC actions. Admin actions stay on this controller so `AdminController` does not grow. |
-| `SurveySays/Api/FamilyFeudController.cs` | The one mutating JSON endpoint. |
-| `SurveySays/Api/FamilyFeudDtos.cs` | Request and response records, matching `DemographicExplorerDtos.cs`. |
-| `SurveySays/Views/FamilyFeud/Index.cshtml` | Play page. |
+| `SurveySays/Controllers/FamilyFeudController.cs` | Player and admin MVC actions, including `Guess`. Admin actions stay on this controller so `AdminController` does not grow. |
+| `SurveySays/Views/FamilyFeud/Index.cshtml` | Play page. The in-progress guess form posts to `Guess`. |
 | `SurveySays/Views/FamilyFeud/Index.cshtml.css` | Scoped board, focus, and small-screen layout. |
 | `SurveySays/Views/FamilyFeud/Leaderboard.cshtml` | Same leaderboard presentation as Ordering Game. |
 | `SurveySays/Views/FamilyFeud/Manage.cshtml` | Admin activate and deactivate page. |
-| `SurveySays/wwwroot/js/family-feud.js` | `fetch` for guesses. Does not extend `ordering-game.js` or `site.js`. |
 | `SurveySays/wwwroot/js/admin-family-feud.js` | Filter and top-five preview, same behavior as `admin-ordering-game.js`. |
 | `SurveySays.Tests/SurveySays.Tests.csproj` | The repo has no test project. `Agents.md` requires one for behavior that can break. |
 | `SurveySays.Tests/FamilyFeudRulesTests.cs` | Unit tests for matching and round transitions. |
@@ -48,7 +45,7 @@ A guess matches an unrevealed board category when the normalized text equals tha
 
 A duplicate is a repeated normalized miss, or a guess that matches an already revealed category's name or aliases. Duplicates do not change score or strikes. Any other non-empty guess is a miss. The third miss ends the round as lost. Revealing all five answers ends it as won. A finished round rejects further guesses. Empty input is invalid and is not a strike.
 
-Score is the sum of snapshotted point values for revealed category ids. Maximum strikes is 3. Board size is 5. The API and the initial HTML omit names and point values of hidden answers.
+Score is the sum of snapshotted point values for revealed category ids. Maximum strikes is 3. Board size is 5. The play page omits names and point values of hidden answers.
 
 Player ids always come from the signed-in user. A missing round is `NotFound()`. A round owned by someone else is `Forbid()`.
 
@@ -110,23 +107,21 @@ Add `SurveySays/Controllers/FamilyFeudController.cs` with `[Authorize]`, `dbCont
 
 `Leaderboard` copies the Ordering Game query: group completed rounds (`Won` or `Lost` only) by `PlayerId`, sum `Score`, count rounds, take max `CompletedAtUtc`, join `ApplicationUser`, and fill `LeaderboardEntryViewModel`. In-progress rounds stay off the board.
 
-Add `FamilyFeudViewModel` and `Views/FamilyFeud/Index.cshtml` plus `Leaderboard.cshtml`. The play page shows the prompt, score, "Strikes: N of 3" as text, and five slots. Revealed slots show the category name and points. Hidden slots show only the rank. The completed state shows the final score and `CompletedAtUtc` in UTC. The guess form is present for `InProgress`, with `@Html.AntiForgeryToken()`, a labeled text input (`maxlength` 200), a submit button, `aria-live="polite"` regions for the announcement and strikes, and a hidden round id. It does not post guesses itself. There is no second MVC guess action.
+Add `FamilyFeudViewModel` and `Views/FamilyFeud/Index.cshtml` plus `Leaderboard.cshtml`. The play page shows the prompt, score, "Strikes: N of 3" as text, and five slots. Revealed slots show the category name and points. Hidden slots show only the rank. The completed state shows the final score and `CompletedAtUtc` in UTC. The guess form is present for `InProgress`. It posts to `Guess` with the form tag helper, so the antiforgery token is included. The form has a labeled text input (`maxlength` 200), a submit button, and the round id. `Index` renders `TempData["Announcement"]` in an `aria-live="polite"` region. Strikes stay in their own polite region as text.
 
 In `_Layout.cshtml`, add a Family Feud dropdown beside Ordering Game, visible to `Admin` or `User`, with Play and Leaderboard links.
 
-## Slice 4 — Guess API, script, and styles
+## Slice 4 — Guess action and styles
 
-Add `SurveySays/Api/FamilyFeudController.cs` at `api/v1/family-feud` and `FamilyFeudDtos.cs`.
+Add `Guess` to `SurveySays/Controllers/FamilyFeudController.cs`. It is `[HttpPost]` and `[ValidateAntiForgeryToken]`, and it follows `OrderingGameController.Submit`: validate, save, set `TempData`, and redirect to `Index`. Do not add `SurveySays/Api/FamilyFeudController.cs`, `FamilyFeudDtos.cs`, or `wwwroot/js/family-feud.js`. Remove those files if an earlier pass added them.
 
-`POST rounds/{roundId}/guesses` takes `[Authorize]` and `[ValidateAntiForgeryToken]`. Load the round with its question. Missing round: `NotFound()`. `PlayerId` other than the current user: `Forbid()`. Question no longer `IsFamilyFeudActive`: `409` and do not write. Validate the body with `[Required]` and `[StringLength(200)]`.
+`FamilyFeudGuessForm` lives in `FamilyFeudViewModel.cs`. `RoundId` is required. `Guess` has `[Required]` and `[StringLength(200)]`. Invalid `ModelState` sets `TempData["Error"]` and redirects. That input is not a strike.
 
-Load names for `BoardCategoryIds` from `CanonicalCategory`, and alias texts from `Response` rows assigned to those ids. Call `FamilyFeudRules.Apply`. `Invalid` returns `400`. `AlreadyComplete` returns `409` without writing. Otherwise save the returned arrays, score, strikes, and status, set `UpdatedAtUtc`, and set `CompletedAtUtc` when the round just finished.
+Load the round with its question. Missing round: `NotFound()`. `PlayerId` other than the current user: `Forbid()`. Question no longer `IsFamilyFeudActive`: `TempData["Error"]`, redirect, and do not write. Load names for `BoardCategoryIds` from `CanonicalCategory`, and alias texts from `Response` rows assigned to those ids. Call `FamilyFeudRules.Apply`. `Invalid` and `AlreadyComplete` redirect without writing. Otherwise save the returned arrays, score, strikes, and status, set `UpdatedAtUtc`, and set `CompletedAtUtc` when the round just finished. Put `Announcement` in `TempData["Announcement"]`.
 
-The JSON body contains outcome, announcement, score, strike count, max strikes, status, points awarded, the matched slot or null, the revealed slots, and `hiddenCount`. A slot is category id, name, points, and 1-based rank. It never includes hidden names, aliases, or wrong-guess text.
+`Index` shows that announcement in the polite live region. The reloaded page shows the new score, strike text, and revealed slots. Hidden names, aliases, and wrong-guess text stay off the HTML. Keyboard use is the native input and button.
 
-`wwwroot/js/family-feud.js` follows `ordering-game.js`: exit when the form is absent. On submit, `preventDefault`, then `fetch` the guess URL with `credentials: "same-origin"`, `Content-Type: application/json`, and header `RequestVerificationToken` from the antiforgery input. Update slots, score, and strikes with `textContent`. Write the announcement into the polite live region. Disable the form when the status is won or lost. Keyboard use is the native input and button; do not add a mouse-only control.
-
-`Index.cshtml.css` uses the existing color variables, a visible `:focus-visible` outline on the input and button, and a single column below `768px` (the breakpoint already used in `site.css`). Strike state is not conveyed by color alone. Reference the script from the view's `Scripts` section.
+`Index.cshtml.css` uses the existing color variables, a visible `:focus-visible` outline on the input and button, and a single column below `768px` (the breakpoint already used in `site.css`). Strike state is not conveyed by color alone. The play page does not load a guess script.
 
 ## Slice 5 — Admin curation
 
@@ -138,7 +133,7 @@ On `FamilyFeudController`, add `[Authorize(Roles = "Admin")]` to:
 
 Add `Views/FamilyFeud/Manage.cshtml` by copying `Views/Admin/OrderingGame.cshtml`, and `wwwroot/js/admin-family-feud.js` by copying the filter and preview behavior. Show the average as a point total. Do not copy the Ordering Game “/ 5” label; Family Feud scores are response counts, not a count of correct ranks. The preview is admin-only and may show category names and counts. Add one Admin Controls link in `_Layout.cshtml` to `FamilyFeud/Manage`.
 
-An in-progress round stays in the database when the question is deactivated. `Index` shows unavailable until a question is active again. Guess calls fail with `409` while it is inactive. Reactivating that question resumes the stored round.
+An in-progress round stays in the database when the question is deactivated. `Index` shows unavailable until a question is active again. `Guess` redirects with `TempData["Error"]` and does not write while it is inactive. Reactivating that question resumes the stored round.
 
 ## Slice 6 — Role and ownership tests
 
@@ -146,7 +141,7 @@ Add `public partial class Program { }` at the bottom of `SurveySays/Program.cs` 
 
 Add `Microsoft.AspNetCore.Mvc.Testing` and `Microsoft.EntityFrameworkCore.Sqlite` to the test project. Replace the database with SQLite and seed an `Admin` user and a `User` user. `FamilyFeudAuthorizationTests` covers:
 
-- Anonymous `POST` to the guess endpoint is rejected.
+- Anonymous `POST` to `FamilyFeud/Guess` is rejected.
 - The round owner receives a match or miss and the saved score or strike count changes.
 - A different signed-in user receives `Forbid()` and the row is unchanged.
 - An unknown round id returns `NotFound()`.
@@ -157,4 +152,4 @@ Run `dotnet test SurveySays.Tests/SurveySays.Tests.csproj` after this slice.
 
 ## Review boundaries
 
-Implement one slice per change. Do not start the next slice's files early. After slice 2, review only the entity, the context configuration, and the generated migration. After slice 4, review that a finished or foreign round cannot change score or strikes and that hidden answers are absent from both the HTML and the JSON.
+Implement one slice per change. Do not start the next slice's files early. After slice 2, review only the entity, the context configuration, and the generated migration. After slice 4, review that a finished or foreign round cannot change score or strikes and that hidden answers are absent from the HTML. Guesses are form posts, so there is no guess JSON to review.

@@ -11,7 +11,7 @@ using SurveySays.Models.ViewModels;
 namespace SurveySays.Controllers;
 
 /// <summary>
-/// Player pages for Family Feud. Guesses are submitted through the JSON API, not this controller.
+/// Player pages for Family Feud. A guess is a form post to <see cref="Guess"/>.
 /// </summary>
 [Authorize]
 public class FamilyFeudController : Controller
@@ -151,6 +151,81 @@ public class FamilyFeudController : Controller
     }
 
     /// <summary>
+    /// Scores one guess and redirects back to the play page.
+    /// </summary>
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Guess(FamilyFeudGuessForm form, CancellationToken cancellationToken)
+    {
+        if (!ModelState.IsValid)
+        {
+            TempData["Error"] = "Enter a guess.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        var currentUserId = userManager.GetUserId(User);
+        if (currentUserId == null)
+        {
+            return Unauthorized();
+        }
+
+        var round = await dbContext.FamilyFeudRounds
+            .Include(existing => existing.Question)
+            .FirstOrDefaultAsync(existing => existing.Id == form.RoundId, cancellationToken);
+
+        if (round == null)
+        {
+            return NotFound();
+        }
+
+        if (round.PlayerId != currentUserId)
+        {
+            return Forbid();
+        }
+
+        // A deactivated question must not accept guesses or change the stored round.
+        if (!round.Question.IsFamilyFeudActive)
+        {
+            TempData["Error"] = "This Family Feud round is no longer active.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        var board = await LoadBoardAsync(round, cancellationToken);
+        var result = FamilyFeudRules.Apply(
+            board,
+            round.RevealedCategoryIds,
+            round.WrongGuesses,
+            round.StrikeCount,
+            round.Status,
+            form.Guess);
+
+        if (result.Outcome == FamilyFeudGuessOutcome.Invalid
+            || result.Outcome == FamilyFeudGuessOutcome.AlreadyComplete)
+        {
+            TempData["Announcement"] = result.Announcement;
+            return RedirectToAction(nameof(Index));
+        }
+
+        var finished = round.Status == FamilyFeudRoundStatus.InProgress
+            && result.Status != FamilyFeudRoundStatus.InProgress;
+
+        round.RevealedCategoryIds = result.RevealedCategoryIds.ToArray();
+        round.WrongGuesses = result.WrongGuesses.ToArray();
+        round.Score = result.Score;
+        round.StrikeCount = result.StrikeCount;
+        round.Status = result.Status;
+        round.UpdatedAtUtc = DateTime.UtcNow;
+        if (finished)
+        {
+            round.CompletedAtUtc = DateTime.UtcNow;
+        }
+
+        await dbContext.SaveChangesAsync(cancellationToken);
+        TempData["Announcement"] = result.Announcement;
+        return RedirectToAction(nameof(Index));
+    }
+
+    /// <summary>
     /// Lists total scores for finished rounds. In-progress rounds stay off the board.
     /// </summary>
     [HttpGet]
@@ -241,6 +316,54 @@ public class FamilyFeudController : Controller
             RoundStatus = round.Status,
             Slots = slots
         };
+    }
+
+    private async Task<List<FamilyFeudBoardCategory>> LoadBoardAsync(
+        FamilyFeudRound round,
+        CancellationToken cancellationToken)
+    {
+        var boardIds = round.BoardCategoryIds;
+        var names = await dbContext.CanonicalCategories
+            .AsNoTracking()
+            .Where(category => boardIds.Contains(category.Id))
+            .ToDictionaryAsync(category => category.Id, category => category.Name, cancellationToken);
+
+        var aliasRows = await dbContext.ResponseCategoryAssignments
+            .AsNoTracking()
+            .Where(assignment =>
+                boardIds.Contains(assignment.CanonicalCategoryId)
+                && assignment.Response.QuestionId == round.QuestionId)
+            .Select(assignment => new
+            {
+                assignment.CanonicalCategoryId,
+                assignment.Response.AnswerText
+            })
+            .ToListAsync(cancellationToken);
+
+        var aliases = aliasRows
+            .GroupBy(row => row.CanonicalCategoryId)
+            .ToDictionary(
+                group => group.Key,
+                group => (IReadOnlyList<string>)group.Select(row => row.AnswerText).ToArray());
+
+        var board = new List<FamilyFeudBoardCategory>(boardIds.Length);
+        for (var index = 0; index < boardIds.Length; index++)
+        {
+            var categoryId = boardIds[index];
+            var points = index < round.BoardPointValues.Length
+                ? round.BoardPointValues[index]
+                : 0;
+
+            board.Add(new FamilyFeudBoardCategory
+            {
+                CategoryId = categoryId,
+                Name = names.GetValueOrDefault(categoryId) ?? string.Empty,
+                Points = points,
+                Aliases = aliases.TryGetValue(categoryId, out var texts) ? texts : []
+            });
+        }
+
+        return board;
     }
 
     /// <summary>

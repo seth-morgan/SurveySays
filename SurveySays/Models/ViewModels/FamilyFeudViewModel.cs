@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using SurveySays.Models;
 
 namespace SurveySays.Models.ViewModels;
@@ -65,4 +66,19 @@ public class FamilyFeudSlotViewModel
 
     /// <summary>Gets or sets the snapshotted points. Null while the slot is hidden.</summary>
     public int? Points { get; set; }
+}
+
+/// <summary>
+/// The round id and guess text posted by the play page.
+/// </summary>
+public class FamilyFeudGuessForm
+{
+    /// <summary>Gets or sets the round being guessed.</summary>
+    [Range(1, int.MaxValue)]
+    public int RoundId { get; set; }
+
+    /// <summary>Gets or sets the raw guess. Blank text is rejected and is not a strike.</summary>
+    [Required]
+    [StringLength(200)]
+    public string Guess { get; set; } = string.Empty;
 }
