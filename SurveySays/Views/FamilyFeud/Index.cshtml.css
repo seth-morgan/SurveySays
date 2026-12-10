@@ -1,0 +1,6 @@
+#family-feud-guess:focus-visible,
+#family-feud-guess-form button:focus-visible,
+#family-feud-start-form button:focus-visible {
+    outline: 3px solid var(--text-color);
+    outline-offset: 2px;
+}
