@@ -1,15 +1,15 @@
 .family-feud-page {
-    --ff-panel-bg: #14532d;
-    --ff-panel-border: #166534;
-    --ff-board-bg: #052e16;
-    --ff-accent-amber: #d97706;
-    --ff-accent-brown: #78350f;
+    --ff-panel-bg: #1e3a5f;
+    --ff-panel-border: #2563eb;
+    --ff-board-bg: #0b1f3a;
+    --ff-accent-amber: #f59e0b;
+    --ff-accent-deep: #1e3a8a;
     --ff-accent-gold: #fef08a;
-    --ff-ink-light: #f0fdf4;
-    --ff-ink-dark: #14532d;
-    --ff-tile-bg: #f0fdf4;
-    --ff-hidden-tile: #15803d;
-    --ff-table-hover: rgba(217, 119, 6, 0.25);
+    --ff-ink-light: #eef2ff;
+    --ff-ink-dark: #0f172a;
+    --ff-tile-bg: #eef2ff;
+    --ff-hidden-tile: #1d4ed8;
+    --ff-table-hover: rgba(245, 158, 11, 0.22);
     --bg-color: var(--ff-board-bg);
     --text-color: var(--ff-ink-light);
     --border-color: var(--ff-panel-border);
@@ -20,17 +20,26 @@
 
 .family-feud-marquee {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     flex-wrap: wrap;
     gap: 1rem;
     margin-bottom: 1rem;
-    padding: 0.9rem 1.1rem;
+    padding: 0.85rem 1.1rem;
+    max-height: 6.5rem;
     border-radius: 0.5rem;
-    background: linear-gradient(135deg, rgba(217, 119, 6, 0.88), rgba(120, 53, 15, 0.92));
-    border: 2px solid var(--ff-accent-brown);
+    background:
+        linear-gradient(135deg, rgba(30, 58, 138, 0.82), rgba(11, 31, 58, 0.9)),
+        url('/images/SpinOrSpell/marquee-accent.png') center / cover no-repeat;
+    border: 2px solid var(--ff-accent-gold);
     box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.35);
     text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+}
+
+/* Markup keeps the image for unstyled fallback; styled view uses it as background only. */
+.family-feud-marquee-accent {
+    display: none;
 }
 
 .family-feud-eyebrow {
@@ -118,8 +127,8 @@
 }
 
 .family-feud-score-card {
-    background-color: var(--ff-accent-amber);
-    border: 2px solid var(--ff-accent-brown);
+    background-color: var(--ff-accent-deep);
+    border: 2px solid var(--ff-accent-gold);
     border-radius: 0.5rem;
     padding: 0.75rem 0.9rem;
     text-align: center;
@@ -164,7 +173,7 @@
     padding: 0.75rem 0.9rem;
     border-radius: 0.35rem;
     border: 2px solid var(--ff-accent-gold);
-    background-color: color-mix(in srgb, var(--ff-accent-amber) 35%, var(--ff-board-bg));
+    background-color: color-mix(in srgb, var(--ff-accent-deep) 55%, var(--ff-board-bg));
 }
 
 .family-feud-board {
@@ -174,7 +183,7 @@
     display: grid;
     gap: 0.55rem;
     background-color: var(--ff-board-bg);
-    border: 2px solid var(--ff-accent-amber);
+    border: 2px solid var(--ff-accent-gold);
     border-radius: 0.5rem;
 }
 
@@ -188,7 +197,7 @@
     border-radius: 0.3rem;
     border: 2px solid var(--ff-accent-amber);
     background-color: var(--ff-tile-bg);
-    color: var(--ff-accent-brown);
+    color: var(--ff-ink-dark);
     font-weight: 700;
 }
 
@@ -196,7 +205,7 @@
     background-color: var(--ff-hidden-tile);
     color: var(--ff-ink-light);
     border-bottom-width: 4px;
-    border-bottom-color: var(--ff-accent-brown);
+    border-bottom-color: var(--ff-accent-gold);
 }
 
 .family-feud-rank {
@@ -218,8 +227,8 @@
     padding: 0.2rem 0.55rem;
     border-radius: 999px;
     background-color: var(--ff-accent-amber);
-    border: 1px solid var(--ff-accent-brown);
-    color: var(--ff-ink-light);
+    border: 1px solid var(--ff-ink-dark);
+    color: var(--ff-ink-dark);
     font-weight: 700;
 }
 
@@ -261,10 +270,13 @@
 }
 
 @media (max-width: 767.98px) {
-    .family-feud-header,
+    .family-feud-marquee,
+    .family-feud-header {
+        align-items: flex-start;
+        max-height: none;
+    }
+
     .family-feud-status-row {
-        flex-direction: column;
-        align-items: stretch;
         grid-template-columns: 1fr;
     }
 
