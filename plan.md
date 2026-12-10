@@ -1,6 +1,6 @@
 # Family Feud implementation plan
 
-Add a Family Feud round that reuses the Ordering Game's flow: one admin-activated approved question, a top-five board counted from `ResponseCategoryAssignment`, one round per player per question, and server-side scoring. Players guess in the browser; the server decides matches, duplicates, strikes, and completion. No application code or migrations are included in this change.
+Add a Family Feud round that reuses the Ordering Game's flow: one admin-activated approved question, a top-five board counted from `ResponseCategoryAssignment`, one round per player per question, and server-side scoring. Players guess in the browser; the server decides matches, duplicates, strikes, and completion.
 
 ## What to reuse
 
@@ -14,7 +14,7 @@ Admin curation copies `AdminController.OrderingGame`, `ActivateOrderingGame`, an
 
 `OrderingGameController.Submit` is the guess flow to copy: `[HttpPost]`, `[ValidateAntiForgeryToken]`, `TempData`, and `RedirectToAction(nameof(Index))`. A Family Feud guess is the same kind of action as locking in a ranking. Do not add a Family Feud JSON endpoint or a page script that posts guesses. `fetch` stays on the demographic chart page, where it reads JSON and does not save gameplay.
 
-`Views/OrderingGame/Index.cshtml` is the page structure: `ViewData["Title"]`, Bootstrap cards, `TempData["Error"]` / `TempData["Success"]` alerts, and a `Scripts` section that loads one page file from `wwwroot/js/` with `asp-append-version`. `wwwroot/js/ordering-game.js` binds only when its root element exists. Scoped rules go in a sibling `.cshtml.css` file and use `--bg-color`, `--text-color`, and `--border-color` from `wwwroot/css/site.css`. The navbar in `Views/Shared/_Layout.cshtml` shows Ordering Game to `Admin` or `User`, and admin links only to `Admin`.
+`Views/OrderingGame/Index.cshtml` is the page structure: `ViewData["Title"]`, Bootstrap cards, and `TempData["Error"]` / `TempData["Success"]` alerts. `wwwroot/js/ordering-game.js` only reorders rows before that page's one submit. The Family Feud play page does not load a guess script. Scoped rules go in a sibling `.cshtml.css` file and use `--bg-color`, `--text-color`, and `--border-color` from `wwwroot/css/site.css`. The navbar in `Views/Shared/_Layout.cshtml` shows Ordering Game to `Admin` or `User`, and admin links only to `Admin`.
 
 Do not extract a shared service from the two existing top-five queries, add a guess table, add a fuzzy matcher, register a new DI service, edit `wwwroot/lib/`, edit Identity, or change Ordering Game, categorization, or seed data. `DbInitializerAndSeeder.RecreateAndSeedAsync` deletes the database and must not be called.
 
@@ -23,7 +23,7 @@ Do not extract a shared service from the two existing top-five queries, add a gu
 | File | Why it exists |
 | --- | --- |
 | `SurveySays/Models/FamilyFeudRules.cs` | Pure match, duplicate, strike, and score rules. Not registered in DI. Keeps the controller to load, call, and save, and gives unit tests a seam with no database. Related result types live in this file, as `OrderingGameViewModel.cs` groups its related types. |
-| `SurveySays/Models/DbModels/FamilyFeudRound.cs` | The one new table. Holds the snapshotted board and the mutable round. `FamilyFeudRoundStatus` lives here, as `QuestionType` lives with `Question`. |
+| `SurveySays/Models/DbModels/FamilyFeudRound.cs` | The one new table. Holds the snapshotted board and the mutable round. `FamilyFeudRoundStatus` is the enum defined in `FamilyFeudRules.cs`. |
 | `SurveySays/Models/ViewModels/FamilyFeudViewModel.cs` | Play-page model. The Ordering Game view model has no strikes, hidden slots, or round id. |
 | `SurveySays/Controllers/FamilyFeudController.cs` | Player and admin MVC actions, including `Guess`. Admin actions stay on this controller so `AdminController` does not grow. |
 | `SurveySays/Views/FamilyFeud/Index.cshtml` | Play page. The in-progress guess form posts to `Guess`. |
@@ -83,7 +83,8 @@ Add `FamilyFeudRound` in namespace `SurveySays.Models.DbModels`:
 - `BoardCategoryIds` and `BoardPointValues` as `int[]`, same length, rank order
 - `RevealedCategoryIds` as `int[]`
 - `WrongGuesses` as `string[]` of normalized misses
-- `Score` and `StrikeCount` (`Range` 0–3)
+- `Score`, the sum of snapshotted response counts, with no fixed maximum
+- `StrikeCount` (`Range` 0–3)
 - `Status` (`InProgress`, `Won`, `Lost`)
 - `StartedAtUtc`, `UpdatedAtUtc`, and nullable `CompletedAtUtc`
 
