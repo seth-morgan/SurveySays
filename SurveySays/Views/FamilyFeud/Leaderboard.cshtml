@@ -1,0 +1,56 @@
+@model List<LeaderboardEntryViewModel>
+
+@{
+    ViewData["Title"] = "Family Feud Leaderboard";
+}
+
+<div class="container py-4 family-feud-page family-feud-leaderboard-page">
+    <header class="family-feud-marquee family-feud-header">
+        <div>
+            <p class="family-feud-eyebrow">All-time standings</p>
+            <h1 class="family-feud-title">Family Feud Leaderboard</h1>
+            <img class="family-feud-marquee-accent"
+                 src="~/images/SpinOrSpell/marquee-accent.png"
+                 alt=""
+                 asp-append-version="true" />
+        </div>
+        <a asp-action="Index" class="family-feud-link-btn">Back to Family Feud</a>
+    </header>
+
+    @if (Model.Count == 0)
+    {
+        <section class="family-feud-panel family-feud-empty text-center">
+            <p class="family-feud-copy mb-0">No players have finished a Family Feud round yet.</p>
+        </section>
+    }
+    else
+    {
+        <section class="family-feud-panel">
+            <div class="family-feud-table-wrap">
+                <table class="family-feud-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Rank</th>
+                            <th scope="col">Player</th>
+                            <th scope="col">Total Score</th>
+                            <th scope="col">Games Played</th>
+                            <th scope="col">Last Played (UTC)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var entry in Model)
+                        {
+                            <tr>
+                                <th scope="row">#@entry.Rank</th>
+                                <td>@entry.PlayerName</td>
+                                <td><span class="family-feud-points-badge">@entry.TotalScore</span></td>
+                                <td>@entry.GamesPlayed</td>
+                                <td>@entry.LastPlayedUtc.ToString("MMM d, yyyy h:mm tt")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    }
+</div>

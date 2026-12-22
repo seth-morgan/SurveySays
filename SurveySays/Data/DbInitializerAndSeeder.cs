@@ -21,8 +21,29 @@ public static class DbInitializerAndSeeder
         var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
         var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
 
-        await context.Database.MigrateAsync();
-        
+        // Host tests set SURVEYSAYS_TESTING=1 and replace the DbContext with an in-memory SQLite
+        // database. That path must never run against PostgreSQL, so the main app database is untouched.
+        var isTesting = string.Equals(
+            Environment.GetEnvironmentVariable(HostTestMarkers.EnvironmentVariable),
+            HostTestMarkers.EnabledValue,
+            StringComparison.Ordinal);
+
+        if (isTesting)
+        {
+            if (context.Database.IsNpgsql())
+            {
+                throw new InvalidOperationException(
+                    $"{HostTestMarkers.EnvironmentVariable} is set, but the database provider is PostgreSQL. " +
+                    "Host tests must use SQLite so the main database is never migrated, seeded, or modified.");
+            }
+
+            await context.Database.EnsureCreatedAsync();
+        }
+        else
+        {
+            await context.Database.MigrateAsync();
+        }
+
         string[] roles = { "Admin", "User" };
         foreach (string role in roles)
         {
@@ -35,6 +56,13 @@ public static class DbInitializerAndSeeder
                         string.Join("; ", roleResult.Errors.Select(e => e.Description)));
                 }
             }
+        }
+
+        // Host tests create their own Admin and User accounts after the host starts.
+        // Skipping StartupSeeding.json keeps the real database and demo seed out of the test host.
+        if (isTesting)
+        {
+            return;
         }
 
         // Locate StartupSeeding.json reliably across local dev and Linux EC2

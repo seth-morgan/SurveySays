@@ -67,4 +67,6 @@ public class Question
     public DateTime? ReviewedAtUtc { get; set; }
 
     public bool IsOrderingGameActive { get; set; }
+
+    public bool IsFamilyFeudActive { get; set; }
 }
