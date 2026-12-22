@@ -65,6 +65,13 @@ public static class DbInitializerAndSeeder
             return;
         }
 
+        // Demo users share a checked-in development password. A public host must not create those accounts.
+        var environment = services.GetRequiredService<IHostEnvironment>();
+        if (!environment.IsDevelopment())
+        {
+            return;
+        }
+
         // Locate StartupSeeding.json reliably across local dev and Linux EC2
         string jsonPath = Path.Combine(AppContext.BaseDirectory, "Data", "StartupSeeding.json");
 

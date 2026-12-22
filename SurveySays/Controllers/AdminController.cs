@@ -20,20 +20,24 @@ public class AdminController : Controller
     private readonly UserManager<ApplicationUser> userManager;
     private readonly IServiceProvider services;
     private readonly ApplicationDbContext dbContext;
+    private readonly IHostEnvironment hostEnvironment;
 
     /// <summary>
     /// Creates the controller with the Identity user manager used to read users
     /// and the scoped service provider used by the shared database seed code.
     /// </summary>
+    /// <param name="dbContext">The application database context.</param>
     /// <param name="userManager">The Identity manager used to read users and their roles.</param>
     /// <param name="services">The current request's scoped service provider.</param>
+    /// <param name="hostEnvironment">The host environment used to keep destructive actions off public hosts.</param>
     public AdminController(
         ApplicationDbContext dbContext, UserManager<ApplicationUser> userManager,
-        IServiceProvider services)
+        IServiceProvider services, IHostEnvironment hostEnvironment)
     {
         this.dbContext = dbContext;
         this.userManager = userManager;
         this.services = services;
+        this.hostEnvironment = hostEnvironment;
     }
 
     /// <summary>
@@ -600,12 +604,19 @@ public class AdminController : Controller
     /// <summary>
     /// Permanently deletes the current database, recreates its schema, and runs
     /// the standard seed routine to restore the application's initial data.
+    /// Available only in Development.
     /// </summary>
-    /// <returns>A redirect to the refreshed database dashboard.</returns>
+    /// <returns>A redirect to the refreshed database dashboard, or not found outside Development.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> RecreateDatabase()
     {
+        // Recreating the database wipes live data, so the action stays on development hosts.
+        if (!hostEnvironment.IsDevelopment())
+        {
+            return NotFound();
+        }
+
         await DbInitializerAndSeeder.RecreateAndSeedAsync(services);
 
         TempData["StatusMessage"] = "The database was recreated and reseeded successfully.";

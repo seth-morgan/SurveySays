@@ -77,7 +77,8 @@ The solution is `SurveySays.slnx`. The only project is `SurveySays/SurveySays.cs
 - Google authentication keys are `Authentication:Google:ClientId` and `Authentication:Google:ClientSecret`. The Groq key is `Groq:ApiKey`.
 - Keep secrets in user secrets or the host environment. `appsettings.json` holds logging and `AllowedHosts` only. Do not commit connection strings, API keys, or client secrets.
 - Schema changes go through EF Core migrations (`dotnet ef migrations add <Name> --project SurveySays`). Do not edit `ApplicationDbContextModelSnapshot.cs` by hand.
-- Startup calls `DbInitializerAndSeeder.SeedAsync`, which runs `Database.MigrateAsync()` and ensures the `Admin` and `User` roles. `RecreateAndSeedAsync` deletes the database. Do not call it from the normal startup path.
+- Startup calls `DbInitializerAndSeeder.SeedAsync`, which runs `Database.MigrateAsync()` and ensures the `Admin` and `User` roles. Demo JSON seeding runs only in Development. `RecreateAndSeedAsync` deletes the database. Do not call it from the normal startup path, and keep the admin recreate action on development hosts.
+- Do not commit `appsettings.Production.json` or database dumps. Put placeholders only in `appsettings.Production.example.json`.
 - Unique indexes already exist for one response per user per question, one category name per question, and one category assignment per response. Preserve those invariants.
 
 ## Build and run
@@ -112,5 +113,6 @@ Cloud agents run on an Ubuntu VM. `.cursor/environment.json` installs the .NET 1
   - `Authentication__Google__ClientId`
   - `Authentication__Google__ClientSecret`
   - `Groq__ApiKey`
+  - `AllowedHosts`
 - If those values are missing, `.cursor/cloud-run.sh` supplies a VM-only database connection and placeholder Google keys so the host can start. Google sign-in and Groq categorization still need the real values from the Cloud Agents secrets dashboard.
 - Do not commit connection strings, API keys, or client secrets. Do not copy seed passwords into new configuration files.
