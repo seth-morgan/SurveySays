@@ -157,8 +157,8 @@ The factory then seeds an `Admin` user and a `User` user in SQLite. `FamilyFeudA
 - A non-admin `GET` of `FamilyFeud/Manage` is forbidden.
 - An admin can activate an eligible question, and that action clears the previous `IsFamilyFeudActive` flag.
 
-Run `dotnet test SurveySays.Tests/SurveySays.Tests.csproj` after this slice. The main PostgreSQL database must remain unchanged.
+Run `dotnet test SurveySays.Tests/SurveySays.Tests.csproj` after this slice.
 
 ## Review boundaries
 
-Implement one slice per change. Do not start the next slice's files early. After slice 2, review only the entity, the context configuration, and the generated migration. After slice 4, review that a finished or foreign round cannot change score or strikes and that hidden answers are absent from the HTML. Guesses are form posts, so there is no guess JSON to review.
+Implement one slice per change. Do not start the next slice's files early. After slice 2, review only the entity, the context configuration, and the generated migration. After slice 4, review that a finished or foreign round cannot change score or strikes and that hidden answers are absent from both the HTML and the JSON.
