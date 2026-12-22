@@ -15,9 +15,14 @@ namespace SurveySays.Tests;
 /// Hosts the web app against an in-memory SQLite database and seeds Admin and User accounts.
 /// The production PostgreSQL connection string is never used.
 /// </summary>
-public sealed class FamilyFeudWebApplicationFactory : WebApplicationFactory<Program>
+public class FamilyFeudWebApplicationFactory : WebApplicationFactory<Program>
 {
     private readonly SqliteConnection connection = new("DataSource=:memory:");
+
+    /// <summary>
+    /// Host environment used by this factory. Production launch tests override it.
+    /// </summary>
+    protected virtual string EnvironmentName => "Development";
 
     public string AdminUserId { get; private set; } = string.Empty;
 
@@ -39,7 +44,7 @@ public sealed class FamilyFeudWebApplicationFactory : WebApplicationFactory<Prog
             HostTestMarkers.EnvironmentVariable,
             HostTestMarkers.EnabledValue);
 
-        builder.UseEnvironment("Development");
+        builder.UseEnvironment(EnvironmentName);
         builder.UseSetting("Authentication:Google:ClientId", "test-client-id");
         builder.UseSetting("Authentication:Google:ClientSecret", "test-client-secret");
         builder.UseSetting("Groq:ApiKey", "test-groq-key");

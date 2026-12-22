@@ -6,6 +6,15 @@
 # dotenv files
 .env
 
+# Local secret configuration. Keep placeholders in *.example.json only.
+**/appsettings.Production.json
+**/appsettings.*.local.json
+**/secrets.json
+secrets.json
+
+# Database dumps can contain password hashes and personal data.
+*.backup
+
 # User-specific files
 *.rsuser
 *.suo

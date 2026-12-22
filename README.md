@@ -18,6 +18,9 @@ Open the project in VS Code, and make sure .NET 10 SDK is installed.
 Build and run the application using `dotnet run` in the terminal.
 Open the localhost URL provided by the application in the terminal in a web browser.
 
+Configuration:
+Keep connection strings, Google client secrets, and the Groq API key in user secrets or the host environment. Do not commit `appsettings.Production.json`. Copy `SurveySays/appsettings.Production.example.json` to a local untracked file only when you need a template, then replace every placeholder. Set `AllowedHosts` to the public hostname before a web launch.
+
 Current Features:
 - Home Page with a brief introduction
 - About Page featuring our team's goals and each member's profile

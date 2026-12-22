@@ -45,7 +45,7 @@ public class GroqCategorizationService : IGroqCategorizationService
     {
         if (string.IsNullOrWhiteSpace(_apiKey))
         {
-            throw new InvalidOperationException("Groq is not configured. Set Groq:ApiKey in User Secrets or AppSettings.");
+            throw new InvalidOperationException("Groq is not configured. Set Groq:ApiKey in user secrets or the host environment.");
         }
 
         var cleanCategories = existingCategories
