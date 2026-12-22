@@ -99,3 +99,18 @@ There is no test project. When you add behavior that can break, add a focused te
 - Vendor assets under `wwwroot/lib/`.
 - Generated migration files, except by adding a new migration.
 - Seed passwords and emails already checked in under `Data/`; do not copy that password into new configuration files.
+
+## Cursor Cloud specific instructions
+
+Cloud agents run on an Ubuntu VM. `.cursor/environment.json` installs the .NET 10 SDK and PostgreSQL, builds and tests the solution, then starts Postgres and the site.
+
+- Build and test with `dotnet test SurveySays.slnx`. Host tests use in-memory SQLite and do not need PostgreSQL.
+- The playable site is `https://localhost:7070`. If it is not already running, use `bash .cursor/cloud-run.sh`.
+- PostgreSQL lives on the VM at `127.0.0.1:5432`. Do not point the connection string at a developer laptop.
+- Local User Secrets are not available here. Nested config uses `__` in environment variables:
+  - `ConnectionStrings__DefaultConnection`
+  - `Authentication__Google__ClientId`
+  - `Authentication__Google__ClientSecret`
+  - `Groq__ApiKey`
+- If those values are missing, `.cursor/cloud-run.sh` supplies a VM-only database connection and placeholder Google keys so the host can start. Google sign-in and Groq categorization still need the real values from the Cloud Agents secrets dashboard.
+- Do not commit connection strings, API keys, or client secrets. Do not copy seed passwords into new configuration files.
