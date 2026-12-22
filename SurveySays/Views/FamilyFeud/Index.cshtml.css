@@ -38,7 +38,7 @@
 }
 
 /* Markup keeps the image for unstyled fallback; styled view uses it as background only. */
-.family-feud-marquee-accent {
+.family-feud-page ::deep .family-feud-marquee-accent {
     display: none;
 }
 
@@ -57,7 +57,7 @@
     color: var(--ff-ink-light);
 }
 
-.family-feud-link-btn,
+.family-feud-page ::deep .family-feud-link-btn,
 .family-feud-action-btn {
     display: inline-flex;
     align-items: center;
@@ -81,14 +81,14 @@
     transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
-.family-feud-link-btn:hover,
+.family-feud-page ::deep .family-feud-link-btn:hover,
 .family-feud-action-btn:hover {
     transform: translateY(-2px);
     color: var(--ff-ink-dark);
     border-color: var(--ff-accent-amber);
 }
 
-.family-feud-link-btn:active,
+.family-feud-page ::deep .family-feud-link-btn:active,
 .family-feud-action-btn:active {
     transform: translateY(1px);
 }
@@ -244,7 +244,7 @@
     font-weight: 700;
 }
 
-.family-feud-guess-form {
+.family-feud-page ::deep .family-feud-guess-form {
     margin-top: 0.25rem;
 }
 
@@ -273,7 +273,7 @@
 
 .family-feud-input:focus-visible,
 .family-feud-action-btn:focus-visible,
-.family-feud-link-btn:focus-visible,
+.family-feud-page ::deep .family-feud-link-btn:focus-visible,
 #family-feud-guess:focus-visible,
 #family-feud-guess-form button:focus-visible,
 #family-feud-start-form button:focus-visible {
@@ -319,14 +319,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .family-feud-link-btn,
+    .family-feud-page ::deep .family-feud-link-btn,
     .family-feud-action-btn {
         transition: none;
     }
 
-    .family-feud-link-btn:hover,
+    .family-feud-page ::deep .family-feud-link-btn:hover,
     .family-feud-action-btn:hover,
-    .family-feud-link-btn:active,
+    .family-feud-page ::deep .family-feud-link-btn:active,
     .family-feud-action-btn:active {
         transform: none;
     }

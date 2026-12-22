@@ -1,0 +1,14 @@
+.category-row {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+.rank-badge {
+  min-width: 2.4rem;
+}
+
+#sortable-categories {
+  border-radius: 0.75rem;
+  overflow: hidden;
+}

@@ -1,0 +1,28 @@
+nav[aria-label="Navigation for sections in about page"] {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+}
+
+article {
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 10px var(--shadow-color);
+}
+
+figure img {
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-color);
+  object-fit: cover;
+  background-color: var(--surface-color);
+}
+
+figcaption,
+dt {
+  color: var(--muted-color);
+}

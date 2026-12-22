@@ -36,7 +36,7 @@
 }
 
 /* Markup keeps the image for unstyled fallback; styled view uses it as background only. */
-.family-feud-leaderboard-page .family-feud-marquee-accent {
+.family-feud-leaderboard-page ::deep .family-feud-marquee-accent {
     display: none;
 }
 
@@ -55,7 +55,7 @@
     color: var(--ff-ink-light);
 }
 
-.family-feud-leaderboard-page .family-feud-link-btn {
+.family-feud-leaderboard-page ::deep .family-feud-link-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -78,7 +78,7 @@
     transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
-.family-feud-leaderboard-page .family-feud-link-btn:hover {
+.family-feud-leaderboard-page ::deep .family-feud-link-btn:hover {
     transform: translateY(-2px);
     color: var(--ff-ink-dark);
     border-color: var(--ff-accent-amber);
@@ -139,7 +139,7 @@
     font-weight: 700;
 }
 
-.family-feud-leaderboard-page .family-feud-link-btn:focus-visible {
+.family-feud-leaderboard-page ::deep .family-feud-link-btn:focus-visible {
     outline: 3px solid var(--ff-accent-gold);
     outline-offset: 2px;
 }
@@ -153,11 +153,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .family-feud-leaderboard-page .family-feud-link-btn {
+    .family-feud-leaderboard-page ::deep .family-feud-link-btn {
         transition: none;
     }
 
-    .family-feud-leaderboard-page .family-feud-link-btn:hover {
+    .family-feud-leaderboard-page ::deep .family-feud-link-btn:hover {
         transform: none;
     }
 }

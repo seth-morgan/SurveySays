@@ -1,0 +1,29 @@
+table {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+::deep td form {
+  display: inline;
+}
+
+caption {
+  caption-side: bottom;
+  padding-top: 0.75rem;
+  color: var(--muted-color);
+}
+
+td button {
+  margin-right: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  color: var(--text-color);
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 0.4rem;
+}
+
+td button:hover {
+  background-color: var(--bg-color);
+}

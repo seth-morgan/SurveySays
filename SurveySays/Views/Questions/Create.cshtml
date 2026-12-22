@@ -9,6 +9,7 @@
 
 <p>Submit a new question for the game. New questions start as drafts and must be reviewed before appearing in public surveys.</p>
 
+<div class="question-form-panel">
 <form asp-action="Create" method="post">
     <a asp-action="Index">Return without saving</a>
     <div asp-validation-summary="ModelOnly" role="alert"></div>
@@ -32,6 +33,7 @@
     <br />
     <button type="submit">Create Draft</button>
 </form>
+</div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

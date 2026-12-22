@@ -4,13 +4,13 @@
 }
 
 .import-results {
-    border-top: 1px solid var(--bs-border-color);
+    border-top: 1px solid var(--border-color);
     margin-top: 2rem;
     padding-top: 1.5rem;
 }
 
 .demographic-records {
-    border-top: 1px solid var(--bs-border-color);
+    border-top: 1px solid var(--border-color);
     margin-top: 2rem;
     padding-top: 1.5rem;
 }

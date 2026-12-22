@@ -5,15 +5,19 @@ h1 {
 }
 
 p {
-    color: #666;
+    color: var(--muted-color);
 }
 
 /* Main insights area */
 #demographic-insights {
     margin-top: 25px;
     padding: 25px;
-    background-color: #f8f9fa;
-    border: 1px solid #ddd;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
     border-radius: 10px;
     min-height: 250px;
+}
+
+.card {
+    background-color: var(--card-bg);
 }
