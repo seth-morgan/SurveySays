@@ -12,3 +12,8 @@
   border-radius: 0.75rem;
   overflow: hidden;
 }
+
+.card-header .badge.bg-light.text-dark {
+  background-color: #f8f9fa !important;
+  color: #111111 !important;
+}
