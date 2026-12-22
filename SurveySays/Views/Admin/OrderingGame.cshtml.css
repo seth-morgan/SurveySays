@@ -1,0 +1,8 @@
+.bg-light {
+  background-color: var(--surface-color) !important;
+  color: var(--text-color);
+}
+
+#question-preview-box {
+  border-color: var(--border-color) !important;
+}

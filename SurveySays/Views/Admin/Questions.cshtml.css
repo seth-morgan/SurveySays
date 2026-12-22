@@ -1,0 +1,29 @@
+table {
+  background-color: var(--card-bg);
+}
+
+::deep td form {
+  margin-top: 0.5rem;
+}
+
+::deep td select,
+::deep td input[type="text"] {
+  width: 100%;
+  max-width: 16rem;
+  margin-bottom: 0.4rem;
+  padding: 0.4rem 0.6rem;
+  background-color: var(--input-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 0.4rem;
+}
+
+td button {
+  padding: 0.3rem 0.7rem;
+  border-radius: 0.4rem;
+  border: 1px solid var(--border-color);
+  background-color: var(--surface-color);
+  color: var(--text-color);
+  font-weight: 600;
+  cursor: pointer;
+}

@@ -1,0 +1,19 @@
+.category-row {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+.rank-badge {
+  min-width: 2.4rem;
+}
+
+#sortable-categories {
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.card-header .badge.bg-light.text-dark {
+  background-color: #f8f9fa !important;
+  color: #111111 !important;
+}

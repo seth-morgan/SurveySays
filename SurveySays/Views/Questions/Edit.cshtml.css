@@ -1,0 +1,37 @@
+.question-form-panel {
+  max-width: 40rem;
+  padding: 1.25rem;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 10px var(--shadow-color);
+}
+
+.question-form-panel ::deep form > div {
+  margin-bottom: 1rem;
+}
+
+textarea,
+.question-form-panel ::deep select {
+  width: 100%;
+  max-width: 100%;
+  padding: 0.6rem 0.85rem;
+  background-color: var(--input-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+}
+
+button[type="submit"] {
+  padding: 0.55rem 1rem;
+  color: #ffffff;
+  background-color: #1b6ec2;
+  border: 1px solid #1861ac;
+  border-radius: 0.5rem;
+  font-weight: 600;
+}
+
+.field-validation-error,
+.validation-summary-errors {
+  color: var(--danger-color);
+}

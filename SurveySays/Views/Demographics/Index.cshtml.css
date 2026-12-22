@@ -1,0 +1,15 @@
+h1,
+h2 {
+  margin-top: 1.25rem;
+}
+
+table {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+caption {
+  color: var(--muted-color);
+}
