@@ -173,6 +173,9 @@ namespace SurveySays.Migrations
                     b.Property<DateTime>("CreatedAtUtc")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<bool>("IsFamilyFeudActive")
+                        .HasColumnType("boolean");
+
                     b.Property<bool>("IsOrderingGameActive")
                         .HasColumnType("boolean");
 
@@ -395,6 +398,65 @@ namespace SurveySays.Migrations
                     b.ToTable("Demographics");
                 });
 
+            modelBuilder.Entity("SurveySays.Models.DbModels.FamilyFeudRound", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.PrimitiveCollection<int[]>("BoardCategoryIds")
+                        .IsRequired()
+                        .HasColumnType("integer[]");
+
+                    b.PrimitiveCollection<int[]>("BoardPointValues")
+                        .IsRequired()
+                        .HasColumnType("integer[]");
+
+                    b.Property<DateTime?>("CompletedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("PlayerId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("QuestionId")
+                        .HasColumnType("integer");
+
+                    b.PrimitiveCollection<int[]>("RevealedCategoryIds")
+                        .IsRequired()
+                        .HasColumnType("integer[]");
+
+                    b.Property<int>("Score")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("StartedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("StrikeCount")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("UpdatedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.PrimitiveCollection<string[]>("WrongGuesses")
+                        .IsRequired()
+                        .HasColumnType("text[]");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("QuestionId");
+
+                    b.HasIndex("PlayerId", "QuestionId")
+                        .IsUnique();
+
+                    b.ToTable("FamilyFeudRounds");
+                });
+
             modelBuilder.Entity("SurveySays.Models.DbModels.OrderingGameAttempt", b =>
                 {
                     b.Property<int>("Id")
@@ -575,6 +637,23 @@ namespace SurveySays.Migrations
                         .IsRequired();
 
                     b.Navigation("ApplicationUser");
+                });
+
+            modelBuilder.Entity("SurveySays.Models.DbModels.FamilyFeudRound", b =>
+                {
+                    b.HasOne("SurveySays.Data.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("PlayerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Question", "Question")
+                        .WithMany()
+                        .HasForeignKey("QuestionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Question");
                 });
 
             modelBuilder.Entity("SurveySays.Models.DbModels.OrderingGameAttempt", b =>

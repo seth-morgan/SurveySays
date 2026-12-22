@@ -16,7 +16,6 @@ public class DemographicFilterQuery
     public bool? Gamer { get; set; }
 }
 
-// Chart.js-ready response shapes
 public record ChartSeriesDto(
     string Title,
     int TotalMatchingUsers,

@@ -1,0 +1,17 @@
+{
+  "name": "Survey Says",
+  "platform": "ubuntu",
+  "baseInstall": "bash .cursor/cloud-base-install.sh",
+  "install": "bash .cursor/cloud-install.sh",
+  "start": "bash .cursor/cloud-start.sh",
+  "ports": [
+    { "name": "https", "port": 7070 }
+  ],
+  "terminals": [
+    {
+      "name": "Survey Says",
+      "command": "bash .cursor/cloud-run.sh",
+      "description": "Runs the ASP.NET Core site on https://localhost:7070 after PostgreSQL is up."
+    }
+  ]
+}
