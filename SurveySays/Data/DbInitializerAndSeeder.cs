@@ -9,10 +9,28 @@ public static class DbInitializerAndSeeder
 {
     public static async Task RecreateAndSeedAsync(IServiceProvider services)
     {
+        // Recreating the database wipes live data, so this path stays on development hosts.
+        RefuseUnlessDevelopment(services, "Database recreate");
+
         var context = services.GetRequiredService<ApplicationDbContext>();
 
         await context.Database.EnsureDeletedAsync();
         await SeedAsync(services);
+    }
+
+    /// <summary>
+    /// Throws when demo user seeding or database recreate is requested outside Development.
+    /// </summary>
+    /// <param name="services">The current scope, which must include the host environment.</param>
+    /// <param name="action">The refused action name, used in the exception message.</param>
+    public static void RefuseUnlessDevelopment(IServiceProvider services, string action)
+    {
+        var environment = services.GetRequiredService<IHostEnvironment>();
+        if (!environment.IsDevelopment())
+        {
+            throw new InvalidOperationException(
+                $"{action} is allowed only when the environment is Development.");
+        }
     }
 
     public static async Task SeedAsync(IServiceProvider services)
@@ -58,6 +76,9 @@ public static class DbInitializerAndSeeder
             }
         }
 
+        // First Admin comes from operator configuration, never from a checked-in production password.
+        await FirstAdminBootstrap.EnsureAsync(services);
+
         // Host tests create their own Admin and User accounts after the host starts.
         // Skipping StartupSeeding.json keeps the real database and demo seed out of the test host.
         if (isTesting)
@@ -71,6 +92,8 @@ public static class DbInitializerAndSeeder
         {
             return;
         }
+
+        RefuseUnlessDevelopment(services, "Demo user seeding");
 
         // Locate StartupSeeding.json reliably across local dev and Linux EC2
         string jsonPath = Path.Combine(AppContext.BaseDirectory, "Data", "StartupSeeding.json");

@@ -76,8 +76,11 @@ The solution is `SurveySays.slnx`. The only project is `SurveySays/SurveySays.cs
 - PostgreSQL is accessed through `ApplicationDbContext` and Npgsql. Connection string key: `ConnectionStrings:DefaultConnection`.
 - Google authentication keys are `Authentication:Google:ClientId` and `Authentication:Google:ClientSecret`. The Groq key is `Groq:ApiKey`.
 - Keep secrets in user secrets or the host environment. `appsettings.json` holds logging and `AllowedHosts` only. Do not commit connection strings, API keys, or client secrets.
+- A web launch must set `ASPNETCORE_ENVIRONMENT=Production`, a real `AllowedHosts` value, and secrets in the host environment. Development enables demo user seeding and database recreate.
+- Forwarded headers run before HSTS and trust only `ForwardedHeaders:KnownProxies` (`ForwardedHeaders__KnownProxies`). Document that setting for any reverse proxy or load balancer.
 - Schema changes go through EF Core migrations (`dotnet ef migrations add <Name> --project SurveySays`). Do not edit `ApplicationDbContextModelSnapshot.cs` by hand.
-- Startup calls `DbInitializerAndSeeder.SeedAsync`, which runs `Database.MigrateAsync()` and ensures the `Admin` and `User` roles. Demo JSON seeding runs only in Development. `RecreateAndSeedAsync` deletes the database. Do not call it from the normal startup path, and keep the admin recreate action on development hosts.
+- Startup calls `DbInitializerAndSeeder.SeedAsync`, which runs `Database.MigrateAsync()` and ensures the `Admin` and `User` roles. Demo user seeding runs only in Development. Question and answer seed data stay in `Data/StartupSeeding.json`. `RecreateAndSeedAsync` deletes the database. Do not call it from the normal startup path, and keep the admin recreate action on development hosts.
+- A new Production database gets its first Admin from `FirstAdmin__Email`, plus `FirstAdmin__Password` when that email is not already registered. Do not check in a production password. Registration stays User.
 - Do not commit `appsettings.Production.json` or database dumps. Put placeholders only in `appsettings.Production.example.json`.
 - Unique indexes already exist for one response per user per question, one category name per question, and one category assignment per response. Preserve those invariants.
 
@@ -114,5 +117,8 @@ Cloud agents run on an Ubuntu VM. `.cursor/environment.json` installs the .NET 1
   - `Authentication__Google__ClientSecret`
   - `Groq__ApiKey`
   - `AllowedHosts`
+  - `ForwardedHeaders__KnownProxies`
+  - `FirstAdmin__Email`
+  - `FirstAdmin__Password`
 - If those values are missing, `.cursor/cloud-run.sh` supplies a VM-only database connection and placeholder Google keys so the host can start. Google sign-in and Groq categorization still need the real values from the Cloud Agents secrets dashboard.
 - Do not commit connection strings, API keys, or client secrets. Do not copy seed passwords into new configuration files.

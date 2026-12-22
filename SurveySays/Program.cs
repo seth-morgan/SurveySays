@@ -1,7 +1,6 @@
-using System.Net;
-using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using SurveySays;
 using SurveySays.Data;
 using SurveySays.Services;
 
@@ -65,6 +64,10 @@ if (!builder.Environment.IsDevelopment())
 
 var app = builder.Build();
 
+// Forwarded headers must run before HSTS and HTTPS redirection so the original scheme is known.
+// Trust X-Forwarded-* only from proxies listed in ForwardedHeaders:KnownProxies.
+app.UseForwardedHeaders(ForwardedHeadersSetup.CreateOptions(app.Configuration));
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
@@ -82,13 +85,6 @@ if (!app.Environment.IsDevelopment())
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
-
-// Trust forwarded headers only from a reverse proxy on this machine, such as Nginx.
-app.UseForwardedHeaders(new ForwardedHeadersOptions
-{
-    ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto,
-    KnownProxies = { IPAddress.Loopback, IPAddress.IPv6Loopback }
-});
 
 app.UseHttpsRedirection();
 app.UseRouting();
