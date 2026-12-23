@@ -1,25 +1,94 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
+    var canPlay = User.IsInRole("Admin") || User.IsInRole("User");
 }
 
 <div class="text-center mb-4">
-    <h1 class="display-4">Welcome to Survey Says</h1>
+    <h1 class="display-4">Survey Says</h1>
+    <p class="lead mb-0">
+        A survey guessing game. Players answer approved questions, those answers are stored,
+        and later rounds ask players to guess the most popular answers.
+    </p>
 </div>
 
-<div class="mx-auto" style="max-width: 700px;">
-    <p class="lead">
-        Survey Says is a survey based guessing game. Players try to predict what the majority of
-        other people would answer to a given question.
-    </p>
+<section class="mb-4" aria-labelledby="how-to-play-heading">
+    <h2 id="how-to-play-heading" class="h3">How a round works</h2>
+    <ol>
+        <li>Sign in, then submit one answer to each approved survey question. Each answer is stored.</li>
+        <li>Admins approve questions. Stored answers are grouped into categories.</li>
+        <li>
+            An administrator activates one question at a time for Ordering Game or Family Feud
+            when that question has five categorized answers.
+        </li>
+        <li>Players guess the popular answers in those games. Finished scores go to each game's leaderboard.</li>
+    </ol>
+</section>
+
+<section class="mb-4" aria-labelledby="games-heading">
+    <h2 id="games-heading" class="h3">Games</h2>
+    <div class="row g-3">
+        <div class="col-12 col-md-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body d-flex flex-column">
+                    <h3 class="h5 card-title">Ordering Game</h3>
+                    <p class="card-text">
+                        Rank the top five categorized answers for the active question from most popular
+                        to fifth most popular. You get one submission for that question. The score is how
+                        many ranks match, from 0 to 5.
+                    </p>
+                    @if (canPlay)
+                    {
+                        <div class="mt-auto d-flex flex-wrap gap-2">
+                            <a class="btn btn-primary" asp-controller="OrderingGame" asp-action="Index">Play Ordering Game</a>
+                            <a class="btn btn-outline-primary" asp-controller="OrderingGame" asp-action="Leaderboard">Ordering Game leaderboard</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body d-flex flex-column">
+                    <h3 class="h5 card-title">Family Feud</h3>
+                    <p class="card-text">
+                        Guess the top five answers for the active question. A match reveals that answer
+                        and awards points equal to how many stored responses belong to it. Three misses
+                        lose the round. You get one round for that question.
+                    </p>
+                    @if (canPlay)
+                    {
+                        <div class="mt-auto d-flex flex-wrap gap-2">
+                            <a class="btn btn-primary" asp-controller="FamilyFeud" asp-action="Index">Play Family Feud</a>
+                            <a class="btn btn-outline-primary" asp-controller="FamilyFeud" asp-action="Leaderboard">Family Feud leaderboard</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mb-4" aria-labelledby="surveys-heading">
+    <h2 id="surveys-heading" class="h3">Surveys and questions</h2>
     <p>
-        It's purely a service for entertainment purposes. The user tries to guess what most people would answer. The intended user is someone that's casual, looking for a quick game.
+        Signed-in players can answer approved questions and create questions of their own.
+        New questions start as drafts until an administrator reviews them. Signed-in players
+        can also save their own demographic information.
     </p>
-    <h2>
-        Planned capabilities
-    </h2>
-    <ul>
-        <li> Your responses are stored in a database for future Survey Says use</li>
-        <li> Survey Says will pull on a database during your session to compare your answers to the overall answers of survey takers</li>
-        <li> We will collect general demographic information </li>
-    </ul>
-</div>
+    @if (canPlay)
+    {
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-outline-primary" asp-controller="Responses" asp-action="Index">Answer questions</a>
+            <a class="btn btn-outline-primary" asp-controller="Questions" asp-action="Index">Your questions</a>
+            <a class="btn btn-outline-primary" asp-controller="Demographics" asp-action="Index">Demographics</a>
+        </div>
+    }
+    else
+    {
+        <p class="mb-2">Register or sign in to answer questions and play.</p>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-primary" asp-area="Identity" asp-page="/Account/Register">Register</a>
+            <a class="btn btn-outline-primary" asp-area="Identity" asp-page="/Account/Login">Login</a>
+        </div>
+    }
+</section>
