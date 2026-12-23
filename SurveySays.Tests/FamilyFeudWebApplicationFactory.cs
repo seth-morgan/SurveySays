@@ -124,7 +124,8 @@ public class FamilyFeudWebApplicationFactory : WebApplicationFactory<Program>
         if (disposing)
         {
             connection.Dispose();
-            Environment.SetEnvironmentVariable(HostTestMarkers.EnvironmentVariable, null);
+            // Leave SURVEYSAYS_TESTING set. Host tests share this process, and clearing the
+            // flag while another factory is starting makes SeedAsync run PostgreSQL migrations.
         }
 
         base.Dispose(disposing);

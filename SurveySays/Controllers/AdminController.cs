@@ -154,11 +154,6 @@ public class AdminController : Controller
     [HttpGet]
     public async Task<IActionResult> Categorize(int questionId)
     {
-        // CLEAR OTHER QUESTION'S TEMP DATA MESSAGES TO AVOID CONFUSION
-        TempData.Remove("SuccessMessage");
-        TempData.Remove("ErrorMessage");
-        TempData.Remove("InfoMessage");
-
         // Fetch approved question
         var question = await dbContext.Questions
             .FirstOrDefaultAsync(q => q.Id == questionId && q.Status == QuestionStatus.Approved);
@@ -208,7 +203,8 @@ public class AdminController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ExecuteCategorization(int questionId, string? adminInstructions, 
         [FromServices] IGroqCategorizationService groqService,
-        [FromServices] IMemoryCache cache)
+        [FromServices] IMemoryCache cache,
+        CancellationToken cancellationToken)
     {
         var question = await dbContext.Questions
             .FirstOrDefaultAsync(q => q.Id == questionId && q.Status == QuestionStatus.Approved);
@@ -226,6 +222,7 @@ public class AdminController : Controller
         var uncategorizedResponses = await dbContext.Responses
             .Where(r => r.QuestionId == questionId &&
                         !dbContext.ResponseCategoryAssignments.Any(a => a.ResponseId == r.Id))
+            .OrderBy(r => r.Id)
             .ToDictionaryAsync(r => r.Id, r => r.AnswerText);
 
         if (uncategorizedResponses.Count == 0)
@@ -240,7 +237,8 @@ public class AdminController : Controller
                 question.Prompt,
                 existingCategories,
                 uncategorizedResponses,
-                adminInstructions);
+                adminInstructions,
+                cancellationToken);
 
             var proposalId = Guid.NewGuid();
             var proposal = new CachedCategorizationProposal
@@ -249,6 +247,7 @@ public class AdminController : Controller
                 QuestionId = question.Id,
                 QuestionPrompt = question.Prompt,
                 Categories = result.Categories,
+                UnassignedResponseIds = result.UnassignedResponseIds,
                 RawJsonResponse = result.RawJson
             };
 
@@ -285,6 +284,7 @@ public class AdminController : Controller
         // Pull all response IDs across categories to look up their original text in one batch query
         var allResponseIds = proposal.Categories
             .SelectMany(c => c.AssignedResponseIds)
+            .Concat(proposal.UnassignedResponseIds)
             .Distinct()
             .ToList();
 
@@ -298,6 +298,15 @@ public class AdminController : Controller
             QuestionId = proposal.QuestionId,
             QuestionPrompt = proposal.QuestionPrompt,
             RawJsonResponse = proposal.RawJsonResponse,
+            UnassignedResponseCount = proposal.UnassignedResponseIds.Count,
+            UnassignedResponses = proposal.UnassignedResponseIds
+                .Where(id => responsesDict.ContainsKey(id))
+                .Select(id => new AssignedResponseDisplayDto
+                {
+                    ResponseId = id,
+                    AnswerText = responsesDict[id]
+                })
+                .ToList(),
             Categories = proposal.Categories.Select(c => new ProposedCategoryDisplayDto
             {
                 CategoryName = c.CategoryName,
@@ -388,7 +397,10 @@ public class AdminController : Controller
 
         cache.Remove(cacheKey);
 
-        TempData["SuccessMessage"] = $"Successfully approved and persisted {newAssignments.Count} response category assignments.";
+        var leftoverCount = proposal.UnassignedResponseIds.Count;
+        TempData["SuccessMessage"] = leftoverCount == 0
+            ? $"Successfully approved and persisted {newAssignments.Count} response category assignments."
+            : $"Successfully approved and persisted {newAssignments.Count} response category assignments. {leftoverCount} pending responses were left unassigned.";
         return RedirectToAction(nameof(Categorization));
     }
 

@@ -12,6 +12,24 @@
         <p class="text-muted mb-0">Inspect proposed categories and response assignments before saving to the database.</p>
     </header>
 
+    @if (Model.UnassignedResponseCount > 0)
+    {
+        <div class="alert alert-warning shadow-sm mb-4" role="status">
+            <strong>
+                @Model.UnassignedResponseCount
+                pending @(Model.UnassignedResponseCount == 1 ? "response was" : "responses were")
+                left unassigned.
+            </strong>
+            Those answers stay pending and are not saved if you approve this proposal.
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-success shadow-sm mb-4" role="status">
+            0 pending responses were left unassigned.
+        </div>
+    }
+
     <div class="card shadow-sm mb-4">
         <div class="card-header bg-body-tertiary d-flex justify-content-between align-items-center">
             <span class="badge text-bg-primary">Survey Question</span>
@@ -94,6 +112,29 @@
                         </div>
                     </div>
                 }
+
+                @if (Model.UnassignedResponses.Any())
+                {
+                    <div class="col-12">
+                        <div class="card shadow-sm border-warning">
+                            <div class="card-header bg-body-tertiary d-flex justify-content-between align-items-center">
+                                <h3 class="h6 mb-0 fw-bold">Left unassigned</h3>
+                                <span class="badge text-bg-warning">@Model.UnassignedResponseCount responses</span>
+                            </div>
+                            <div class="card-body p-0">
+                                <ul class="list-group list-group-flush">
+                                    @foreach (var resp in Model.UnassignedResponses)
+                                    {
+                                        <li class="list-group-item d-flex justify-content-between align-items-start py-2">
+                                            <span>@resp.AnswerText</span>
+                                            <small class="text-muted ms-2">#@resp.ResponseId</small>
+                                        </li>
+                                    }
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                }
             </div>
         </div>
 
@@ -118,7 +159,7 @@
         <div class="card-body d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3">
             <div>
                 <p class="mb-0 fw-medium">Ready to apply these categories?</p>
-                <small class="text-muted">Approving persists categories and links responses. Rejecting discards the proposal from memory.</small>
+                <small class="text-muted">Approving persists assigned categories and links those responses. Unassigned answers stay pending. Rejecting discards the proposal from memory.</small>
             </div>
             <div class="d-flex gap-2">
                 <form asp-action="Reject" method="post" class="d-inline">
