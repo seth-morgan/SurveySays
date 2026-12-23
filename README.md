@@ -1,75 +1,178 @@
-Project: Survey Says
+# Survey Says
 
-Authors: Seth Morgan and Kenzie Smith
+Survey Says is an ASP.NET Core MVC survey guessing game. Players answer approved questions. Administrators moderate those questions and group the stored answers into categories. Players then guess the most popular answers in Ordering Game or Family Feud.
 
-GitHub Usernames: seth-morgan and kenzieS1127
+The solution is `SurveySays.slnx`. The web project is `SurveySays/SurveySays.csproj` and targets .NET 10. Data lives in PostgreSQL through Entity Framework Core.
 
-Domains: seth-orion.org (Seth Morgan) and kenzies.org (Kenzie Smith)
+## Who uses the site
 
-Description:
-Survey Says is a web game where the user is prompted to answer a series of questions. The answers from all users are pooled and the game will then have the user guess what the majority of players answered. 
-Users can create questions for the game, and update their own information.
-Users can respond to questions, and play a sorting game to guess the top 5 answers' order for an activated questions.
-The game is structured in a ASP.NET Core Model-View-Controller (MVC) application.
+| Audience | Access |
+| --- | --- |
+| Visitors | Home, About, Privacy, registration, and sign-in. |
+| `User` | Answer approved questions, author questions, save demographics, and play both games. |
+| `Admin` | Everything a `User` can do, plus moderation, categorization, game activation, demographics tools, and the database dashboard. |
 
-Building and Running:
-Clone the repository.
-Open the project in VS Code, and make sure .NET 10 SDK is installed. 
-Build and run the application using `dotnet run` in the terminal.
-Open the localhost URL provided by the application in the terminal in a web browser.
+Registration and Google sign-in assign the `User` role. A new Production database gets its first `Admin` from host configuration, described below.
 
-Configuration:
-Keep connection strings, Google client secrets, and the Groq API key in user secrets or the host environment. Do not commit `appsettings.Production.json`. Copy `SurveySays/appsettings.Production.example.json` to a local untracked file only when you need a template, then replace every placeholder.
+## How a round works
 
-A web launch must set `ASPNETCORE_ENVIRONMENT=Production`, a real `AllowedHosts` value for the public hostname, and secrets in the host environment. Development enables demo user seeding and the admin database-recreate action; leave Development off on a public host.
+1. A signed-in player submits one free-text answer to each approved question.
+2. An administrator approves questions. Stored answers are grouped into categories, with Groq proposals that an administrator reviews before they are saved.
+3. An administrator activates one approved question at a time for Ordering Game or Family Feud when that question has five categorized answers.
+4. Players guess the popular answers. Finished scores go to each game's leaderboard.
 
-Forwarded headers are honored only from proxy IP addresses listed in `ForwardedHeaders:KnownProxies` (environment variable `ForwardedHeaders__KnownProxies`). Set that to the reverse proxy or load balancer address. An empty value trusts no proxy.
+Ordering Game and Family Feud keep separate active questions. Activating a question for one game leaves the other game's active question unchanged.
 
-A new Production database has no Admin until an operator sets `FirstAdmin__Email`. If that email is not already registered, also set `FirstAdmin__Password` in the host environment. Do not put a production admin password in the repository. Registration and Google sign-in still assign the User role.
+## Features
 
-Treat the historical database dump as exposed and rotate every account and secret that appeared in it. Rotate any demo accounts that were already seeded on a deployed database. Git history is not rewritten by this project.
+### Public pages
 
-Current Features:
-- Home Page with a brief introduction
-- About Page featuring our team's goals and each member's profile
-- Encyclopedia dropdown with informative pages about web development
-- Login features with Google autherntication
-- Admin, User roles integrated into login
-- Application is walled off for certain sections for user types
-- Database stores user data and demographics
-- Users can create questions, Admin can moderate questions. (also stored in database)
-- Style examples in Encyclopedia
-- CSS styled demographics edit page
-- Users can answer approved questions
-- AI powered categorization of responses with admin verification
-- JS powered ordering game for top five categories of a question (Admin activates 1 question at a time)
+- Home (`/`) describes the game loop and links signed-in players to surveys and games.
+- About (`/Home/About`) covers the Green Team and each member's profile.
+- Privacy (`/Home/Privacy`) is the site privacy page.
 
-Work Division:
-Our work was done in pair programming completely, both in person and virtually.
+### Accounts
 
-AI usage:
-AI was used as a resource to learn how to properly use html tags to better make use of the language.
-AI was used to generate certain CSS elements
-AI was used to assist in JSON parsing, engineering prompts for AI assisted categorization.
+- ASP.NET Identity registration and login, plus Google authentication.
+- Roles `Admin` and `User`. Navigation and controllers gate pages by those roles.
 
-Issues:
-There are no current issues that we know of.
+### Questions and answers
 
-Explanations
-Program.cs:
-    The function of Program.cs is to configure and start our dotnet application. It configures the HTTP request pipeline, routing, and starts the application.
+- Signed-in players with the `User` or `Admin` role can create questions. New questions start as drafts.
+- Authors can edit their own unapproved questions, delete drafts, and submit drafts or rejected questions for approval.
+- Administrators approve or reject pending questions from Moderate Questions (`/Admin/Questions`).
+- Players submit one answer per approved question from Responses (`/Responses`).
 
-The Controllers directory:
-    The Controllers directory holds all the controller files for the project. Ours only holds the HomeController right now, which handles switching between pages.
+### Categorization
 
-The Views directory:
-    The Views directory is where each page's html is stored. The Views directory only holds view involved files. These files directly create what the user sees when they launch the website.
+Administrators open AI Response Categorization (`/Admin/Categorization`) for approved questions.
 
-Views/Shared content:
-    Our view files are mainly split up among each page. Each page has a cshtml file which holds the main section of the page's display. They also declare a Title which _Layout.cshtml uses for the browser tab. This file covers what is shared between each page. This ensures all pages have the same navbar, footer, and the `<main>` region.
+- Groq proposes category names from a sample of pending answers, then assigns every pending answer in batches against that frozen name list.
+- Answers that fit no frozen name stay unassigned.
+- The administrator can add optional instructions, add a category by hand, or reset a question's categories.
+- A proposal stays in memory for review. Approving saves new categories and assignments. Discarding leaves the database unchanged. Unassigned answers stay pending after approval.
 
-The Models directory:
-    The Models directory is where all model files are held. There is currently only a file which holds information which the error page can use.
+Categorization needs `Groq:ApiKey`. The host can start without that key; a categorization run then fails until the key is set.
 
-wwwroot:
-    The wwwroot folder is where all local files which the browser can access are held. Images, Javascript, CSS, and favicons are stored here. This allows images or style components to be used directly by pages and sent to the browser.
+### Games
+
+Both games require a signed-in player and an administrator-activated question with five categorized answers. Each player gets one attempt or round per question.
+
+**Ordering Game** (`/OrderingGame`)
+
+- Rank the top five categorized answers from most popular to fifth most popular.
+- The score is how many ranks match, from 0 to 5.
+- `/OrderingGame/Leaderboard` ranks players by total score.
+
+**Family Feud** (`/FamilyFeud`)
+
+- Guess the top five answers. A match reveals that answer and awards points equal to how many stored responses belong to it.
+- Three misses lose the round. Revealing all five answers wins it.
+- `/FamilyFeud/Leaderboard` lists finished rounds only.
+
+Administrators activate or deactivate Ordering Game at `/Admin/OrderingGame` and Family Feud at `/FamilyFeud/Manage`.
+
+### Demographics
+
+- Signed-in players view and edit their own demographic record at `/Demographics`. Administrators can open another user's record.
+- Administrators use Demographic Insights (`/DemographicInsights`) to filter records and chart them.
+- The Demographic Explorer API under `api/v1/demographic-explorer` is admin-only and suppresses groups smaller than five.
+- Administrators can import demographic JSON at `/DemographicImport`. Rows match Identity users by email.
+
+### Administration and reference pages
+
+- Database Dashboard (`/Admin/DatabaseDashboard`) lists users and roles. In Development it can recreate and reseed the database.
+- Signed-in users can open the Web Encyclopedia pages from the navbar. The CSS and Layout article links to Spin and Spell style examples.
+
+## Prerequisites
+
+- [.NET 10 SDK](https://dotnet.microsoft.com/download)
+- PostgreSQL
+- A Google OAuth client ID and secret, because the host requires those keys at startup
+- A Groq API key when you want administrators to run categorization
+- The ASP.NET Core HTTPS development certificate for local HTTPS (`dotnet dev-certs https`)
+
+## Configuration
+
+Keep secrets in user secrets or the host environment. `SurveySays/appsettings.json` holds logging and `AllowedHosts` only. Do not commit connection strings, API keys, client secrets, or `appsettings.Production.json`.
+
+Name these keys. Supply values yourself.
+
+| Key | Environment variable | Purpose |
+| --- | --- | --- |
+| `ConnectionStrings:DefaultConnection` | `ConnectionStrings__DefaultConnection` | PostgreSQL connection string. Required at startup. |
+| `Authentication:Google:ClientId` | `Authentication__Google__ClientId` | Google OAuth client ID. Required at startup. |
+| `Authentication:Google:ClientSecret` | `Authentication__Google__ClientSecret` | Google OAuth client secret. Required at startup. |
+| `Groq:ApiKey` | `Groq__ApiKey` | Groq API key for categorization. |
+| `AllowedHosts` | `AllowedHosts` | Host filtering. Set the public hostname on a web launch. |
+| `ForwardedHeaders:KnownProxies` | `ForwardedHeaders__KnownProxies` | Proxy IP addresses allowed to send forwarded headers. An empty value trusts no proxy. |
+| `FirstAdmin:Email` | `FirstAdmin__Email` | Email of the first Production Admin, used when no Admin exists yet. |
+| `FirstAdmin:Password` | `FirstAdmin__Password` | Password used only when that email is not already registered. |
+
+Local user secrets, from the repository root:
+
+```bash
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "<postgresql-connection-string>" --project SurveySays
+dotnet user-secrets set "Authentication:Google:ClientId" "<google-client-id>" --project SurveySays
+dotnet user-secrets set "Authentication:Google:ClientSecret" "<google-client-secret>" --project SurveySays
+dotnet user-secrets set "Groq:ApiKey" "<groq-api-key>" --project SurveySays
+```
+
+`SurveySays/appsettings.Production.example.json` is a placeholder template. Copy it to a local untracked file only when you need that shape, then replace every placeholder. Do not check in the filled file.
+
+## Launch locally
+
+From the repository root:
+
+```bash
+dotnet build SurveySays/SurveySays.csproj
+dotnet run --project SurveySays/SurveySays.csproj --launch-profile https
+```
+
+The HTTPS profile sets `ASPNETCORE_ENVIRONMENT=Development` and listens on `https://localhost:7070`. Startup applies Entity Framework migrations and creates the `Admin` and `User` roles.
+
+Development also seeds demo users and, when the questions table is empty, seed questions and answers from `SurveySays/Data/StartupSeeding.json`. Leave Development off on a public host.
+
+VS Code tasks `Build SurveySays` and `Watch SurveySays` in `.vscode/tasks.json` wrap the same project. Watch runs `dotnet watch` with the HTTPS profile.
+
+In Development, OpenAPI is mapped and Swagger UI is available for the Charting API.
+
+## Tests
+
+```bash
+dotnet test SurveySays.slnx
+```
+
+Host tests use in-memory SQLite and do not need PostgreSQL.
+
+## Production host
+
+A web launch must set:
+
+- `ASPNETCORE_ENVIRONMENT=Production`
+- `AllowedHosts` to the public hostname
+- Secrets in the host environment, using the keys in the table above
+
+Development enables demo user seeding and the admin database-recreate action. Keep those off a public host.
+
+Forwarded headers run before HSTS and trust only addresses listed in `ForwardedHeaders:KnownProxies` (`ForwardedHeaders__KnownProxies`). Set that to the reverse proxy or load balancer address.
+
+When no Admin exists, set `FirstAdmin__Email`. If that email is not already registered, also set `FirstAdmin__Password`. Do not put a production admin password in the repository. Registration and Google sign-in still assign the `User` role.
+
+## Project layout
+
+| Path | Contents |
+| --- | --- |
+| `SurveySays/Program.cs` | Host setup, Identity, Google authentication, and the request pipeline. |
+| `SurveySays/Controllers/` | MVC pages for home, questions, responses, games, demographics, encyclopedia, and admin tools. |
+| `SurveySays/Api/` | Admin Demographic Explorer JSON API. |
+| `SurveySays/Services/` | Groq categorization, including two-phase sample and batch rules. |
+| `SurveySays/Data/` | Database context, Identity user, first-admin bootstrap, and seeding. |
+| `SurveySays/Views/` | Razor pages for each controller action. |
+| `SurveySays/Areas/Identity/` | ASP.NET Identity UI. |
+| `SurveySays.Tests/` | xUnit tests for the host, games, security launch, and categorization. |
+| `Agents.md` | Repository layout and coding rules for this project. |
+
+## Authors
+
+Seth Morgan and Kenzie Smith.
